@@ -168,5 +168,5 @@ fun Chip(text: String, selected: Boolean, tag: String, onClick: () -> Unit) {
             .testTag(tag)
             .padding(horizontal = 14.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
-    ) { Text(text, color = if (selected) C.White else C.Ink, fontSize = 16.sp, fontWeight = FontWeight.Bold) }
+    ) { Text(text, color = if (selected) C.White else C.Ink, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false) }
 }

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -24,7 +25,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -132,7 +135,13 @@ private fun ChildEditor(c: Child, count: Int, vm: AppViewModel, modifier: Modifi
     Card(modifier) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("✏️ ملف ${c.name}", style = MaterialTheme.typography.titleLarge)
-            OutlinedTextField(name, { name = it.take(20) }, label = { Text("الاسم") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("child_name"))
+            val focus = LocalFocusManager.current
+            OutlinedTextField(
+                name, { name = it.take(20) }, label = { Text("الاسم") }, singleLine = true,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
+                modifier = Modifier.fillMaxWidth().testTag("child_name"),
+            )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Chip("👧 بنت", gender == Gender.GIRL, "c_girl") { gender = Gender.GIRL }
                 Chip("👦 ولد", gender == Gender.BOY, "c_boy") { gender = Gender.BOY }
@@ -141,7 +150,7 @@ private fun ChildEditor(c: Child, count: Int, vm: AppViewModel, modifier: Modifi
                 AgeGroup.entries.forEach { a -> Chip(a.label, age == a, "c_age_${a.name}") { age = a } }
             }
             BigButton("حفظ", Modifier.fillMaxWidth(), color = C.Mint, enabled = name.isNotBlank(), tag = "save_child") {
-                vm.saveChild(c, name, gender, age); say("تم حفظ ملف $name")
+                focus.clearFocus(); vm.saveChild(c, name, gender, age); say("تم حفظ ملف $name")
             }
             BigButton(if (confirmReset) "اضغط مرة أخرى للتأكيد" else "مسح تقدم ${c.name}", Modifier.fillMaxWidth(), color = if (confirmReset) C.Peach else C.White, textColor = C.Ink, tag = "reset_progress") {
                 if (confirmReset) { vm.resetProgress(c); confirmReset = false; say("تم مسح التقدم") } else confirmReset = true

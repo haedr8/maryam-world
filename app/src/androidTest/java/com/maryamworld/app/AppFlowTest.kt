@@ -30,6 +30,11 @@ import java.io.FileOutputStream
 class AppFlowTest {
     @get:Rule val compose = createEmptyComposeRule()
 
+    /** On any failure, save a screenshot of what was on screen. */
+    @get:Rule val onFail = object : org.junit.rules.TestWatcher() {
+        override fun failed(e: Throwable?, d: org.junit.runner.Description?) { runCatching { shot("zz_failure") } }
+    }
+
     private val ctx: Context get() = InstrumentationRegistry.getInstrumentation().targetContext
 
     @Before fun freshInstall() {
@@ -91,6 +96,9 @@ class AppFlowTest {
             // wait until the editor really shows the new child before typing
             compose.waitUntil(8_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("ملف طفل 2", substring = true)).fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithTag("child_name").performScrollTo().performTextReplacement("علي")
+            compose.onNodeWithTag("child_name").assert(androidx.compose.ui.test.hasText("علي"))
+            androidx.test.espresso.Espresso.closeSoftKeyboard()
+            compose.waitForIdle(); Thread.sleep(800)
             compose.onNodeWithTag("save_child").performScrollTo().performClick()
             compose.waitUntil(8_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("ملف علي", substring = true)).fetchSemanticsNodes().isNotEmpty() }
             shot("06_parent_two_kids")

@@ -28,6 +28,16 @@ class Settings(context: Context) {
         get() = p.getBoolean("sound", true)
         set(v) { p.edit().putBoolean("sound", v).apply() }
 
+    /** Parent override: open every area without collecting stars. */
+    var unlockAll: Boolean
+        get() = p.getBoolean("unlock_all", false)
+        set(v) { p.edit().putBoolean("unlock_all", v).apply() }
+
+    /** Bedtime stories stop automatically after this many minutes (0 = never). */
+    var storyMinutes: Int
+        get() = p.getInt("story_minutes", 15)
+        set(v) { p.edit().putInt("story_minutes", v).apply() }
+
     fun setPin(pin: String) {
         val salt = ByteArray(16).also { SecureRandom().nextBytes(it) }.toHex()
         p.edit().putString("pin_salt", salt).putString("pin_hash", hash(salt, pin)).apply()

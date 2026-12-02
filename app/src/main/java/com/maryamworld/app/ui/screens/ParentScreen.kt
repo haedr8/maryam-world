@@ -25,6 +25,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import android.content.Intent
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
@@ -112,10 +115,41 @@ fun ParentScreen(vm: AppViewModel, children: List<Child>, current: Child?) {
             }
         }
 
-        Text(
-            "لوحة متابعة التقدم المفصّلة (الحروف، الكلمات، الرياضيات...) تُضاف مع بناء الأقسام التعليمية.",
-            style = MaterialTheme.typography.bodySmall, modifier = w,
-        )
+        Card(w) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("🗺️ المناطق والقصص", style = MaterialTheme.typography.titleLarge)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("فتح كل المناطق والمستويات بدون نجوم", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    Switch(checked = vm.unlockAll, onCheckedChange = { vm.setUnlockAll(it) }, modifier = Modifier.testTag("unlock_all"))
+                }
+                Text("إيقاف قصص قبل النوم تلقائياً بعد:", style = MaterialTheme.typography.bodyLarge)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(0, 5, 10, 15, 20, 30).forEach { m ->
+                        Chip(if (m == 0) "بدون إيقاف" else "$m دقيقة", vm.storyMinutes == m, "story_min_$m") { vm.setStoryMinutes(m) }
+                    }
+                }
+            }
+        }
+
+        Card(w) {
+            val ctx = LocalContext.current
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("🗣️ النطق في هذا الجهاز", style = MaterialTheme.typography.titleLarge)
+                Text("العربية: " + if (vm.speaker.arabicAvailable) "متوفرة ✔" else "غير مثبتة على الجهاز", style = MaterialTheme.typography.bodyLarge)
+                Text("English: " + if (vm.speaker.englishAvailable) "available ✔" else "غير مثبتة", style = MaterialTheme.typography.bodyLarge)
+                Text("التطبيق يستخدم محرك النطق في الهاتف. لأفضل صوت عربي: ثبّت \"Speech Services by Google\" وحمّل اللغة العربية من الإعدادات.", style = MaterialTheme.typography.bodySmall)
+                BigButton("فتح إعدادات النطق", color = C.Sky, tag = "tts_settings") {
+                    runCatching { ctx.startActivity(Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                }
+            }
+        }
+
+        if (current != null) {
+            val progress by vm.progress.collectAsState()
+            val days by vm.days.collectAsState()
+            ProgressReport(current, progress, days, w)
+        }
+
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = w) {
             BigButton("🏠 رجوع للطفل", Modifier.weight(1f), color = C.Mint, tag = "to_child") { vm.backToChild() }
             if (children.size > 1) BigButton("اختيار طفل", Modifier.weight(1f), color = C.White, textColor = C.Ink, tag = "to_kids") { vm.openKids() }

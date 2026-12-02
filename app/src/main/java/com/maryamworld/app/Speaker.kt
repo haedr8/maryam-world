@@ -1,0 +1,97 @@
+package com.maryamworld.app
+
+import android.content.Context
+import android.media.MediaPlayer
+import android.os.Build
+import android.os.Bundle
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
+import java.util.Locale
+
+/**
+ * Speaks Arabic and English.
+ * 1. If a recorded file exists in assets/audio/<lang>/<key>.mp3 it is played (best quality, offline).
+ * 2. Otherwise the phone's text-to-speech is used.
+ * Only one sound plays at a time: every new sound stops the previous one.
+ */
+class Speaker(context: Context) {
+    private val app = context.applicationContext
+    private var tts: TextToSpeech? = null
+    private var ready = false
+    private var player: MediaPlayer? = null
+    var enabled = true
+    var arabicAvailable = false; private set
+    var englishAvailable = false; private set
+    private val assetCache = HashMap<String, Set<String>>()
+    private var onDone: (() -> Unit)? = null
+    private var onWord: ((Int, Int) -> Unit)? = null
+
+    init {
+        runCatching {
+            tts = TextToSpeech(app) { status ->
+                ready = status == TextToSpeech.SUCCESS
+                if (ready) {
+                    arabicAvailable = isOk(tts?.isLanguageAvailable(Locale("ar")))
+                    englishAvailable = isOk(tts?.isLanguageAvailable(Locale.US))
+                    tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                        override fun onStart(id: String?) {}
+                        override fun onDone(id: String?) { val d = onDone; onDone = null; d?.let { main(it) } }
+                        @Deprecated("Deprecated in Java")
+                        override fun onError(id: String?) { val d = onDone; onDone = null; d?.let { main(it) } }
+                        override fun onRangeStart(id: String?, start: Int, end: Int, frame: Int) {
+                            onWord?.let { cb -> main { cb(start, end) } }
+                        }
+                    })
+                }
+            }
+        }
+    }
+
+    private fun isOk(r: Int?) = r != null && r >= TextToSpeech.LANG_AVAILABLE
+    private val handler = android.os.Handler(android.os.Looper.getMainLooper())
+    private fun main(f: () -> Unit) = handler.post(f)
+
+    private fun hasAsset(lang: String, key: String): Boolean {
+        val set = assetCache.getOrPut(lang) { runCatching { app.assets.list("audio/$lang")?.toSet() }.getOrNull() ?: emptySet() }
+        return "$key.mp3" in set
+    }
+
+    /** Word highlighting (onRangeStart) exists from Android 8; older phones get null callbacks. */
+    val supportsWordTracking get() = Build.VERSION.SDK_INT >= 26
+
+    fun say(text: String, lang: String = "ar", key: String? = null, onWord: ((Int, Int) -> Unit)? = null, done: (() -> Unit)? = null) {
+        stop()
+        if (!enabled) { done?.invoke(); return }
+        if (key != null && hasAsset(lang, key)) { playAsset("audio/$lang/$key.mp3", done); return }
+        val t = tts
+        if (!ready || t == null) { done?.invoke(); return }
+        this.onDone = done
+        this.onWord = onWord
+        runCatching {
+            t.language = if (lang == "ar") Locale("ar") else Locale.US
+            t.setSpeechRate(if (lang == "ar") 0.85f else 0.8f)
+            t.setPitch(1.15f)
+            t.speak(text, TextToSpeech.QUEUE_FLUSH, Bundle(), "u${System.nanoTime()}")
+        }.onFailure { val d = onDone; onDone = null; d?.invoke() }
+    }
+
+    private fun playAsset(path: String, done: (() -> Unit)?) {
+        runCatching {
+            val fd = app.assets.openFd(path)
+            player = MediaPlayer().apply {
+                setDataSource(fd.fileDescriptor, fd.startOffset, fd.length); fd.close()
+                setOnCompletionListener { release(); if (player === it) player = null; done?.invoke() }
+                prepare(); start()
+            }
+        }.onFailure { done?.invoke() }
+    }
+
+    fun stop() {
+        onDone = null; onWord = null
+        runCatching { tts?.stop() }
+        runCatching { player?.stop(); player?.release() }
+        player = null
+    }
+
+    fun shutdown() { stop(); runCatching { tts?.shutdown() }; tts = null }
+}

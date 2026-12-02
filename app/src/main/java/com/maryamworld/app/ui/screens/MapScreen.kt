@@ -31,7 +31,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.maryamworld.app.AppViewModel
 import com.maryamworld.app.ZONES
+import androidx.compose.ui.unit.sp
 import com.maryamworld.app.Zone
 import com.maryamworld.app.data.Child
 import com.maryamworld.app.ui.components.MaryamSays
@@ -40,7 +42,7 @@ import com.maryamworld.app.ui.theme.C
 
 /** The world map: Maryam greets the child, then the ten areas along a sky-to-grass path. */
 @Composable
-fun MapScreen(child: Child, wide: Boolean, welcome: Boolean, onZone: (Zone) -> Unit) {
+fun MapScreen(vm: AppViewModel, child: Child, wide: Boolean, welcome: Boolean, onZone: (Zone) -> Unit, onLocked: (Zone) -> Unit) {
     // Welcome wave when the app opens (or a child is chosen); afterwards Maryam guides with her finger.
     val event = if (welcome) MaryamEvent.AppOpened else MaryamEvent.Explaining
     val greet = when {
@@ -65,20 +67,23 @@ fun MapScreen(child: Child, wide: Boolean, welcome: Boolean, onZone: (Zone) -> U
             Box(
                 Modifier.fillMaxWidth().padding(vertical = 8.dp, horizontal = if (wide) 6.dp else 0.dp),
                 contentAlignment = if (wide || i % 2 == 0) Alignment.CenterStart else Alignment.CenterEnd,
-            ) { ZoneCard(z, Modifier.fillMaxWidth(if (wide) 1f else .84f), onZone) }
+            ) {
+                val open = vm.zoneOpen(z, child.stars)
+                ZoneCard(z, open, Modifier.fillMaxWidth(if (wide) 1f else .84f)) { if (open) onZone(z) else onLocked(z) }
+            }
         }
     }
 }
 
 @Composable
-private fun ZoneCard(z: Zone, modifier: Modifier, onZone: (Zone) -> Unit) {
+private fun ZoneCard(z: Zone, open: Boolean, modifier: Modifier, onClick: () -> Unit) {
     Row(
         modifier
             .widthIn(max = 520.dp)
             .shadow(6.dp, RoundedCornerShape(28.dp))
             .clip(RoundedCornerShape(28.dp))
-            .background(C.White)
-            .clickable { onZone(z) }
+            .background(if (open) C.White else Color(0xFFF2EEE8))
+            .clickable(onClick = onClick)
             .testTag("zone_${z.id}")
             .padding(10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -89,7 +94,8 @@ private fun ZoneCard(z: Zone, modifier: Modifier, onZone: (Zone) -> Unit) {
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(z.title, style = MaterialTheme.typography.titleMedium)
-            Text(if (z.ready) z.subtitle else "${z.subtitle} · قيد البناء", style = MaterialTheme.typography.bodySmall)
+            Text(if (open) z.subtitle else "🔒 تُفتح عند ${z.starsNeeded} نجوم", style = MaterialTheme.typography.bodySmall)
         }
+        if (!open) Text("🔒", fontSize = 22.sp)
     }
 }

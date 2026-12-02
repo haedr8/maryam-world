@@ -19,6 +19,7 @@ import com.maryamworld.app.R
 object C {
     val Blue = Color(0xFF3F7FE0)      // Maryam's bow – main colour
     val Denim = Color(0xFF4C78C9)
+    val Sky = Color(0xFF5AA9E6)
     val Coral = Color(0xFFFF7A6B)
     val Sun = Color(0xFFFFC94A)       // stars & joy
     val Mint = Color(0xFF3CC6A8)      // correct answers

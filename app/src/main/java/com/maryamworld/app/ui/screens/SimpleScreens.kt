@@ -33,7 +33,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.maryamworld.app.R
-import com.maryamworld.app.Zone
 import com.maryamworld.app.data.Child
 import com.maryamworld.app.ui.components.BigButton
 import com.maryamworld.app.ui.maryam.MaryamCharacter
@@ -74,17 +73,6 @@ fun KidsScreen(children: List<Child>, onPick: (Child) -> Unit) {
 private object KidColors {
     val Pink = androidx.compose.ui.graphics.Color(0xFFFFE0E8)
     val LightBlue = androidx.compose.ui.graphics.Color(0xFFDCEBFF)
-}
-
-/** An area that is not built yet. It says so honestly instead of showing a fake button. */
-@Composable
-fun ZoneComingScreen(zone: Zone, child: Child, onBack: () -> Unit) {
-    MaryamCentered(
-        MaryamEvent.Explaining.mood,
-        zone.title,
-        "هذا المكان قيد البناء الآن يا ${child.name}. سيفتح قريباً إن شاء الله!",
-        "رجوع إلى العالم", "zone_back", onBack,
-    )
 }
 
 /** Shown when the daily time set by the parent is over. Progress is already saved. */

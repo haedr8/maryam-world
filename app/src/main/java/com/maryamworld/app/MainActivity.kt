@@ -29,7 +29,33 @@ import com.maryamworld.app.ui.screens.ParentScreen
 import com.maryamworld.app.ui.screens.PinScreen
 import com.maryamworld.app.ui.screens.RestScreen
 import com.maryamworld.app.ui.screens.SetupScreen
-import com.maryamworld.app.ui.screens.ZoneComingScreen
+import com.maryamworld.app.content.Content
+import com.maryamworld.app.ui.games.DragGame
+import com.maryamworld.app.ui.games.MemoryGame
+import com.maryamworld.app.ui.games.MovingLettersGame
+import com.maryamworld.app.ui.games.QuizScreen
+import com.maryamworld.app.ui.games.TapOrderGame
+import com.maryamworld.app.ui.screens.BookScreen
+import com.maryamworld.app.ui.screens.ItemScreen
+import com.maryamworld.app.ui.screens.LetterScreen
+import com.maryamworld.app.ui.screens.LettersScreen
+import com.maryamworld.app.ui.screens.Night
+import com.maryamworld.app.ui.screens.NumbersScreen
+import com.maryamworld.app.ui.screens.StoriesScreen
+import com.maryamworld.app.ui.screens.StoryScreen
+import com.maryamworld.app.ui.screens.ZoneHomeScreen
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.layout.padding
+import kotlinx.coroutines.delay
 import com.maryamworld.app.ui.theme.C
 import com.maryamworld.app.ui.theme.MaryamTheme
 
@@ -53,33 +79,75 @@ fun AppRoot(vm: AppViewModel, exit: () -> Unit) {
 
     BackHandler { if (!vm.back()) exit() }
 
-    Column(Modifier.fillMaxSize().background(C.Cream).safeDrawingPadding()) {
+    var notice by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(notice) { if (notice != null) { delay(3500); notice = null } }
+    val night = (s as? Screen.StoryPage)?.let { sp -> Content.stories.firstOrNull { it.id == sp.storyId }?.bedtime } == true
+
+    Column(Modifier.fillMaxSize().background(if (night) Night else C.Cream).safeDrawingPadding()) {
         val openParent = { vm.go(Screen.Pin) }
+        val back = { vm.back(); Unit }
         when (s) {
             Screen.Setup -> {}
             Screen.Map -> TopBar("عالم مريم التعليمي", child?.stars, null, openParent)
-            Screen.Kids -> TopBar("عالم مريم التعليمي", null, null, openParent)
-            is Screen.ZoneScreen -> TopBar(ZONES.first { it.id == s.zoneId }.title, child?.stars, { vm.back() }, openParent)
-            Screen.Pin -> TopBar("ولي الأمر", null, { vm.back() }, null)
-            Screen.Parent -> TopBar("لوحة ولي الأمر", null, { vm.back() }, null)
-            Screen.Rest -> TopBar("وقت الراحة", null, null, openParent)
+            Screen.Kids, Screen.Rest -> TopBar(if (s == Screen.Rest) "وقت الراحة" else "عالم مريم التعليمي", null, null, openParent)
+            Screen.Pin -> TopBar("ولي الأمر", null, back, null)
+            Screen.Parent -> TopBar("لوحة ولي الأمر", null, back, null)
+            else -> TopBar(titleOf(s), child?.stars, back, openParent)
         }
-        BoxWithConstraints(Modifier.fillMaxSize()) {
-            val wide = maxWidth > 600.dp
-            AnimatedContent(s, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "screen") { st ->
-                when (st) {
-                    Screen.Setup -> SetupScreen { n, g, a, p -> vm.completeSetup(n, g, a, p) }
-                    Screen.Kids -> KidsScreen(children) { vm.chooseChild(it.id) }
-                    Screen.Map -> if (child == null) Loading() else MapScreen(child, wide, vm.needsWelcome(child.id)) { z -> vm.go(Screen.ZoneScreen(z.id)) }
-                    is Screen.ZoneScreen -> if (child == null) Loading() else
-                        ZoneComingScreen(ZONES.first { it.id == st.zoneId }, child) { vm.back() }
-                    Screen.Pin -> PinScreen(vm.pinLockedUntil) { vm.tryPin(it) }
-                    Screen.Parent -> ParentScreen(vm, children, child)
-                    Screen.Rest -> RestScreen(child)
+        Box(Modifier.fillMaxSize()) {
+            BoxWithConstraints(Modifier.fillMaxSize()) {
+                val wide = maxWidth > 600.dp
+                AnimatedContent(s, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "screen") { st ->
+                    if (child == null && st != Screen.Setup && st != Screen.Pin && st != Screen.Parent) { Loading(); return@AnimatedContent }
+                    when (st) {
+                        Screen.Setup -> SetupScreen { n, g, a, p -> vm.completeSetup(n, g, a, p) }
+                        Screen.Kids -> KidsScreen(children) { vm.chooseChild(it.id) }
+                        Screen.Map -> MapScreen(vm, child!!, wide, vm.needsWelcome(child.id),
+                            onZone = { z -> vm.go(if (z.id == "stories") Screen.Stories else Screen.ZoneHome(z.id)) },
+                            onLocked = { z -> notice = "تحتاج ${z.starsNeeded} نجوم لفتح ${z.title}. اجمع النجوم من الألعاب!"; vm.speaker.say("اجمع ${z.starsNeeded} نجوم لنفتح ${z.title}") })
+                        is Screen.ZoneHome -> ZoneHomeScreen(vm, ZONES.first { it.id == st.zoneId }, child!!, onOpen = { vm.go(it) },
+                            onLocked = { msg -> notice = msg; vm.speaker.say(msg) })
+                        is Screen.BookGrid -> BookScreen(vm, Content.books.getValue(st.bookId)) { c, i -> vm.go(Screen.ItemPage(st.bookId, c, i)) }
+                        is Screen.ItemPage -> ItemScreen(vm, child!!, Content.books.getValue(st.bookId), st.catIndex, st.index) { i -> vm.replace(Screen.ItemPage(st.bookId, st.catIndex, i)) }
+                        is Screen.Letters -> LettersScreen(vm, st.lang) { i -> vm.go(Screen.LetterPage(st.lang, i)) }
+                        is Screen.LetterPage -> LetterScreen(vm, child!!, st.lang, st.index) { i -> vm.replace(Screen.LetterPage(st.lang, i)) }
+                        Screen.Numbers -> NumbersScreen(vm, child!!)
+                        is Screen.Quiz -> QuizScreen(vm, child!!, st.kind, st.level) { vm.back() }
+                        Screen.Memory -> MemoryGame(vm, child!!) { vm.back() }
+                        is Screen.TapOrder -> TapOrderGame(vm, child!!, st.numbers) { vm.back() }
+                        Screen.MovingLetters -> MovingLettersGame(vm, child!!) { vm.back() }
+                        is Screen.Drag -> DragGame(vm, child!!, st.taskId) { vm.back() }
+                        Screen.Stories -> StoriesScreen(vm) { vm.go(Screen.StoryPage(it)) }
+                        is Screen.StoryPage -> StoryScreen(vm, child!!, st.storyId) { vm.back() }
+                        Screen.Pin -> PinScreen(vm.pinLockedUntil) { vm.tryPin(it) }
+                        Screen.Parent -> ParentScreen(vm, children, child)
+                        Screen.Rest -> RestScreen(child)
+                    }
                 }
+            }
+            notice?.let { n ->
+                Text(n, color = C.White, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center,
+                    modifier = Modifier.align(Alignment.BottomCenter).padding(16.dp).clip(RoundedCornerShape(18.dp)).background(C.Ink).padding(14.dp).testTag("notice"))
             }
         }
     }
+}
+
+fun titleOf(s: Screen): String = when (s) {
+    is Screen.ZoneHome -> ZONES.first { it.id == s.zoneId }.title
+    is Screen.BookGrid -> Content.books.getValue(s.bookId).title
+    is Screen.ItemPage -> Content.books.getValue(s.bookId).categories[s.catIndex].items[s.index].ar
+    is Screen.Letters -> if (s.lang == "ar") "الحروف العربية" else "English Letters"
+    is Screen.LetterPage -> if (s.lang == "ar") "حرف " + Content.arLetters[s.index].name else "Letter " + Content.enLetters[s.index].char
+    Screen.Numbers -> "الأرقام"
+    is Screen.Quiz -> s.kind.title
+    Screen.Memory -> "لعبة الذاكرة"
+    is Screen.TapOrder -> if (s.numbers) "رتّب الأرقام" else "رتّب الحروف"
+    Screen.MovingLetters -> "الحروف المتحركة"
+    is Screen.Drag -> Content.tasks.first { it.id == s.taskId }.title
+    Screen.Stories -> "مكتبة الحكايات"
+    is Screen.StoryPage -> Content.stories.first { it.id == s.storyId }.title
+    else -> "عالم مريم التعليمي"
 }
 
 @Composable

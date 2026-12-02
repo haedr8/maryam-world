@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Content pictures are looked up by name, so the shrinker must keep them. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/e_*,@drawable/s_*,@drawable/maryam_*,@drawable/zone_*" />

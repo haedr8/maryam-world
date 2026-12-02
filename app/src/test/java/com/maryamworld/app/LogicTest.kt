@@ -1,0 +1,90 @@
+package com.maryamworld.app
+
+import com.maryamworld.app.content.Content
+import com.maryamworld.app.data.AgeGroup
+import com.maryamworld.app.data.DayStat
+import com.maryamworld.app.data.Mastery
+import com.maryamworld.app.data.Progress
+import com.maryamworld.app.games.QuizEngine
+import com.maryamworld.app.games.QuizKind
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import kotlin.random.Random
+
+class LogicTest {
+    @Test fun everyQuestionIsAnswerable() {
+        for (age in AgeGroup.entries) for (level in 1..3) for (kind in QuizKind.entries) {
+            val e = QuizEngine(age, level, Random(age.ordinal * 100 + level * 10 + kind.ordinal))
+            repeat(60) {
+                val q = e.next(kind)
+                val ids = q.options.map { it.id }
+                assertTrue("$kind/$age: answer must be an option", q.answer in ids)
+                assertEquals("$kind/$age: options must be different", ids.size, ids.toSet().size)
+                assertTrue("$kind/$age: at least 2 options", ids.size >= 2)
+                assertTrue("$kind/$age: prompt", q.prompt.isNotBlank() && q.say.isNotBlank() && q.skill.isNotBlank())
+            }
+        }
+    }
+
+    @Test fun mathIsCorrect() {
+        val e = QuizEngine(AgeGroup.A6_8, 3, Random(7))
+        repeat(200) {
+            val add = e.next(QuizKind.ADD)
+            val (a, b) = Regex("""(\d+) \+ (\d+)""").find(add.prompt)!!.destructured
+            assertEquals("${a.toInt() + b.toInt()}", add.answer)
+            val sub = e.next(QuizKind.SUB)
+            val (x, y) = Regex("""(\d+) − (\d+)""").find(sub.prompt)!!.destructured
+            assertEquals("${x.toInt() - y.toInt()}", sub.answer)
+            assertTrue(sub.answer.toInt() >= 0)
+        }
+    }
+
+    @Test fun smallChildrenGetSmallNumbersAndTwoChoices() {
+        val e = QuizEngine(AgeGroup.A2_3, 1, Random(3))
+        repeat(100) {
+            val q = e.next(QuizKind.COUNT)
+            assertTrue(q.answer.toInt() <= 4)
+            assertEquals(2, q.options.size)
+        }
+    }
+
+    @Test fun contentIsComplete() {
+        assertEquals(28, Content.arLetters.size)
+        assertEquals(26, Content.enLetters.size)
+        for (b in Content.books.values) {
+            val ids = b.all.map { it.id }
+            assertEquals("duplicate ids in ${b.id}", ids.size, ids.toSet().size)
+            assertTrue(b.all.all { it.ar.isNotBlank() && it.en.isNotBlank() })
+        }
+        assertTrue(Content.stories.all { it.pages.size == 4 && it.questions.all { q -> q.answer in q.options.indices } })
+        assertTrue(Content.stories.any { it.bedtime })
+        assertTrue(Content.spellWords.all { it.letters.isNotEmpty() })
+        // Safety rule for "ساعد ماما": no knives, fire, electricity or cleaning products
+        val unsafe = listOf("knife", "fire", "stove", "plug", "bleach")
+        assertTrue(Content.tasks.flatMap { it.items }.none { it in unsafe })
+    }
+
+    @Test fun masteryRules() {
+        assertTrue(Mastery.mastered(Progress(1, "x", correct = 3, wrong = 1)))
+        assertTrue(!Mastery.mastered(Progress(1, "x", correct = 3, wrong = 3)))
+        assertTrue(Mastery.needsReview(Progress(1, "x", correct = 1, wrong = 2)))
+        assertTrue(!Mastery.needsReview(Progress(1, "x", correct = 5, wrong = 2)))
+    }
+
+    @Test fun reportWeekAndSuggestion() {
+        val cal = java.util.Calendar.getInstance()
+        val f = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US)
+        val today = f.format(cal.time)
+        cal.add(java.util.Calendar.DAY_OF_YEAR, -8)
+        val lastWeekDay = f.format(cal.time)
+        val progress = Content.animals.all.take(10).map { Progress(1, "item:${it.id}", seen = 1) } +
+            listOf(Progress(1, "math:sub", correct = 1, wrong = 4))
+        val r = com.maryamworld.app.ui.screens.ReportData(progress, listOf(DayStat(1, today, correct = 5), DayStat(1, lastWeekDay, correct = 2)))
+        assertEquals(7, r.last7.size)
+        assertEquals(5, r.thisWeek); assertEquals(2, r.lastWeek)
+        assertEquals(10, r.animals.value)
+        val s = r.suggestion(com.maryamworld.app.data.Child(1, "مريم"))
+        assertTrue(s, s.contains("الحيوانات") && s.contains("الطرح"))
+    }
+}

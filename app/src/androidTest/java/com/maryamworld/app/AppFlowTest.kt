@@ -3,6 +3,7 @@ package com.maryamworld.app
 import android.content.Context
 import android.graphics.Bitmap
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -76,12 +77,30 @@ class AppFlowTest {
             compose.onNodeWithText("أهلاً مريم", substring = true).assertIsDisplayed()
             shot("02_map")
 
-            // 3. Open an area and come back
+            // 3. Animals: open the book, an item, then a quiz with one wrong and one right answer
             compose.onNodeWithTag("zone_animals").performClick()
-            waitTag("zone_back")
+            waitTag("zone_home")
             shot("03_zone")
-            compose.onNodeWithTag("zone_back_btn").performScrollTo().performClick()
-            waitTag("map")
+            compose.onNodeWithTag("act_book").performClick()
+            waitTag("book_animals")
+            compose.onNodeWithTag("item_0").performClick()
+            waitTag("item_screen")
+            compose.onNodeWithTag("item_en").assertIsDisplayed()
+            shot("03b_item")
+            compose.onNodeWithTag("next").performScrollTo().performClick()
+            compose.onNodeWithTag("back").performClick(); waitTag("book_animals")
+            compose.onNodeWithTag("back").performClick(); waitTag("zone_home")
+            compose.onNodeWithTag("act_WHERE_ANIMAL").performClick()
+            waitTag("quiz_screen")
+            compose.onAllNodes(androidx.compose.ui.test.hasTestTag("opt_no"))[0].performScrollTo().performClick()
+            compose.waitUntil(4_000) { compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("مريم حزينة قليلاً")).fetchSemanticsNodes().isNotEmpty() }
+            shot("03c_quiz_wrong")
+            compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("مريم تفكّر")).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithTag("opt_ok").performScrollTo().performClick()
+            compose.waitUntil(4_000) { compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("مريم فرحانة")).fetchSemanticsNodes().isNotEmpty() }
+            shot("03d_quiz_right")
+            compose.onNodeWithTag("back").performClick(); waitTag("zone_home")
+            compose.onNodeWithTag("back").performClick(); waitTag("map")
 
             // 4. Parent gate: wrong PIN refused, right PIN accepted
             compose.onNodeWithTag("parent_lock").performClick()

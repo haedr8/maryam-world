@@ -1,0 +1,106 @@
+package com.maryamworld.app
+
+import android.content.Context
+import android.graphics.Bitmap
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
+import androidx.test.core.app.ActivityScenario
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.maryamworld.app.content.Content
+import com.maryamworld.app.data.AppDatabase
+import com.maryamworld.app.data.Child
+import com.maryamworld.app.data.Settings
+import com.maryamworld.app.ui.screens.activitiesFor
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.io.File
+import java.io.FileOutputStream
+
+/** Opens every area and every lesson/game in it, to be sure nothing crashes on any device. */
+@RunWith(AndroidJUnit4::class)
+class AllScreensTest {
+    @get:Rule val compose = createEmptyComposeRule()
+    @get:Rule val onFail = object : org.junit.rules.TestWatcher() {
+        override fun failed(e: Throwable?, d: org.junit.runner.Description?) { runCatching { shot("zz_all_failure") } }
+    }
+    private val ctx: Context get() = InstrumentationRegistry.getInstrumentation().targetContext
+
+    @Before fun fresh() {
+        ctx.deleteDatabase(AppDatabase.NAME)
+        ctx.getSharedPreferences(Settings.NAME, Context.MODE_PRIVATE).edit().clear().commit()
+        Settings(ctx).unlockAll = true      // open every area and level
+        Settings(ctx).soundOn = false       // quiet and fast
+    }
+
+    private fun shot(name: String) {
+        runCatching { compose.waitForIdle() }
+        Thread.sleep(500)
+        val bmp: Bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: return
+        val dir = File(ctx.getExternalFilesDir(null), "shots").apply { mkdirs() }
+        FileOutputStream(File(dir, "$name.png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 90, it) }
+    }
+
+    private fun waitTag(tag: String, ms: Long = 8_000) = compose.waitUntil(ms) { compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty() }
+    private fun exists(tag: String) = compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
+    private fun back() { compose.onNodeWithTag("back").performClick(); compose.waitForIdle() }
+
+    @Test fun openEverything() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitTag("setup_name")
+            compose.onNodeWithTag("setup_pin").performScrollTo().performTextInput("1234")
+            compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
+            compose.onNodeWithTag("setup_start").performScrollTo().performClick()
+            waitTag("map")
+            val child = Child(1, "مريم")
+            for (zone in ZONES) {
+                compose.onNodeWithTag("map").performScrollToNode(hasTestTag("zone_${zone.id}"))
+                compose.onNodeWithTag("zone_${zone.id}").performClick()
+                if (zone.id == "stories") {
+                    waitTag("stories_screen"); shot("z_stories")
+                    for (s in Content.stories) {
+                        compose.onNodeWithTag("stories_screen").performScrollToNode(hasTestTag("story_${s.id}"))
+                        compose.onNodeWithTag("story_${s.id}").performClick()
+                        waitTag("story_screen")
+                        if (s.id == "rabbit" || s.id == "moon") shot("story_${s.id}")
+                        var guard = 0
+                        while (!exists("story_done") && guard++ < 20) {
+                            when {
+                                exists("story_next") -> compose.onNodeWithTag("story_next").performScrollTo().performClick()
+                                exists("sq_ok") -> compose.onNodeWithTag("sq_ok").performScrollTo().performClick()
+                            }
+                            compose.waitForIdle(); Thread.sleep(300)
+                        }
+                        waitTag("story_done"); if (s.id == "rabbit") shot("story_done")
+                        back(); waitTag("stories_screen")
+                    }
+                    back(); waitTag("map"); continue
+                }
+                waitTag("zone_home"); shot("z_${zone.id}")
+                for (a in activitiesFor(zone, child, emptyList(), unlockAll = true)) {
+                    compose.onNodeWithTag("zone_home").performScrollToNode(hasTestTag("act_${a.id}"))
+                    compose.onNodeWithTag("act_${a.id}").performClick()
+                    Thread.sleep(1200)
+                    shot("a_${zone.id}_${a.id}")
+                    back(); waitTag("zone_home")
+                }
+                back(); waitTag("map")
+            }
+            // parent report with some progress in it
+            compose.onNodeWithTag("parent_lock").performClick(); waitTag("pin_screen")
+            "1234".forEach { compose.onNodeWithTag("pad_$it").performClick() }
+            waitTag("parent_screen")
+            compose.onNodeWithTag("parent_screen").performScrollToNode(hasTestTag("report"))
+            shot("p_report")
+            compose.onNodeWithTag("parent_screen").performScrollToNode(hasTestTag("suggestion"))
+            shot("p_report2")
+        }
+    }
+}

@@ -11,7 +11,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -245,7 +244,7 @@ private fun Tracer(ch: String, result: Boolean?, onResult: (Boolean) -> Unit, on
     var current by remember(ch) { mutableStateOf<List<Offset>>(emptyList()) }
     var sizePx by remember { mutableIntStateOf(0) }
 
-    BoxWithConstraints(Modifier.widthIn(max = 360.dp).fillMaxWidth().aspectRatio(1f)) {
+    Box(Modifier.widthIn(max = 360.dp).fillMaxWidth().aspectRatio(1f)) {
         Canvas(
             Modifier.fillMaxSize().shadow(5.dp, RoundedCornerShape(28.dp)).clip(RoundedCornerShape(28.dp)).background(C.White)
                 .testTag("trace_pad")

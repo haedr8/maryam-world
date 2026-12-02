@@ -38,6 +38,8 @@ import com.maryamworld.app.R
 import com.maryamworld.app.data.AgeGroup
 import com.maryamworld.app.data.Gender
 import com.maryamworld.app.ui.components.BigButton
+import com.maryamworld.app.ui.maryam.MaryamCharacter
+import com.maryamworld.app.ui.maryam.MaryamEvent
 import com.maryamworld.app.ui.components.Card
 import com.maryamworld.app.ui.components.Chip
 import com.maryamworld.app.ui.theme.C
@@ -58,11 +60,7 @@ fun SetupScreen(onDone: (String, Gender, AgeGroup, String) -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Image(
-            painterResource(R.drawable.maryam_full), contentDescription = "مريم",
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.widthIn(max = 260.dp).fillMaxWidth(.6f).height(230.dp).clip(RoundedCornerShape(30.dp)),
-        )
+        MaryamCharacter(MaryamEvent.AppOpened.mood, 220.dp)
         Text("أهلاً بكم في عالم مريم التعليمي", style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
         Text("هذه الصفحة لولي الأمر فقط. تُكمل مرة واحدة.", style = MaterialTheme.typography.bodySmall)
 

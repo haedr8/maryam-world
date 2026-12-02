@@ -1,10 +1,5 @@
 package com.maryamworld.app.ui.components
 
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -23,13 +18,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -41,20 +34,20 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.maryamworld.app.R
+import com.maryamworld.app.ui.maryam.MaryamCharacter
+import com.maryamworld.app.ui.maryam.MaryamMood
+import com.maryamworld.app.ui.maryam.MaryamSmall
 import com.maryamworld.app.ui.theme.C
 import androidx.compose.material3.MaterialTheme
 
-/** Maryam's round face, gently bobbing so she feels alive. */
+/** Maryam's round face (avatar). */
 @Composable
-fun MaryamFace(size: Dp, modifier: Modifier = Modifier, bob: Boolean = true) {
-    val t = rememberInfiniteTransition(label = "bob")
-    val y by t.animateFloat(0f, if (bob) -6f else 0f, infiniteRepeatable(tween(1200), RepeatMode.Reverse), label = "y")
+fun MaryamFace(size: Dp, modifier: Modifier = Modifier) {
     Image(
         painter = painterResource(R.drawable.maryam_face),
         contentDescription = "مريم",
         contentScale = ContentScale.Crop,
         modifier = modifier
-            .graphicsLayer { translationY = y * density }
             .size(size)
             .shadow(6.dp, CircleShape)
             .clip(CircleShape)
@@ -62,20 +55,22 @@ fun MaryamFace(size: Dp, modifier: Modifier = Modifier, bob: Boolean = true) {
     )
 }
 
-/** Maryam with a speech bubble – used at the top of every kid screen. */
+/** Maryam (with the right expression) and her speech bubble – top of every kid screen. */
 @Composable
-fun MaryamSays(text: String, modifier: Modifier = Modifier) {
+fun MaryamSays(text: String, mood: MaryamMood, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth().testTag("maryam_says"), verticalAlignment = Alignment.Bottom) {
-        MaryamFace(76.dp)
-        Spacer(Modifier.width(8.dp))
+        MaryamCharacter(mood, MaryamSmall)
+        Spacer(Modifier.width(6.dp))
         Text(
             text,
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier
                 .weight(1f)
+                .padding(bottom = 18.dp)
                 .shadow(3.dp, RoundedCornerShape(22.dp))
                 .background(C.White, RoundedCornerShape(22.dp))
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp)
+                .testTag("maryam_text"),
         )
     }
 }

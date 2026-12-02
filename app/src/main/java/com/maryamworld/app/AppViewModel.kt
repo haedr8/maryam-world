@@ -82,8 +82,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun limitReached(): Boolean = limitMinutes > 0 && settings.usedSecondsToday() >= limitMinutes * 60
 
+    /** The child Maryam already waved to in this session (wave only when the app opens / a child is chosen). */
+    var welcomedChildId by mutableLongStateOf(-1L)
+        private set
+
+    fun needsWelcome(childId: Long) = welcomedChildId != childId
+
     // ---------- navigation ----------
     fun go(s: Screen) {
+        if (screen is Screen.Map) welcomedChildId = currentChildId
         if (isKidScreen(s) && limitReached()) { stack.clear(); screen = Screen.Rest; return }
         stack.addLast(screen); screen = s
     }

@@ -36,7 +36,9 @@ import com.maryamworld.app.R
 import com.maryamworld.app.Zone
 import com.maryamworld.app.data.Child
 import com.maryamworld.app.ui.components.BigButton
-import com.maryamworld.app.ui.components.MaryamFace
+import com.maryamworld.app.ui.maryam.MaryamCharacter
+import com.maryamworld.app.ui.maryam.MaryamEvent
+import com.maryamworld.app.ui.maryam.MaryamMood
 import com.maryamworld.app.ui.theme.C
 
 /** "Who is learning today?" – shown when there is more than one child. */
@@ -44,7 +46,7 @@ import com.maryamworld.app.ui.theme.C
 @Composable
 fun KidsScreen(children: List<Child>, onPick: (Child) -> Unit) {
     Column(Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        MaryamFace(110.dp)
+        MaryamCharacter(MaryamEvent.AppOpened.mood, 170.dp)
         Text("من سيتعلم اليوم؟", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(vertical = 12.dp))
         FlowRow(
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(4.dp).testTag("kids_grid"),
@@ -78,6 +80,7 @@ private object KidColors {
 @Composable
 fun ZoneComingScreen(zone: Zone, child: Child, onBack: () -> Unit) {
     MaryamCentered(
+        MaryamEvent.Explaining.mood,
         zone.title,
         "هذا المكان قيد البناء الآن يا ${child.name}. سيفتح قريباً إن شاء الله!",
         "رجوع إلى العالم", "zone_back", onBack,
@@ -88,6 +91,7 @@ fun ZoneComingScreen(zone: Zone, child: Child, onBack: () -> Unit) {
 @Composable
 fun RestScreen(child: Child?) {
     MaryamCentered(
+        MaryamEvent.Resting.mood,
         "وقت الراحة 🌙",
         "تعبنا اليوم يا ${child?.name ?: ""}! تعلّمنا أشياء جميلة، نكمل غداً إن شاء الله.",
         null, "rest", null,
@@ -96,15 +100,12 @@ fun RestScreen(child: Child?) {
 }
 
 @Composable
-private fun MaryamCentered(title: String, text: String, button: String?, tag: String, onClick: (() -> Unit)?, note: String? = null) {
+private fun MaryamCentered(mood: MaryamMood, title: String, text: String, button: String?, tag: String, onClick: (() -> Unit)?, note: String? = null) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp).testTag(tag),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Image(
-            painterResource(R.drawable.maryam_full), contentDescription = "مريم", contentScale = ContentScale.Crop,
-            modifier = Modifier.widthIn(max = 300.dp).fillMaxWidth(.75f).height(300.dp).clip(RoundedCornerShape(32.dp)),
-        )
+        MaryamCharacter(mood, 280.dp)
         Text(title, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
         Text(text, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
         if (note != null) Text(note, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)

@@ -70,7 +70,7 @@ fun AppRoot(vm: AppViewModel, exit: () -> Unit) {
                 when (st) {
                     Screen.Setup -> SetupScreen { n, g, a, p -> vm.completeSetup(n, g, a, p) }
                     Screen.Kids -> KidsScreen(children) { vm.chooseChild(it.id) }
-                    Screen.Map -> if (child == null) Loading() else MapScreen(child, wide) { z -> vm.go(Screen.ZoneScreen(z.id)) }
+                    Screen.Map -> if (child == null) Loading() else MapScreen(child, wide, vm.needsWelcome(child.id)) { z -> vm.go(Screen.ZoneScreen(z.id)) }
                     is Screen.ZoneScreen -> if (child == null) Loading() else
                         ZoneComingScreen(ZONES.first { it.id == st.zoneId }, child) { vm.back() }
                     Screen.Pin -> PinScreen(vm.pinLockedUntil) { vm.tryPin(it) }

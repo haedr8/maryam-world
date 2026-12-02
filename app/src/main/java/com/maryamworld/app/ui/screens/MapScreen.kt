@@ -35,13 +35,20 @@ import com.maryamworld.app.ZONES
 import com.maryamworld.app.Zone
 import com.maryamworld.app.data.Child
 import com.maryamworld.app.ui.components.MaryamSays
+import com.maryamworld.app.ui.maryam.MaryamEvent
 import com.maryamworld.app.ui.theme.C
 
 /** The world map: Maryam greets the child, then the ten areas along a sky-to-grass path. */
 @Composable
-fun MapScreen(child: Child, wide: Boolean, onZone: (Zone) -> Unit) {
-    val greet = if (child.isGirl) "أهلاً ${child.name}، هل أنتِ مستعدة لنتعلم اليوم؟"
-    else "أهلاً ${child.name}، هل أنتَ مستعد لنتعلم اليوم؟"
+fun MapScreen(child: Child, wide: Boolean, welcome: Boolean, onZone: (Zone) -> Unit) {
+    // Welcome wave when the app opens (or a child is chosen); afterwards Maryam guides with her finger.
+    val event = if (welcome) MaryamEvent.AppOpened else MaryamEvent.Explaining
+    val greet = when {
+        welcome && child.isGirl -> "أهلاً ${child.name}، هل أنتِ مستعدة لنتعلم اليوم؟"
+        welcome -> "أهلاً ${child.name}، هل أنتَ مستعد لنتعلم اليوم؟"
+        child.isGirl -> "اختاري مكاناً لنتعلم يا ${child.name}!"
+        else -> "اختر مكاناً لنتعلم يا ${child.name}!"
+    }
     val cols = if (wide) 2 else 1
     LazyVerticalGrid(
         columns = GridCells.Fixed(cols),
@@ -52,7 +59,7 @@ fun MapScreen(child: Child, wide: Boolean, onZone: (Zone) -> Unit) {
         contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 32.dp),
     ) {
         item(span = { GridItemSpan(cols) }) {
-            MaryamSays(greet, Modifier.padding(bottom = 10.dp))
+            MaryamSays(greet, event.mood, Modifier.padding(bottom = 10.dp))
         }
         itemsIndexed(ZONES, key = { _, z -> z.id }) { i, z ->
             Box(

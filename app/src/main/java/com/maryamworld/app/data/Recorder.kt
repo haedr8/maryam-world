@@ -7,6 +7,8 @@ import java.util.Locale
 /**
  * Records what the child learned. Skill keys look like "animal:lion", "arLetter:ب", "math:add".
  * Stars: 1 for a correct answer on the first try, +2 for finishing a lesson.
+ * Stars are capped (first [STAR_LIMIT] successes of a skill / lesson) so repeating the same
+ * thing again and again earns nothing: stars reward learning, not time spent.
  */
 class Recorder(private val db: AppDatabase) {
     private fun today() = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
@@ -29,7 +31,7 @@ class Recorder(private val db: AppDatabase) {
         )
         val d = db.progress().getDay(childId, today()) ?: DayStat(childId, today())
         db.progress().putDay(d.copy(correct = d.correct + if (correct) 1 else 0, wrong = d.wrong + if (correct) 0 else 1))
-        val stars = if (correct && firstTry) 1 else 0
+        val stars = if (correct && firstTry && p.correct < STAR_LIMIT) 1 else 0
         if (stars > 0) db.children().addStars(childId, stars)
         return stars
     }
@@ -39,9 +41,12 @@ class Recorder(private val db: AppDatabase) {
         db.progress().put(p.copy(correct = p.correct + 1, seen = p.seen + 1, updatedAt = System.currentTimeMillis()))
         val d = db.progress().getDay(childId, today()) ?: DayStat(childId, today())
         db.progress().putDay(d.copy(lessons = d.lessons + 1))
-        db.children().addStars(childId, 2)
-        return 2
+        val stars = if (p.correct < STAR_LIMIT) 2 else 0
+        if (stars > 0) db.children().addStars(childId, stars)
+        return stars
     }
+
+    companion object { const val STAR_LIMIT = 3 }
 }
 
 /** Learning rules shared by the games and the parent dashboard. */

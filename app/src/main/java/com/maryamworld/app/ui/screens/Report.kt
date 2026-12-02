@@ -48,14 +48,14 @@ class ReportData(private val progress: List<Progress>, days: List<DayStat>, toda
         val pct get() = if (total == 0) 0 else value * 100 / total
     }
 
-    val arLetters = Row("الحروف التي تعرّف عليها", learned(Content.arLetters.map { "ar:${it.char}" }), 28, C.Blue)
+    val arLetters = Row("الحروف العربية", learned(Content.arLetters.map { "ar:${it.char}" }), 28, C.Blue)
     val arMastered = Content.arLetters.count { Mastery.mastered(p("ar:${it.char}")) }
     val arNotYet = Content.arLetters.filter { !Mastery.mastered(p("ar:${it.char}")) }.map { it.char }
     val arWords = Row("كلمات عربية", progress.count { it.skill.startsWith("wordAr:") && it.correct > 0 }, Content.animals.all.size + Content.home.all.size + Content.plants.all.size, C.Coral)
     val arRecognition = accuracy("ar:")
     val arWriting = Row("حروف كتبها بإصبعه", Content.arLetters.count { (p("arWrite:${it.char}")?.correct ?: 0) > 0 }, 28, C.Plum)
 
-    val enLetters = Row("Letters", learned(Content.enLetters.map { "en:${it.char}" }), 26, C.Sky)
+    val enLetters = Row("الحروف الإنجليزية", learned(Content.enLetters.map { "en:${it.char}" }), 26, C.Sky)
     val enWords = Row("English words", progress.count { it.skill.startsWith("wordEn:") && it.correct > 0 }, Content.animals.all.size + Content.home.all.size + Content.plants.all.size, C.Sky)
     val enListening = accuracy("wordEn:")
     val enCase = accuracy("enCase:")
@@ -71,9 +71,9 @@ class ReportData(private val progress: List<Progress>, days: List<DayStat>, toda
     val animals = Row("الحيوانات", learned(Content.animals.all.map { "item:${it.id}" }), Content.animals.all.size, C.Sun)
     val objects = Row("الأشياء حولنا", learned(Content.home.all.map { "item:${it.id}" }), Content.home.all.size, C.Coral)
     val plants = Row("النباتات والألوان", learned(Content.plants.all.map { "item:${it.id}" }), Content.plants.all.size, C.Mint)
-    val stories = Row("القصص المكتملة", Content.stories.count { p("story:${it.id}") != null }, Content.stories.size, C.Plum)
+    val stories = Row("القصص", Content.stories.count { p("story:${it.id}") != null }, Content.stories.size, C.Plum)
 
-    val manners = Row("مواقف الآداب", Content.manners.indices.count { (p("manner:$it")?.correct ?: 0) > 0 }, Content.manners.size, C.Sun)
+    val manners = Row("الآداب والسلوك", Content.manners.indices.count { (p("manner:$it")?.correct ?: 0) > 0 }, Content.manners.size, C.Sun)
     val phrases = Row("كلمات جميلة", learned(Content.phrases.all.map { "item:${it.id}" }), Content.phrases.all.size, C.Coral)
     val help = Row("مهام ساعد ماما", Content.tasks.count { p("help:${it.id}") != null }, Content.tasks.size, C.Mint)
     val games = progress.filter { it.skill.startsWith("lesson:") }.sumOf { it.correct }

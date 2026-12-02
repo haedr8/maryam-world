@@ -154,7 +154,7 @@ fun StoryScreen(vm: AppViewModel, child: Child, storyId: String, onExit: () -> U
             done || question >= s.questions.size -> {
                 MaryamSays(if (s.bedtime) "تصبح على خير يا ${child.name} 🌙" else "انتهت القصة! تعلّمنا: ${s.lesson}", maryam.mood)
                 Text(s.title, style = MaterialTheme.typography.headlineMedium, color = ink, modifier = Modifier.testTag("story_done"))
-                if (!s.bedtime) Text("★ +٢", fontSize = 36.sp, color = C.Sun, fontWeight = FontWeight.Bold)
+                if (!s.bedtime) Text("★ ★ ★", fontSize = 36.sp, color = C.Sun, fontWeight = FontWeight.Bold)
                 BigButton("مكتبة الحكايات", Modifier.widthIn(min = 220.dp), color = C.Plum, tag = "story_exit", onClick = onExit)
             }
             question in s.questions.indices -> {

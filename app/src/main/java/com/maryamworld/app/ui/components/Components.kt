@@ -126,7 +126,7 @@ fun StarBadge(stars: Int) {
 }
 
 @Composable
-fun TopBar(title: String, stars: Int?, onBack: (() -> Unit)?, onParent: (() -> Unit)?) {
+fun TopBar(title: String, stars: Int?, onBack: (() -> Unit)?, onParent: (() -> Unit)?, dark: Boolean = false) {
     Row(
         Modifier.fillMaxWidth().height(68.dp).padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -134,7 +134,7 @@ fun TopBar(title: String, stars: Int?, onBack: (() -> Unit)?, onParent: (() -> U
     ) {
         if (onBack != null) RoundIcon("➜", "رجوع", "back", onBack) else Spacer(Modifier.width(50.dp))
         Text(
-            title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center,
+            title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center, color = if (dark) C.White else C.Ink,
             maxLines = 1, modifier = Modifier.weight(1f),
         )
         if (stars != null) StarBadge(stars)

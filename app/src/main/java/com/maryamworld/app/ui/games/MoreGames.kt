@@ -84,7 +84,7 @@ fun FinishCard(child: Child, title: String, maryam: MaryamController, onAgain: (
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.testTag("game_done")) {
         MaryamSays(if (child.isGirl) "أحسنتِ يا ${child.name}! أنهيتِ اللعبة" else "أحسنتَ يا ${child.name}! أنهيتَ اللعبة", maryam.mood)
         Text(title, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
-        Text("★ +٢", fontSize = 40.sp, color = C.Sun, fontWeight = FontWeight.Bold)
+        Text("★ ★ ★", fontSize = 40.sp, color = C.Sun, fontWeight = FontWeight.Bold)
         BigButton("العب مرة أخرى 🔁", Modifier.widthIn(min = 240.dp), tag = "game_again", onClick = onAgain)
         BigButton("رجوع", Modifier.widthIn(min = 240.dp), color = C.White, textColor = C.Ink, tag = "game_exit", onClick = onExit)
     }

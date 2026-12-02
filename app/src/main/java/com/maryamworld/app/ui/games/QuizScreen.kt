@@ -120,7 +120,7 @@ fun QuizScreen(vm: AppViewModel, child: Child, kind: QuizKind, level: Int, onExi
             val msg = if (child.isGirl) "أنهيتِ الدرس يا ${child.name}!" else "أنهيتَ الدرس يا ${child.name}!"
             MaryamSays(msg, maryam.mood)
             Text(kind.title, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.testTag("quiz_done"))
-            Text("★ +${arDigits("${earned + 2}")}", fontSize = 40.sp, color = C.Sun, fontWeight = FontWeight.Bold)
+            Text("★ ★ ★", fontSize = 40.sp, color = C.Sun, fontWeight = FontWeight.Bold)
             BigButton("العب مرة أخرى 🔁", Modifier.widthIn(min = 240.dp), tag = "quiz_again") { game++ }
             BigButton("رجوع", Modifier.widthIn(min = 240.dp), color = C.White, textColor = C.Ink, tag = "quiz_exit", onClick = onExit)
             return@Column

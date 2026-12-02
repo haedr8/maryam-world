@@ -92,7 +92,7 @@ fun AppRoot(vm: AppViewModel, exit: () -> Unit) {
             Screen.Kids, Screen.Rest -> TopBar(if (s == Screen.Rest) "وقت الراحة" else "عالم مريم التعليمي", null, null, openParent)
             Screen.Pin -> TopBar("ولي الأمر", null, back, null)
             Screen.Parent -> TopBar("لوحة ولي الأمر", null, back, null)
-            else -> TopBar(titleOf(s), child?.stars, back, openParent)
+            else -> TopBar(titleOf(s), child?.stars, back, openParent, dark = night)
         }
         Box(Modifier.fillMaxSize()) {
             BoxWithConstraints(Modifier.fillMaxSize()) {

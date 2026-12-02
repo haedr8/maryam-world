@@ -88,10 +88,11 @@ class AppFlowTest {
 
             // 5. Add a second child, rename him, save
             compose.onNodeWithTag("add_child").performClick()
-            compose.waitForIdle()
+            // wait until the editor really shows the new child before typing
+            compose.waitUntil(8_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("ملف طفل 2", substring = true)).fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithTag("child_name").performScrollTo().performTextReplacement("علي")
             compose.onNodeWithTag("save_child").performScrollTo().performClick()
-            compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("علي", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+            compose.waitUntil(8_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("ملف علي", substring = true)).fetchSemanticsNodes().isNotEmpty() }
             shot("06_parent_two_kids")
 
             // 6. Choose child screen, pick the boy: Maryam must speak to a boy

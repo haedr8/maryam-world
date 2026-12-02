@@ -134,9 +134,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         db.children().update(child.copy(name = name.trim(), gender = gender.name, ageGroup = age.name))
     }
 
-    fun addChild(name: String, gender: Gender, age: AgeGroup) = viewModelScope.launch {
-        val id = db.children().insert(Child(name = name.trim(), gender = gender.name, ageGroup = age.name))
-        selectChild(id)
+    /** True while a new child is being created, so the editor is not used half-way. */
+    var adding by mutableStateOf(false)
+        private set
+
+    fun addChild(name: String, gender: Gender, age: AgeGroup, done: () -> Unit = {}) {
+        if (adding) return
+        adding = true
+        viewModelScope.launch {
+            val id = db.children().insert(Child(name = name.trim(), gender = gender.name, ageGroup = age.name))
+            selectChild(id)
+            adding = false
+            done()
+        }
     }
 
     fun deleteChild(child: Child) = viewModelScope.launch {

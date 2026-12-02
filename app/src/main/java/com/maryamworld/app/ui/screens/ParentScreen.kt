@@ -55,13 +55,13 @@ fun ParentScreen(vm: AppViewModel, children: List<Child>, current: Child?) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     children.forEach { c -> Chip("${c.name} ★${c.stars}", c.id == current?.id, "pchild_${c.id}") { vm.selectChild(c.id); msg = null } }
                     Chip("＋ طفل جديد", false, "add_child") {
-                        vm.addChild("طفل ${children.size + 1}", Gender.BOY, AgeGroup.A4_5); msg = "أُضيف طفل جديد. غيّر اسمه ثم احفظ."
+                        vm.addChild("طفل ${children.size + 1}", Gender.BOY, AgeGroup.A4_5) { msg = "أُضيف طفل جديد. غيّر اسمه ثم احفظ." }
                     }
                 }
             }
         }
 
-        if (current != null) ChildEditor(current, children.size, vm, w) { msg = it }
+        if (current != null && !vm.adding && children.any { it.id == current.id }) ChildEditor(current, children.size, vm, w) { msg = it }
 
         Card(w) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -6,16 +6,15 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -41,19 +40,20 @@ import com.maryamworld.app.ui.components.MaryamFace
 import com.maryamworld.app.ui.theme.C
 
 /** "Who is learning today?" – shown when there is more than one child. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun KidsScreen(children: List<Child>, onPick: (Child) -> Unit) {
     Column(Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         MaryamFace(110.dp)
         Text("من سيتعلم اليوم؟", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(vertical = 12.dp))
-        LazyVerticalGrid(
-            GridCells.Adaptive(140.dp), contentPadding = PaddingValues(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.testTag("kids_grid"),
+        FlowRow(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(4.dp).testTag("kids_grid"),
+            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            items(children, key = { it.id }) { c ->
+            children.forEach { c ->
                 Column(
-                    Modifier.shadow(5.dp, RoundedCornerShape(26.dp)).clip(RoundedCornerShape(26.dp)).background(C.White)
+                    Modifier.width(150.dp).shadow(5.dp, RoundedCornerShape(26.dp)).clip(RoundedCornerShape(26.dp)).background(C.White)
                         .clickable { onPick(c) }.testTag("kid_${c.id}").padding(14.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {

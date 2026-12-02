@@ -1,0 +1,59 @@
+package com.maryamworld.app.ui.theme
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.sp
+import com.maryamworld.app.R
+
+/** Colours taken from Maryam: blue bow, denim dress, warm skin, star yellow. */
+object C {
+    val Blue = Color(0xFF3F7FE0)      // Maryam's bow – main colour
+    val Denim = Color(0xFF4C78C9)
+    val Coral = Color(0xFFFF7A6B)
+    val Sun = Color(0xFFFFC94A)       // stars & joy
+    val Mint = Color(0xFF3CC6A8)      // correct answers
+    val Plum = Color(0xFF8E7CDB)      // stories & bedtime
+    val Peach = Color(0xFFFFB074)     // gentle "try again" (never red)
+    val Cream = Color(0xFFFFF8EC)
+    val Ink = Color(0xFF3D3B5C)
+    val Soft = Color(0xFF7A7896)
+    val White = Color.White
+}
+
+val Baloo = FontFamily(Font(R.font.baloo_bhaijaan2, FontWeight.Normal))
+
+private val base = TextStyle(fontFamily = Baloo, color = C.Ink)
+private val type = Typography(
+    displayLarge = base.copy(fontSize = 44.sp, fontWeight = FontWeight.Bold, lineHeight = 52.sp),
+    headlineMedium = base.copy(fontSize = 28.sp, fontWeight = FontWeight.Bold, lineHeight = 36.sp),
+    titleLarge = base.copy(fontSize = 22.sp, fontWeight = FontWeight.Bold, lineHeight = 30.sp),
+    titleMedium = base.copy(fontSize = 19.sp, fontWeight = FontWeight.Bold, lineHeight = 26.sp),
+    bodyLarge = base.copy(fontSize = 18.sp, lineHeight = 27.sp),
+    bodyMedium = base.copy(fontSize = 16.sp, lineHeight = 24.sp),
+    bodySmall = base.copy(fontSize = 14.sp, lineHeight = 20.sp, color = C.Soft),
+    labelLarge = base.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold),
+)
+
+@Composable
+fun MaryamTheme(content: @Composable () -> Unit) {
+    MaterialTheme(
+        colorScheme = lightColorScheme(
+            primary = C.Blue, onPrimary = C.White, secondary = C.Coral, tertiary = C.Mint,
+            background = C.Cream, surface = C.White, onBackground = C.Ink, onSurface = C.Ink,
+        ),
+        typography = type,
+    ) {
+        // The whole app is Arabic and right-to-left, whatever the phone language is.
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl, content = content)
+    }
+}

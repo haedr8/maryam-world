@@ -1,0 +1,87 @@
+package com.maryamworld.app.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.maryamworld.app.ZONES
+import com.maryamworld.app.Zone
+import com.maryamworld.app.data.Child
+import com.maryamworld.app.ui.components.MaryamSays
+import com.maryamworld.app.ui.theme.C
+
+/** The world map: Maryam greets the child, then the ten areas along a sky-to-grass path. */
+@Composable
+fun MapScreen(child: Child, wide: Boolean, onZone: (Zone) -> Unit) {
+    val greet = if (child.isGirl) "أهلاً ${child.name}، هل أنتِ مستعدة لنتعلم اليوم؟"
+    else "أهلاً ${child.name}، هل أنتَ مستعد لنتعلم اليوم؟"
+    val cols = if (wide) 2 else 1
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(cols),
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Brush.verticalGradient(listOf(Color(0xFFCFEBFF), Color(0xFFE6F5FF), Color(0xFFD3EFBF), Color(0xFFBFE6A4))))
+            .testTag("map"),
+        contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 32.dp),
+    ) {
+        item(span = { GridItemSpan(cols) }) {
+            MaryamSays(greet, Modifier.padding(bottom = 10.dp))
+        }
+        itemsIndexed(ZONES, key = { _, z -> z.id }) { i, z ->
+            Box(
+                Modifier.fillMaxWidth().padding(vertical = 8.dp, horizontal = if (wide) 6.dp else 0.dp),
+                contentAlignment = if (wide || i % 2 == 0) Alignment.CenterStart else Alignment.CenterEnd,
+            ) { ZoneCard(z, Modifier.fillMaxWidth(if (wide) 1f else .84f), onZone) }
+        }
+    }
+}
+
+@Composable
+private fun ZoneCard(z: Zone, modifier: Modifier, onZone: (Zone) -> Unit) {
+    Row(
+        modifier
+            .widthIn(max = 520.dp)
+            .shadow(6.dp, RoundedCornerShape(28.dp))
+            .clip(RoundedCornerShape(28.dp))
+            .background(C.White)
+            .clickable { onZone(z) }
+            .testTag("zone_${z.id}")
+            .padding(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(66.dp).clip(RoundedCornerShape(22.dp)).background(z.tint), contentAlignment = Alignment.Center) {
+            Text(z.icon, fontSize = 36.sp)
+        }
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(z.title, style = MaterialTheme.typography.titleMedium)
+            Text(if (z.ready) z.subtitle else "${z.subtitle} · قيد البناء 🛠️", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}

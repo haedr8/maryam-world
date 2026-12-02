@@ -1,0 +1,61 @@
+package com.maryamworld.app.data
+
+import android.content.Context
+import java.security.MessageDigest
+import java.security.SecureRandom
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+/** Small settings stored only on this device. The PIN is stored as a salted hash, never as text. */
+class Settings(context: Context) {
+    private val p = context.applicationContext.getSharedPreferences(NAME, Context.MODE_PRIVATE)
+
+    var setupDone: Boolean
+        get() = p.getBoolean("setup_done", false)
+        set(v) { p.edit().putBoolean("setup_done", v).apply() }
+
+    var currentChildId: Long
+        get() = p.getLong("current_child", -1L)
+        set(v) { p.edit().putLong("current_child", v).apply() }
+
+    /** Minutes per day, 0 = no limit. */
+    var dailyLimitMinutes: Int
+        get() = p.getInt("daily_limit", 0)
+        set(v) { p.edit().putInt("daily_limit", v).apply() }
+
+    var soundOn: Boolean
+        get() = p.getBoolean("sound", true)
+        set(v) { p.edit().putBoolean("sound", v).apply() }
+
+    fun setPin(pin: String) {
+        val salt = ByteArray(16).also { SecureRandom().nextBytes(it) }.toHex()
+        p.edit().putString("pin_salt", salt).putString("pin_hash", hash(salt, pin)).apply()
+    }
+
+    fun checkPin(pin: String): Boolean {
+        val salt = p.getString("pin_salt", null) ?: return false
+        return hash(salt, pin) == p.getString("pin_hash", null)
+    }
+
+    /** Seconds the child has used the app today (resets every day). */
+    fun usedSecondsToday(): Int =
+        if (p.getString("used_day", "") == today()) p.getInt("used_seconds", 0) else 0
+
+    fun addUsedSecond() {
+        val t = today()
+        val now = if (p.getString("used_day", "") == t) p.getInt("used_seconds", 0) else 0
+        p.edit().putString("used_day", t).putInt("used_seconds", now + 1).apply()
+    }
+
+    fun resetUsageToday() { p.edit().putInt("used_seconds", 0).putString("used_day", today()).apply() }
+
+    private fun today() = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+
+    private fun hash(salt: String, pin: String): String =
+        MessageDigest.getInstance("SHA-256").digest((salt + pin).toByteArray()).toHex()
+
+    private fun ByteArray.toHex() = joinToString("") { "%02x".format(it) }
+
+    companion object { const val NAME = "settings" }
+}

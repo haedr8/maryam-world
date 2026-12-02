@@ -19,8 +19,20 @@ android {
         vectorDrawables { useSupportLibrary = true }
     }
 
+    // Release signing comes from GitHub secrets (never stored in the repository).
+    val ks = System.getenv("SIGNING_KEYSTORE_FILE")
+    signingConfigs {
+        if (ks != null && file(ks).exists()) create("release") {
+            storeFile = file(ks)
+            storePassword = System.getenv("SIGNING_STORE_PASSWORD")
+            keyAlias = System.getenv("SIGNING_KEY_ALIAS")
+            keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

@@ -34,7 +34,7 @@ import java.util.Calendar
 import java.util.Locale
 
 /** Numbers behind the parent report. Pure Kotlin – covered by unit tests. */
-class ReportData(progress: List<Progress>, days: List<DayStat>, today: Calendar = Calendar.getInstance()) {
+class ReportData(private val progress: List<Progress>, days: List<DayStat>, today: Calendar = Calendar.getInstance()) {
     private val by = progress.associateBy { it.skill }
     private fun p(k: String) = by[k]
     private fun learned(keys: List<String>) = keys.count { Mastery.learned(p(it)) }

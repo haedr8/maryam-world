@@ -1,0 +1,51 @@
+name: Release build (AAB for Google Play + APK)
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - name: Restore signing key from secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > $RUNNER_TEMP/release.jks
+            echo "SIGNING_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> $GITHUB_ENV
+            echo "Signing key found."
+          else
+            echo "::warning::No SIGNING_KEYSTORE_BASE64 secret – building UNSIGNED release files."
+          fi
+      - name: Build release AAB + APK
+        env:
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: gradle bundleRelease assembleRelease --stacktrace
+      - name: Collect files
+        run: |
+          mkdir -p out
+          cp app/build/outputs/bundle/release/*.aab out/maryam-world-release.aab
+          cp app/build/outputs/apk/release/*.apk out/maryam-world-release.apk
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: release, path: out }
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$GITHUB_REF" != refs/tags/* ]]; then TAG="release-${GITHUB_RUN_NUMBER}"; fi
+          gh release create "$TAG" out/* -R ${{ github.repository }} --title "عالم مريم التعليمي $TAG" --notes "نسخة الإصدار: AAB لـ Google Play و APK للتثبيت المباشر."

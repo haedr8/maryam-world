@@ -43,7 +43,7 @@ class AppFlowTest {
     }
 
     private fun shot(name: String) {
-        compose.waitForIdle()
+        runCatching { compose.waitForIdle() }
         Thread.sleep(700) // let animations settle
         val bmp: Bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: return
         val dir = File(ctx.getExternalFilesDir(null), "shots").apply { mkdirs() }

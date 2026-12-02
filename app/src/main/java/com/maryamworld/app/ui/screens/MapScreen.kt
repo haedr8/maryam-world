@@ -1,5 +1,6 @@
 package com.maryamworld.app.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -28,8 +29,8 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.maryamworld.app.ZONES
 import com.maryamworld.app.Zone
 import com.maryamworld.app.data.Child
@@ -76,12 +77,12 @@ private fun ZoneCard(z: Zone, modifier: Modifier, onZone: (Zone) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(66.dp).clip(RoundedCornerShape(22.dp)).background(z.tint), contentAlignment = Alignment.Center) {
-            Text(z.icon, fontSize = 36.sp)
+            Image(painterResource(z.icon), contentDescription = null, modifier = Modifier.size(46.dp))
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(z.title, style = MaterialTheme.typography.titleMedium)
-            Text(if (z.ready) z.subtitle else "${z.subtitle} · قيد البناء 🛠️", style = MaterialTheme.typography.bodySmall)
+            Text(if (z.ready) z.subtitle else "${z.subtitle} · قيد البناء", style = MaterialTheme.typography.bodySmall)
         }
     }
 }

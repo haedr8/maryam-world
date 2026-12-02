@@ -3,6 +3,20 @@
 set -u
 OUT="out/$1"; mkdir -p "$OUT/shots"
 PKG=com.maryamworld.app
+# Old emulators (Android 6/7) encrypt their disk on first boot and then restart the whole
+# system. Wait for that to finish, otherwise the test is killed half-way.
+for i in $(seq 1 90); do
+  st=$(adb shell getprop ro.crypto.state 2>/dev/null | tr -d '\r')
+  prog=$(adb shell getprop vold.encrypt_progress 2>/dev/null | tr -d '\r')
+  boot=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+  if [ "$st" = "encrypted" ] && [ -z "$prog" ] && [ "$boot" = "1" ]; then break; fi
+  sleep 5
+done
+adb wait-for-device
+until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; do sleep 2; done
+until adb shell pm path android > /dev/null 2>&1; do sleep 2; done
+sleep 10
+echo "crypto=$(adb shell getprop ro.crypto.state) waited=${i}x5s" > "$OUT/boot.txt"
 adb logcat -c || true
 adb install -r app/build/outputs/apk/debug/app-debug.apk > "$OUT/install.txt" 2>&1
 adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> "$OUT/install.txt" 2>&1

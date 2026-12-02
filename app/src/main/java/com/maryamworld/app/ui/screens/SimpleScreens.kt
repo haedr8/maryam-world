@@ -78,7 +78,7 @@ private object KidColors {
 @Composable
 fun ZoneComingScreen(zone: Zone, child: Child, onBack: () -> Unit) {
     MaryamCentered(
-        "${zone.icon}  ${zone.title}",
+        zone.title,
         "هذا المكان قيد البناء الآن يا ${child.name}. سيفتح قريباً إن شاء الله!",
         "رجوع إلى العالم", "zone_back", onBack,
     )

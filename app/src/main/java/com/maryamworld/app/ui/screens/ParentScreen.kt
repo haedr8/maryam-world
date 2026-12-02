@@ -51,7 +51,7 @@ fun ParentScreen(vm: AppViewModel, children: List<Child>, current: Child?) {
 
         Card(w) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("👨‍👩‍👧 الأطفال", style = MaterialTheme.typography.titleLarge)
+                Text("👪 الأطفال", style = MaterialTheme.typography.titleLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     children.forEach { c -> Chip("${c.name} ★${c.stars}", c.id == current?.id, "pchild_${c.id}") { vm.selectChild(c.id); msg = null } }
                     Chip("＋ طفل جديد", false, "add_child") {
@@ -122,14 +122,14 @@ fun ParentScreen(vm: AppViewModel, children: List<Child>, current: Child?) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ChildEditor(c: Child, count: Int, vm: AppViewModel, w: Modifier, say: (String) -> Unit) {
+private fun ChildEditor(c: Child, count: Int, vm: AppViewModel, modifier: Modifier, say: (String) -> Unit) {
     // Re-created whenever another child is selected (key = child id).
     var name by remember(c.id) { mutableStateOf(c.name) }
     var gender by remember(c.id) { mutableStateOf(if (c.isGirl) Gender.GIRL else Gender.BOY) }
     var age by remember(c.id) { mutableStateOf(c.age) }
     var confirmReset by remember(c.id) { mutableStateOf(false) }
     var confirmDelete by remember(c.id) { mutableStateOf(false) }
-    Card(w) {
+    Card(modifier) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("✏️ ملف ${c.name}", style = MaterialTheme.typography.titleLarge)
             OutlinedTextField(name, { name = it.take(20) }, label = { Text("الاسم") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("child_name"))

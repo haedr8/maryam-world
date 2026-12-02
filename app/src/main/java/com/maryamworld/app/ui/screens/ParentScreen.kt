@@ -120,12 +120,12 @@ fun ParentScreen(vm: AppViewModel, children: List<Child>, current: Child?) {
                 Text("🗺️ المناطق والقصص", style = MaterialTheme.typography.titleLarge)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("فتح كل المناطق والمستويات بدون نجوم", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                    Switch(checked = vm.unlockAll, onCheckedChange = { vm.setUnlockAll(it) }, modifier = Modifier.testTag("unlock_all"))
+                    Switch(checked = vm.unlockAll, onCheckedChange = { vm.changeUnlockAll(it) }, modifier = Modifier.testTag("unlock_all"))
                 }
                 Text("إيقاف قصص قبل النوم تلقائياً بعد:", style = MaterialTheme.typography.bodyLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf(0, 5, 10, 15, 20, 30).forEach { m ->
-                        Chip(if (m == 0) "بدون إيقاف" else "$m دقيقة", vm.storyMinutes == m, "story_min_$m") { vm.setStoryMinutes(m) }
+                        Chip(if (m == 0) "بدون إيقاف" else "$m دقيقة", vm.storyMinutes == m, "story_min_$m") { vm.changeStoryMinutes(m) }
                     }
                 }
             }

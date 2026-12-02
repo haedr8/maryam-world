@@ -233,7 +233,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun setLimit(min: Int) { limitMinutes = min; settings.dailyLimitMinutes = min }
     fun giveMoreTimeToday() = settings.resetUsageToday()
     fun setSound(on: Boolean) { soundOn = on; settings.soundOn = on; speaker.enabled = on; if (!on) speaker.stop() }
-    fun setUnlockAll(on: Boolean) { unlockAll = on; settings.unlockAll = on }
-    fun setStoryMinutes(m: Int) { storyMinutes = m; settings.storyMinutes = m; bedtimeStartedAt = 0L }
+    fun changeUnlockAll(on: Boolean) { unlockAll = on; settings.unlockAll = on }
+    fun changeStoryMinutes(m: Int) { storyMinutes = m; settings.storyMinutes = m; bedtimeStartedAt = 0L }
     fun changePin(pin: String) = settings.setPin(pin)
 }

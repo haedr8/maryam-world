@@ -8,6 +8,7 @@ import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
@@ -98,7 +99,7 @@ class AppFlowTest {
             compose.waitUntil(8_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("ملف طفل 2", substring = true)).fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithTag("child_name").performScrollTo().performTextReplacement("علي")
             compose.onNodeWithTag("child_name").assert(androidx.compose.ui.test.hasText("علي"))
-            androidx.test.espresso.Espresso.closeSoftKeyboard()
+            compose.onNodeWithTag("child_name").performImeAction() // the keyboard's "Done" key closes it
             compose.waitForIdle(); Thread.sleep(800)
             compose.onNodeWithTag("save_child").performScrollTo().performClick()
             compose.waitUntil(8_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("ملف علي", substring = true)).fetchSemanticsNodes().isNotEmpty() }

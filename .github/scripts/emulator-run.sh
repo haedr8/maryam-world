@@ -16,6 +16,9 @@ adb wait-for-device
 until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; do sleep 2; done
 until adb shell pm path android > /dev/null 2>&1; do sleep 2; done
 sleep 10
+# Slow CI emulators sometimes show "Pixel Launcher isn't responding": hide such system dialogs.
+adb shell settings put global hide_error_dialogs 1 || true
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1 || true
 echo "crypto=$(adb shell getprop ro.crypto.state) waited=${i}x5s" > "$OUT/boot.txt"
 adb logcat -c || true
 adb install -r app/build/outputs/apk/debug/app-debug.apk > "$OUT/install.txt" 2>&1

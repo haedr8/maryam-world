@@ -93,7 +93,7 @@ private fun ItemTile(i: Item, done: Boolean, tag: String, onClick: () -> Unit) {
             if (i.color != null) ColorDot(i.color, 60.dp) else Pic(i.img, 64.dp)
             if (done) Text("★", color = C.Sun, fontSize = 18.sp, modifier = Modifier.align(Alignment.TopStart))
         }
-        Text(i.ar, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, maxLines = 2)
+        Text(i.ar, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, maxLines = 4)
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Text(i.en, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, maxLines = 1)
         }

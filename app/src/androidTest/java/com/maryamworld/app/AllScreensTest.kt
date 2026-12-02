@@ -34,7 +34,7 @@ class AllScreensTest {
     private val ctx: Context get() = InstrumentationRegistry.getInstrumentation().targetContext
 
     @Before fun fresh() {
-        ctx.deleteDatabase(AppDatabase.NAME)
+        AppDatabase.get(ctx).clearAllTables() // the database stays open between tests, so empty it
         ctx.getSharedPreferences(Settings.NAME, Context.MODE_PRIVATE).edit().clear().commit()
         Settings(ctx).unlockAll = true      // open every area and level
         Settings(ctx).soundOn = false       // quiet and fast

@@ -151,13 +151,13 @@ fun StoryScreen(vm: AppViewModel, child: Child, storyId: String, onExit: () -> U
                 MaryamSays("انتهى وقت الحكايات. تصبح على خير 🌙", maryam.mood)
                 BigButton("رجوع", Modifier.widthIn(min = 220.dp), color = C.Plum, tag = "story_exit", onClick = onExit)
             }
-            done -> {
+            done || question >= s.questions.size -> {
                 MaryamSays(if (s.bedtime) "تصبح على خير يا ${child.name} 🌙" else "انتهت القصة! تعلّمنا: ${s.lesson}", maryam.mood)
                 Text(s.title, style = MaterialTheme.typography.headlineMedium, color = ink, modifier = Modifier.testTag("story_done"))
                 if (!s.bedtime) Text("★ +٢", fontSize = 36.sp, color = C.Sun, fontWeight = FontWeight.Bold)
                 BigButton("مكتبة الحكايات", Modifier.widthIn(min = 220.dp), color = C.Plum, tag = "story_exit", onClick = onExit)
             }
-            question >= 0 -> {
+            question in s.questions.indices -> {
                 val q = s.questions[question]
                 MaryamSays("سؤال عن القصة: ${q.q}", maryam.mood)
                 q.options.forEachIndexed { i, o ->

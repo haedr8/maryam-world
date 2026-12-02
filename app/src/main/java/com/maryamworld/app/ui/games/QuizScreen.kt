@@ -1,7 +1,5 @@
 package com.maryamworld.app.ui.games
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -202,12 +200,11 @@ fun VisualView(v: Visual) {
             Text(v.text, fontSize = 52.sp, fontWeight = FontWeight.Bold, color = C.Blue)
         }
         is Visual.Apples -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            var phase by remember(v) { mutableIntStateOf(0) }
-            LaunchedEffect(v) { delay(900); phase = 1 }
-            ItemsRow(v.a, v.img, fadeLast = if (v.op == '-' && phase == 1) v.b else 0)
+            // a apples (+ b more) or a apples with the last b greyed out (they "went away")
+            ItemsRow(v.a, v.img, fadeLast = if (v.op == '-') v.b else 0)
             if (v.op == '+') {
                 Text("+", fontSize = 34.sp, fontWeight = FontWeight.Bold)
-                Box(Modifier.alpha(if (phase == 1) 1f else 0f)) { ItemsRow(v.b, v.img, 0) }
+                ItemsRow(v.b, v.img, 0)
             }
         }
         is Visual.TwoGroups -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -226,9 +223,7 @@ fun VisualView(v: Visual) {
 private fun ItemsRow(n: Int, img: String, fadeLast: Int, size: Int = 40) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         repeat(n) { i ->
-            val gone = i >= n - fadeLast
-            val a by animateFloatAsState(if (gone) .18f else 1f, tween(600), label = "fade")
-            Pic(img, size.dp, Modifier.alpha(a))
+            Pic(img, size.dp, Modifier.alpha(if (i >= n - fadeLast) .2f else 1f))
         }
     }
 }

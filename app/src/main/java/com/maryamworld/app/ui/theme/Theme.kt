@@ -11,6 +11,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import com.maryamworld.app.R
@@ -33,7 +34,8 @@ object C {
 
 val Baloo = FontFamily(Font(R.font.baloo_bhaijaan2, FontWeight.Normal))
 
-private val base = TextStyle(fontFamily = Baloo, color = C.Ink)
+// TextDirection.Content: Arabic sentences flow right-to-left, English ones left-to-right (correct "?" and "!").
+private val base = TextStyle(fontFamily = Baloo, color = C.Ink, textDirection = TextDirection.Content)
 private val type = Typography(
     displayLarge = base.copy(fontSize = 44.sp, fontWeight = FontWeight.Bold, lineHeight = 52.sp),
     headlineMedium = base.copy(fontSize = 28.sp, fontWeight = FontWeight.Bold, lineHeight = 36.sp),

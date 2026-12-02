@@ -252,7 +252,8 @@ fun MovingLettersGame(vm: AppViewModel, child: Child, onExit: () -> Unit) {
             bubbles.forEachIndexed { i, b ->
                 val col = (i + .5f) / bubbles.size
                 val wave = if (i % 2 == 0) phase else 1f - phase
-                val y = h * (.1f + .62f * ((wave + i * .19f) % 1f))
+                val spread = listOf(.05f, .55f, .3f, .8f, .15f)[i % 5]
+                val y = h * (.06f + .66f * ((wave * .5f + spread) % 1f))
                 Box(
                     Modifier.offset(x = w * col - 38.dp, y = y).size(76.dp).shadow(4.dp, CircleShape).clip(CircleShape)
                         .background(listOf(C.Coral, C.Sun, C.Mint, C.Plum, C.Blue)[i % 5])

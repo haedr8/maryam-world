@@ -1,6 +1,6 @@
 """Turns recordings into the app's audio files: app/src/main/assets/audio/<lang>/<key>.mp3
 
-  python3 tools/prepare_audio.py batch RECORDING BATCH      # one recording of a whole batch, lines separated by ~2 s of silence
+  python3 tools/prepare_audio.py batch RECORDING BATCH [START COUNT]  # a whole batch (or part of it), lines separated by ~2 s of silence
   python3 tools/prepare_audio.py single RECORDING KEY LANG  # one recording of one line
   python3 tools/prepare_audio.py status                     # how many lines of each batch are recorded
 
@@ -46,7 +46,7 @@ def find_lines(path, expected):
 
 def encode(src, start, end, dst):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    pad_s, pad_e = max(0, start - 0.08), end + 0.12
+    pad_s, pad_e = max(0, start - 0.08), end + 0.2
     af = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,"
           "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse,"
           "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11,apad=pad_dur=0.12")
@@ -77,6 +77,9 @@ def main():
         lst = [r for r in rs if r["batch"] == batch]
         if not lst:
             sys.exit(f"unknown batch {batch}")
+        if len(sys.argv) > 5:  # part of a batch: START COUNT (0-based)
+            a0, n = int(sys.argv[4]), int(sys.argv[5])
+            lst = lst[a0:a0 + n]
         segs, tried = find_lines(src, len(lst))
         if segs is None:
             print(f"MISMATCH: batch {batch} has {len(lst)} lines, the recording has {tried} parts. Nothing saved.")

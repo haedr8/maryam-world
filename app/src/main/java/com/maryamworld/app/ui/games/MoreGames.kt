@@ -123,7 +123,7 @@ fun MemoryGame(vm: AppViewModel, child: Child, onExit: () -> Unit) {
                     Modifier.width(96.dp).aspectRatio(.8f).shadow(4.dp, RoundedCornerShape(20.dp)).clip(RoundedCornerShape(20.dp))
                         .background(if (a.id in found) C.Mint.copy(alpha = .25f) else if (up) C.White else C.Plum)
                         .clickable(enabled = !up && !busy) {
-                            open.add(i); vm.speaker.say(a.ar, key = a.id)
+                            open.add(i); com.maryamworld.app.Sfx.play(com.maryamworld.app.Sfx.S.FLIP); vm.speaker.say(a.ar, key = a.id)
                             if (open.size == 2) {
                                 busy = true
                                 val (x, y) = open.toList()

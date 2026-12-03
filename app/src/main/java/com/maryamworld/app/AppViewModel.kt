@@ -56,6 +56,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val db = AppDatabase.get(app)
     val settings = Settings(app)
     val speaker = Speaker(app).also { it.enabled = settings.soundOn }
+    init { Sfx.init(app); Sfx.enabled = settings.soundOn }
     private val recorder = Recorder(db)
     private val childIdFlow = MutableStateFlow(settings.currentChildId)
 
@@ -233,7 +234,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setLimit(min: Int) { limitMinutes = min; settings.dailyLimitMinutes = min }
     fun giveMoreTimeToday() = settings.resetUsageToday()
-    fun setSound(on: Boolean) { soundOn = on; settings.soundOn = on; speaker.enabled = on; if (!on) speaker.stop() }
+    fun setSound(on: Boolean) { soundOn = on; settings.soundOn = on; speaker.enabled = on; Sfx.enabled = on; if (!on) speaker.stop() }
     fun changeUnlockAll(on: Boolean) { unlockAll = on; settings.unlockAll = on }
     fun changeStoryMinutes(m: Int) { storyMinutes = m; settings.storyMinutes = m; bedtimeStartedAt = 0L }
     fun changePin(pin: String) = settings.setPin(pin)

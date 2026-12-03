@@ -90,6 +90,16 @@ class MaryamController(initial: MaryamEvent, private val scope: CoroutineScope) 
 
     fun react(event: MaryamEvent) {
         job?.cancel()
+        when (event) {
+            MaryamEvent.Correct -> com.maryamworld.app.Sfx.play(com.maryamworld.app.Sfx.S.CORRECT)
+            MaryamEvent.Wrong -> com.maryamworld.app.Sfx.play(com.maryamworld.app.Sfx.S.WRONG)
+            MaryamEvent.Achievement -> com.maryamworld.app.Sfx.play(com.maryamworld.app.Sfx.S.STAR)
+            MaryamEvent.LessonComplete, MaryamEvent.BigReward -> {
+                com.maryamworld.app.Sfx.play(com.maryamworld.app.Sfx.S.WIN)
+                com.maryamworld.app.ui.common.Celebrate.fire()
+            }
+            else -> {}
+        }
         val ms = event.reactionMs
         if (ms == null) { setBase(event); return }
         mood = event.mood

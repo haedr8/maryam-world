@@ -127,6 +127,7 @@ fun AppRoot(vm: AppViewModel, exit: () -> Unit) {
                     }
                 }
             }
+            com.maryamworld.app.ui.common.ConfettiOverlay()
             notice?.let { n ->
                 Text(n, color = C.White, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center,
                     modifier = Modifier.align(Alignment.BottomCenter).padding(16.dp).clip(RoundedCornerShape(18.dp)).background(C.Ink).padding(14.dp).testTag("notice"))

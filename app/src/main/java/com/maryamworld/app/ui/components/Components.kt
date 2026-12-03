@@ -92,7 +92,7 @@ fun BigButton(
             .shadow(if (enabled) 5.dp else 0.dp, RoundedCornerShape(24.dp))
             .clip(RoundedCornerShape(24.dp))
             .background(if (enabled) color else color.copy(alpha = .4f))
-            .clickable(enabled = enabled, onClick = onClick)
+            .clickable(enabled = enabled) { com.maryamworld.app.Sfx.play(com.maryamworld.app.Sfx.S.TAP); onClick() }
             .then(if (tag != null) Modifier.testTag(tag) else Modifier)
             .padding(horizontal = 20.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,

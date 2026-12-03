@@ -43,7 +43,7 @@ App name (max 30):
 Maryam World – Kids Learning
 
 Short description (max 80):
-Learn letters, numbers, manners & stories with Maryam – Arabic & English, offline
+Learn letters, numbers, manners & stories with Maryam – Arabic/English, offline
 
 Full description:
 Maryam World is a fun, safe learning app for children aged 2 to 10, guided by Maryam – a sweet little girl who cheers your child on at every step.

@@ -44,9 +44,9 @@ def find_lines(path, expected):
                 return segs, None
     return None, sorted(set(tried))
 
-def encode(src, start, end, dst):
+def encode(src, start, end, dst, pad=True):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    pad_s, pad_e = max(0, start - 0.08), end + 0.2
+    pad_s, pad_e = (max(0, start - 0.08), end + 0.2) if pad else (start, end)
     af = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,"
           "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse,"
           "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11,apad=pad_dur=0.12")

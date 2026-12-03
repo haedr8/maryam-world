@@ -3,6 +3,7 @@ name: Release build (AAB for Google Play + APK)
 on:
   workflow_dispatch:
   push:
+    branches: [release]
     tags: ['v*']
 
 permissions:
@@ -40,6 +41,13 @@ jobs:
           cp app/build/outputs/bundle/release/*.aab out/maryam-world-release.aab
           cp app/build/outputs/apk/release/*.apk out/maryam-world-release.apk
           ls -la out
+      - name: Check the signature (must be the owner's upload key)
+        run: |
+          FP=$(keytool -printcert -jarfile out/maryam-world-release.apk | grep -m1 'SHA256:' | awk '{print $2}')
+          echo "APK signed with: $FP"
+          if [ "$FP" != "DF:36:67:DE:BA:FB:C3:B3:3B:7A:D6:91:60:94:C5:EE:77:E1:27:6D:8D:A8:62:FC:20:42:96:12:56:27:CC:C2" ]; then
+            echo "::error::Release is not signed with the upload key – check the 4 SIGNING_* secrets."; exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with: { name: release, path: out }
       - name: Publish GitHub release

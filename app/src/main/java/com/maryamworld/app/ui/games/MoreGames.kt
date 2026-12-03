@@ -398,8 +398,8 @@ fun SpotDifferenceGame(vm: AppViewModel, child: Child, onExit: () -> Unit) {
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp).testTag("spot_screen"), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (finished) { FinishCard(child, "اكتشف الاختلاف", maryam, { game++ }, onExit); return@Column }
-        MaryamSays("$intro! (${arDigits(found.size)} من ${arDigits(r.diffs.size)})", maryam.mood)
-        Text("الجولة ${arDigits(round + 1)} من ${arDigits(rounds)}", style = MaterialTheme.typography.bodyLarge, color = C.Ink)
+        MaryamSays("$intro! (${arDigits("${found.size}")} من ${arDigits("${r.diffs.size}")})", maryam.mood)
+        Text("الجولة ${arDigits("${round + 1}")} من ${arDigits("${rounds}")}", style = MaterialTheme.typography.bodyLarge, color = C.Ink)
         val cols = if (cells == 6) 3 else if (cells == 4) 2 else 3
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val wide = maxWidth > 600.dp

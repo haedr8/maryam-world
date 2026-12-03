@@ -106,4 +106,27 @@ class LogicTest {
             assertTrue("unknown recording $rel", rel in known)
         }
     }
+
+    @Test fun spotTheDifferenceRounds() {
+        val pool = com.maryamworld.app.content.Content.animals.all.map { it.img }
+        for (age in com.maryamworld.app.data.AgeGroup.entries) {
+            val (cells, diffs) = com.maryamworld.app.ui.games.spotSize(age)
+            repeat(50) { n ->
+                val r = com.maryamworld.app.ui.games.makeSpotRound(pool, cells, diffs, kotlin.random.Random(n))
+                assertEquals(cells, r.first.size); assertEquals(cells, r.second.size)
+                assertEquals(diffs, r.diffs.size)
+                for (i in 0 until cells) assertEquals("cell $i", i in r.diffs, r.first[i] != r.second[i])
+                // a changed picture never repeats another picture of either side, so there is only one right answer
+                for (i in r.diffs) assertTrue(r.second[i] !in r.first && r.second.count { it == r.second[i] } == 1)
+            }
+        }
+    }
+
+    @Test fun everyGameLightsItsDoneBadge() {
+        val child = com.maryamworld.app.data.Child(id = 1, name = "م", ageGroup = com.maryamworld.app.data.AgeGroup.A6_8.name)
+        val games = com.maryamworld.app.ZONES.first { it.id == "games" }
+        val keys = com.maryamworld.app.ui.screens.activitiesFor(games, child, emptyList(), unlockAll = true).map { com.maryamworld.app.ui.screens.doneSkillOf(it) }
+        assertTrue("lesson:SPOTDIFF" in keys); assertTrue("lesson:MEMORY" in keys); assertTrue("help:toys" in keys)
+        assertEquals(keys.size, keys.toSet().size)
+    }
 }

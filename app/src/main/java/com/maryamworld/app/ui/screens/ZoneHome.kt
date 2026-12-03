@@ -45,6 +45,17 @@ import com.maryamworld.app.ui.theme.C
 data class Activity(val id: String, val title: String, val subtitle: String, val img: String, val screen: Screen, val lockedText: String? = null)
 
 /** Lesson key recorded when a quiz lesson is finished (one per level). */
+/** The progress record a finished activity writes, so its "done" badge can light up. */
+fun doneSkillOf(a: Activity): String = when (val s = a.screen) {
+    is Screen.Quiz -> lessonKey(s.kind, s.level)
+    Screen.Memory -> "lesson:MEMORY"
+    Screen.SpotDiff -> "lesson:SPOTDIFF"
+    Screen.MovingLetters -> "lesson:MOVING_LETTERS"
+    is Screen.TapOrder -> if (s.numbers) "lesson:ORDER_NUMBERS" else "lesson:SPELL"
+    is Screen.Drag -> "help:${s.taskId}"
+    else -> "lesson:${a.id}"
+}
+
 fun lessonKey(kind: QuizKind, level: Int) = "lesson:${kind.name}" + if (level > 1) "_L$level" else ""
 
 private val levelNames = listOf("", "سهل", "متوسط", "متقدم")
@@ -111,6 +122,7 @@ fun activitiesFor(zone: Zone, child: Child, progress: List<Progress>, unlockAll:
         )
         "games" -> listOfNotNull(
             Activity("memory", "لعبة الذاكرة", "", "rabbit", Screen.Memory),
+            Activity("spot", "اكتشف الاختلاف", "", "giraffe", Screen.SpotDiff),
             quiz(QuizKind.WHERE_ANIMAL, "monkey"),
             quiz(QuizKind.PICK_PICTURE, "key"),
             quiz(QuizKind.LISTEN_AR_WORD, "ear"),
@@ -138,7 +150,8 @@ fun ZoneHomeScreen(vm: AppViewModel, zone: Zone, child: Child, onOpen: (Screen) 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp).testTag("zone_home"), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         MaryamSays(if (child.isGirl) "ماذا تحبين أن نفعل في ${zone.title}؟" else "ماذا تحب أن نفعل في ${zone.title}؟", MaryamEvent.Explaining.mood)
         list.forEach { a ->
-            val done = progress.any { it.skill == "lesson:${a.id}" || it.skill.startsWith("lesson:${a.id.substringBefore('_')}") }
+            val doneKey = doneSkillOf(a)
+            val done = progress.any { it.skill == doneKey || it.skill == "lesson:${a.id}" || (a.screen !is Screen.Quiz && it.skill.startsWith("lesson:${a.id.substringBefore('_')}")) }
             Row(
                 Modifier.fillMaxWidth().widthIn(max = 640.dp).shadow(5.dp, RoundedCornerShape(26.dp)).clip(RoundedCornerShape(26.dp))
                     .background(C.White).alpha(if (a.lockedText != null) .55f else 1f)

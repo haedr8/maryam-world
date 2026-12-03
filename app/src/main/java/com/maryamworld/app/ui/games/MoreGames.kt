@@ -336,3 +336,101 @@ fun DragGame(vm: AppViewModel, child: Child, taskId: String, onExit: () -> Unit)
         Text("مهام آمنة فقط: لا نار ولا سكاكين ولا كهرباء ولا منظفات.", style = MaterialTheme.typography.bodySmall)
     }
 }
+
+// ------------------------------------------------------------------ spot the difference
+
+/** One round: the first picture's cells and the indexes that are different in the second one. */
+data class SpotRound(val first: List<String>, val second: List<String>, val diffs: Set<Int>)
+
+/** Size of the pictures and how many differences, by age: 4 cells/1, 6 cells/2, 9 cells/3. */
+fun spotSize(age: AgeGroup): Pair<Int, Int> = when (age) {
+    AgeGroup.A2_3 -> 4 to 1
+    AgeGroup.A4_5 -> 6 to 2
+    else -> 9 to 3
+}
+
+/** Builds a round from a pool of picture names; the changed cells always get a picture not used elsewhere. */
+fun makeSpotRound(pool: List<String>, cells: Int, diffs: Int, rnd: Random = Random.Default): SpotRound {
+    val picked = pool.distinct().shuffled(rnd)
+    val first = picked.take(cells)
+    val spare = picked.drop(cells).take(diffs)
+    val at = (0 until cells).shuffled(rnd).take(diffs)
+    val second = first.toMutableList()
+    at.forEachIndexed { k, i -> second[i] = spare[k] }
+    return SpotRound(first, second, at.toSet())
+}
+
+@Composable
+fun SpotDifferenceGame(vm: AppViewModel, child: Child, onExit: () -> Unit) {
+    var game by remember { mutableIntStateOf(0) }
+    var round by remember(game) { mutableIntStateOf(0) }
+    val rounds = 3
+    val (cells, diffCount) = spotSize(child.age)
+    val pool = remember { (Content.animals.all + Content.books.getValue("home").all + Content.books.getValue("plants").all).map { it.img } }
+    val r = remember(game, round) { makeSpotRound(pool, cells, diffCount) }
+    val found = remember(game, round) { mutableStateListOf<Int>() }
+    var wrongTaps by remember(game, round) { mutableIntStateOf(0) }
+    var finished by remember(game) { mutableStateOf(false) }
+    val maryam = rememberMaryam(MaryamEvent.Question)
+    val scope = rememberCoroutineScope()
+    val intro = "ابحث عن الأشياء المختلفة بين الصورتين"
+    LaunchedEffect(game, round) { maryam.setBase(MaryamEvent.Question); delay(300); vm.speaker.say(intro) }
+
+    fun tap(i: Int) {
+        if (i in found || finished) return
+        if (i in r.diffs) {
+            found.add(i)
+            vm.answer("game:spot", true, wrongTaps == 0)
+            maryam.react(MaryamEvent.Correct)
+            vm.speaker.say(r.second[i].let { img -> (Content.books.values.flatMap { it.all }.firstOrNull { it.img == img }?.ar) ?: praise(child) })
+            if (found.size == r.diffs.size) scope.launch {
+                delay(1200)
+                vm.speaker.say(praise(child)); delay(1300)
+                if (round + 1 >= rounds) { finished = true; finish(vm, child, maryam, "lesson:SPOTDIFF") } else round++
+            }
+        } else {
+            wrongTaps++
+            vm.answer("game:spot", false, false)
+            maryam.react(MaryamEvent.Wrong)
+            vm.speaker.say(encourageAfterWrong(child.isGirl))
+        }
+    }
+
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp).testTag("spot_screen"), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (finished) { FinishCard(child, "اكتشف الاختلاف", maryam, { game++ }, onExit); return@Column }
+        MaryamSays("$intro! (${arDigits(found.size)} من ${arDigits(r.diffs.size)})", maryam.mood)
+        Text("الجولة ${arDigits(round + 1)} من ${arDigits(rounds)}", style = MaterialTheme.typography.bodyLarge, color = C.Ink)
+        val cols = if (cells == 6) 3 else if (cells == 4) 2 else 3
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val wide = maxWidth > 600.dp
+            val panel: @Composable (List<String>, String) -> Unit = { pics, tag ->
+                Column(
+                    Modifier.shadow(4.dp, RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp)).background(C.White).padding(10.dp).testTag(tag),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    pics.chunked(cols).forEachIndexed { row, line ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            line.forEachIndexed { c, img ->
+                                val i = row * cols + c
+                                val hit = i in found
+                                Box(
+                                    Modifier.size(if (cells == 9) 84.dp else 100.dp).clip(RoundedCornerShape(16.dp))
+                                        .background(if (hit) C.Mint.copy(alpha = .22f) else C.Sky.copy(alpha = .08f))
+                                        .border(if (hit) 4.dp else 0.dp, if (hit) C.Mint else Color.Transparent, RoundedCornerShape(16.dp))
+                                        .clickable { tap(i) }
+                                        .testTag("${tag}_$i"),
+                                    contentAlignment = Alignment.Center,
+                                ) { Pic(img, if (cells == 9) 60.dp else 72.dp) }
+                            }
+                        }
+                    }
+                }
+            }
+            if (wide) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterHorizontally)) {
+                panel(r.first, "spot_a"); panel(r.second, "spot_b")
+            } else Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                panel(r.first, "spot_a"); panel(r.second, "spot_b")
+            }
+        }
+    }
+}

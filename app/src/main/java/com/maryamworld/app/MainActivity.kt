@@ -32,6 +32,7 @@ import com.maryamworld.app.ui.screens.SetupScreen
 import com.maryamworld.app.content.Content
 import com.maryamworld.app.ui.games.DragGame
 import com.maryamworld.app.ui.games.MemoryGame
+import com.maryamworld.app.ui.games.SpotDifferenceGame
 import com.maryamworld.app.ui.games.MovingLettersGame
 import com.maryamworld.app.ui.games.QuizScreen
 import com.maryamworld.app.ui.games.TapOrderGame
@@ -114,6 +115,7 @@ fun AppRoot(vm: AppViewModel, exit: () -> Unit) {
                         Screen.Numbers -> NumbersScreen(vm, child!!)
                         is Screen.Quiz -> QuizScreen(vm, child!!, st.kind, st.level) { vm.back() }
                         Screen.Memory -> MemoryGame(vm, child!!) { vm.back() }
+                        Screen.SpotDiff -> SpotDifferenceGame(vm, child!!) { vm.back() }
                         is Screen.TapOrder -> TapOrderGame(vm, child!!, st.numbers) { vm.back() }
                         Screen.MovingLetters -> MovingLettersGame(vm, child!!) { vm.back() }
                         is Screen.Drag -> DragGame(vm, child!!, st.taskId) { vm.back() }
@@ -142,6 +144,7 @@ fun titleOf(s: Screen): String = when (s) {
     Screen.Numbers -> "الأرقام"
     is Screen.Quiz -> s.kind.title
     Screen.Memory -> "لعبة الذاكرة"
+    Screen.SpotDiff -> "اكتشف الاختلاف"
     is Screen.TapOrder -> if (s.numbers) "رتّب الأرقام" else "رتّب الحروف"
     Screen.MovingLetters -> "الحروف المتحركة"
     is Screen.Drag -> Content.tasks.first { it.id == s.taskId }.title

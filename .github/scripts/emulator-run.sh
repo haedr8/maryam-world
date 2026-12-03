@@ -20,6 +20,7 @@ sleep 10
 adb shell settings put global hide_error_dialogs 1 || true
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1 || true
 echo "crypto=$(adb shell getprop ro.crypto.state) waited=${i}x5s" > "$OUT/boot.txt"
+adb logcat -G 16M > /dev/null 2>&1 || true
 adb logcat -c || true
 adb install -r app/build/outputs/apk/debug/app-debug.apk > "$OUT/install.txt" 2>&1
 adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> "$OUT/install.txt" 2>&1
@@ -31,7 +32,27 @@ adb shell am start -W -n $PKG/.MainActivity > "$OUT/startup.txt" 2>&1 || true
 sleep 4
 adb exec-out screencap -p > "$OUT/shots/99_cold_start.png" || true
 adb shell dumpsys meminfo $PKG | head -40 > "$OUT/memory.txt" 2>&1 || true
+
+# --- Stress test: thousands of random taps and swipes, like a small child playing ---
+adb shell am force-stop $PKG
+adb shell monkey -p $PKG -s 7 --throttle 60 --pct-syskeys 0 --pct-appswitch 3 --pct-anyevent 0 -v 6000 > "$OUT/monkey.txt" 2>&1 || true
+if grep -qE "// CRASH|// NOT RESPONDING" "$OUT/monkey.txt"; then MONKEY=FAIL; else MONKEY=PASS; fi
+{ echo "monkey: $MONKEY"; grep -E "Events injected|// CRASH|// NOT RESPONDING|Long Msg|Short Msg" "$OUT/monkey.txt" | head -20; } > "$OUT/monkey-summary.txt"
+adb exec-out screencap -p > "$OUT/shots/97_after_monkey.png" || true
+
+# --- The same app in other phone settings: big text, landscape, dark mode ---
+shot_fresh() { adb shell am force-stop $PKG; adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1; sleep 5; adb exec-out screencap -p > "$OUT/shots/$1.png" || true; }
+adb shell settings put system font_scale 1.3; shot_fresh 96_big_text; adb shell settings put system font_scale 1.0
+adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1
+shot_fresh 95_landscape; adb shell settings put system user_rotation 0
+if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 29 ]; then adb shell cmd uimode night yes > /dev/null 2>&1; shot_fresh 94_dark_mode; adb shell cmd uimode night no > /dev/null 2>&1; fi
 adb logcat -d > "$OUT/logcat.txt" 2>&1 || true
-grep -E "FATAL EXCEPTION|ANR in|AndroidRuntime" -A 25 "$OUT/logcat.txt" > "$OUT/crashes.txt" || true
-if grep -q "^OK (" "$OUT/test.txt"; then echo PASS > "$OUT/result.txt"; else echo FAIL > "$OUT/result.txt"; fi
+grep -E "FATAL EXCEPTION|ANR in" -A 25 "$OUT/logcat.txt" > "$OUT/crashes.txt" || true
+# only crashes of OUR app count (the emulator's own apps also crash sometimes)
+grep -E "FATAL EXCEPTION" -A 3 "$OUT/logcat.txt" | grep -E "Process: $PKG" > "$OUT/app-crashes.txt" || true
+grep -E "ANR in $PKG" "$OUT/logcat.txt" >> "$OUT/app-crashes.txt" || true
+# sentences the app spoke with the phone's voice because no recording exists
+grep -o "no-recording .*" "$OUT/logcat.txt" | sort | uniq -c | sort -rn > "$OUT/voice-gaps.txt" || true
+if grep -q "^OK (" "$OUT/test.txt" && [ "$MONKEY" = PASS ] && [ ! -s "$OUT/app-crashes.txt" ]; then echo PASS > "$OUT/result.txt"
+else echo "FAIL (tests: $(grep -c '^OK (' "$OUT/test.txt"), monkey: $MONKEY, app crashes: $(wc -l < "$OUT/app-crashes.txt"))" > "$OUT/result.txt"; fi
 cat "$OUT/result.txt"

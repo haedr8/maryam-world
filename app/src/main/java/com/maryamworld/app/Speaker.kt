@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import android.util.Log
 import java.util.Locale
 
 /**
@@ -65,9 +66,11 @@ class Speaker(context: Context) {
 
     fun say(text: String, lang: String = "ar", key: String? = null, onWord: ((Int, Int) -> Unit)? = null, done: (() -> Unit)? = null) {
         stop()
-        if (!enabled) { done?.invoke(); return }
         // the given key first, then the key of the same sentence (one recording can serve two places)
         val k = listOfNotNull(key, com.maryamworld.app.content.VoiceLines.keyFor(lang, text)).firstOrNull { hasAsset(lang, it) }
+        // The emulator tests collect these lines: every sentence that has no recording yet.
+        if (k == null && text.isNotBlank()) Log.i("MaryamVoice", "no-recording [$lang] ${text.trim()}")
+        if (!enabled) { done?.invoke(); return }
         if (k != null) { playAsset("audio/$lang/$k.mp3", done); return }
         val t = tts
         if (!ready || t == null) { done?.invoke(); return }

@@ -13,6 +13,18 @@ import org.junit.Test
 import kotlin.random.Random
 
 class LogicTest {
+    /** Every sentence the app knows has a real recording in both places it is used, and no file is left over. */
+    @Test fun everySentenceHasItsRecording() {
+        val dir = listOf(java.io.File("src/main/assets/audio"), java.io.File("app/src/main/assets/audio")).first { it.isDirectory }
+        val missing = com.maryamworld.app.content.VoiceLines.all
+            .map { (key, lang, _) -> "$lang/$key" }.distinct()
+            .filter { val f = java.io.File(dir, "$it.mp3"); !f.isFile || f.length() < 1500 }
+        assertTrue("missing or empty recordings: $missing", missing.isEmpty())
+        val known = com.maryamworld.app.content.VoiceLines.all.map { (key, lang, _) -> "$lang/$key.mp3" }.toSet()
+        val extra = listOf("ar", "en").flatMap { l -> java.io.File(dir, l).list().orEmpty().map { "$l/$it" } }.filter { it !in known }
+        assertTrue("recordings that no sentence uses: $extra", extra.isEmpty())
+    }
+
     @Test fun everyQuestionIsAnswerable() {
         for (age in AgeGroup.entries) for (level in 1..3) for (kind in QuizKind.entries) {
             val e = QuizEngine(age, level, Random(age.ordinal * 100 + level * 10 + kind.ordinal))

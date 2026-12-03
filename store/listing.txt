@@ -78,7 +78,7 @@ Made with love by a father for his daughter Maryam – and for every child who l
 الفئة (Category): Education / تعليم
 البريد الإلكتروني للتواصل: (حط إيميلك)
 رابط سياسة الخصوصية:
-https://haedr8.github.io/maryam-world/privacy.html
+https://github.com/haedr8/maryam-world/blob/main/PRIVACY.md
 
 الجمهور المستهدف (Target audience): 5 وأقل، 6-8، 9-12
 الإعلانات (Contains ads): لا – No

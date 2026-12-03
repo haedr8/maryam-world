@@ -118,7 +118,7 @@ fun StoryScreen(vm: AppViewModel, child: Child, storyId: String, onExit: () -> U
         vm.speaker.say(text, "ar", key = "story_${s.id}_$page",
             onWord = { start, _ -> word = starts.indexOfLast { it <= start }.coerceAtLeast(0) },
             done = { finished = true })
-        if (!vm.speaker.supportsWordTracking) {
+        if (!vm.speaker.supportsWordTracking || vm.speaker.hasRecording("ar", "story_${s.id}_$page")) {
             for (i in words.indices) { if (finished) break; word = i; delay(450L + words[i].length * 40L) }
         }
         var waited = 0
@@ -136,8 +136,8 @@ fun StoryScreen(vm: AppViewModel, child: Child, storyId: String, onExit: () -> U
         if (question >= s.questions.size && !done) {
             done = true
             vm.lessonDone("story:${s.id}")
-            if (s.bedtime) { maryam.setBase(MaryamEvent.StoryEnd); vm.speaker.say("تصبحون على خير يا ${child.name}") }
-            else { maryam.setBase(MaryamEvent.Achievement); maryam.react(MaryamEvent.LessonComplete); vm.speaker.say("انتهت القصة! تعلّمنا ${s.lesson}") }
+            if (s.bedtime) { maryam.setBase(MaryamEvent.StoryEnd); vm.speaker.say("تصبحون على خير") }
+            else { maryam.setBase(MaryamEvent.Achievement); maryam.react(MaryamEvent.LessonComplete); vm.speaker.say(com.maryamworld.app.content.VoiceLines.storyEnd(s)) }
         }
     }
 

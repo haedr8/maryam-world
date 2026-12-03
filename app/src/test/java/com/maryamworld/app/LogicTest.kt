@@ -87,4 +87,23 @@ class LogicTest {
         val s = r.suggestion(com.maryamworld.app.data.Child(1, "مريم"))
         assertTrue(s, s.contains("الحيوانات") && s.contains("الطرح"))
     }
+
+    /** The recording list (design/audio/manifest.tsv) must match what the app really says,
+     *  and every recording in assets must belong to a line of that list. */
+    @Test fun recordingsMatchTheApp() {
+        val manifest = java.io.File("../design/audio/manifest.tsv")
+        assertTrue("run tools/audio_manifest.py", manifest.exists())
+        val rows = manifest.readLines().drop(1).filter { it.isNotBlank() }.map { it.split("\t") }
+        assertTrue(rows.size > 300)
+        for (r in rows) {
+            val (key, lang, text) = Triple(r[1], r[2], r[3])
+            assertEquals("manifest line $key ($lang) is not what the app says", key, com.maryamworld.app.content.VoiceLines.keyFor(lang, text))
+        }
+        val known = rows.map { "${it[2]}/${it[1]}.mp3" }.toSet()
+        val audio = java.io.File("src/main/assets/audio")
+        if (audio.exists()) audio.walkTopDown().filter { it.isFile }.forEach {
+            val rel = it.relativeTo(audio).path.replace('\\', '/')
+            assertTrue("unknown recording $rel", rel in known)
+        }
+    }
 }

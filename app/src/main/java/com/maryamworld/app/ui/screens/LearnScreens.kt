@@ -195,8 +195,8 @@ fun LetterScreen(vm: AppViewModel, child: Child, lang: String, index: Int, onMov
     val list = if (lang == "ar") Content.arLetters else Content.enLetters
     val l = list[index]
     val maryam = rememberMaryam(MaryamEvent.Explaining)
-    val say = if (lang == "ar") "${l.name}. ${l.char}. ${l.word}" else "${l.char}. ${l.char} is for ${l.word}"
-    LaunchedEffect(l.char) { vm.seen(letterSkill(lang, l.char)); delay(300); vm.speaker.say(say, lang, key = "letter_${l.char}") }
+    val say = com.maryamworld.app.content.VoiceLines.letterSay(lang, l)
+    LaunchedEffect(l.char) { vm.seen(letterSkill(lang, l.char)); delay(300); vm.speaker.say(say, lang, key = com.maryamworld.app.content.VoiceLines.letterKey(lang, index)) }
     var result by remember(l.char) { mutableStateOf<Boolean?>(null) }
     val canWrite = child.age != com.maryamworld.app.data.AgeGroup.A2_3
 
@@ -215,7 +215,7 @@ fun LetterScreen(vm: AppViewModel, child: Child, lang: String, index: Int, onMov
                 Column(horizontalAlignment = Alignment.CenterHorizontally) { Pic(l.img, 84.dp); Text(l.word, style = MaterialTheme.typography.titleMedium) }
             }
         }
-        BigButton("🔊 استمع", color = C.Coral, tag = "say_letter") { vm.speaker.say(say, lang, key = "letter_${l.char}") }
+        BigButton("🔊 استمع", color = C.Coral, tag = "say_letter") { vm.speaker.say(say, lang, key = com.maryamworld.app.content.VoiceLines.letterKey(lang, index)) }
         if (canWrite) {
             Text("✍️ اكتب الحرف بإصبعك", style = MaterialTheme.typography.titleLarge)
             Tracer(l.char, result, onResult = { ok ->

@@ -56,13 +56,19 @@ class Speaker(context: Context) {
         return "$key.mp3" in set
     }
 
+    /** True when a recorded file will be played for this sentence (no word timing from recordings). */
+    fun hasRecording(lang: String, key: String?, text: String = ""): Boolean =
+        enabled && listOfNotNull(key, com.maryamworld.app.content.VoiceLines.keyFor(lang, text)).any { hasAsset(lang, it) }
+
     /** Word highlighting (onRangeStart) exists from Android 8; older phones get null callbacks. */
     val supportsWordTracking get() = Build.VERSION.SDK_INT >= 26
 
     fun say(text: String, lang: String = "ar", key: String? = null, onWord: ((Int, Int) -> Unit)? = null, done: (() -> Unit)? = null) {
         stop()
         if (!enabled) { done?.invoke(); return }
-        if (key != null && hasAsset(lang, key)) { playAsset("audio/$lang/$key.mp3", done); return }
+        // the given key first, then the key of the same sentence (one recording can serve two places)
+        val k = listOfNotNull(key, com.maryamworld.app.content.VoiceLines.keyFor(lang, text)).firstOrNull { hasAsset(lang, it) }
+        if (k != null) { playAsset("audio/$lang/$k.mp3", done); return }
         val t = tts
         if (!ready || t == null) { done?.invoke(); return }
         this.onDone = done

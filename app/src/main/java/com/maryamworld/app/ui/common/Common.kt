@@ -82,10 +82,8 @@ fun arDigits(s: String) = s.map { if (it in '0'..'9') '٠' + (it - '0') else it 
 
 fun praise(child: Child?): String {
     val girl = child?.isGirl != false
-    val name = child?.name ?: ""
     return listOf(
         if (girl) "أحسنتِ يا بطلة!" else "أحسنتَ يا بطل!",
-        "رائع يا $name!",
         if (girl) "ممتازة!" else "ممتاز!",
         if (girl) "برافو عليكِ!" else "برافو عليك!",
     ).random()

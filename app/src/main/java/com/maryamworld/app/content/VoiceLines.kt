@@ -28,7 +28,7 @@ object VoiceLines {
 
     private val map: Map<Pair<String, String>, String> by lazy {
         val m = HashMap<Pair<String, String>, String>()
-        fun put(lang: String, text: String, key: String) { m.putIfAbsent(lang to text.trim(), key) }
+        fun put(lang: String, text: String, key: String) { val k = lang to text.trim(); if (k !in m) m[k] = key }
         maryam.forEach { (k, t) -> put("ar", t, k) }
         Content.books.values.forEach { b -> b.all.forEach { put("ar", it.ar, it.id); put("en", it.en, it.id) } }
         for (n in 1..20) { put("ar", Content.arNumberNames[n], "num_$n"); put("en", Content.enNumberNames[n], "num_$n") }

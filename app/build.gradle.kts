@@ -45,7 +45,10 @@ android {
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
     lint {
-        abortOnError = false
+        // Real errors (like calling an API newer than Android 6) stop the build;
+        // warnings are only reported.
+        abortOnError = true
+        warningsAsErrors = false
         textReport = true
         checkReleaseBuilds = false
     }

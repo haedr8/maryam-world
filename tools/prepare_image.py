@@ -8,6 +8,7 @@ What it does:
   * keeps existing transparency; otherwise removes a plain light background that touches the edges
     (flood fill from the border, so white inside the object – eyes, teeth, lace – is kept)
   * removes small stray bits (e.g. a neighbour's corner cut by a grid)
+  * --holes: also clear large closed gaps of background (between cherry stems); check white objects
   * --tol N: how far from the background colour still counts as background (default 10;
     ~24 also removes the very light floor shadow – check white objects afterwards)
   * trims empty space, pads to a square, scales to 512 px (never enlarges more than 2x)
@@ -18,7 +19,7 @@ from PIL import Image, ImageFilter
 import numpy as np
 from scipy import ndimage as ndi
 
-def remove_background(im, tol=10):
+def remove_background(im, tol=10, fill_holes=False):
     a = np.asarray(im.convert("RGBA")).copy()
     if (a[..., 3] < 10).mean() > 0.05:        # already transparent enough
         return Image.fromarray(a), "kept existing transparency"
@@ -34,10 +35,11 @@ def remove_background(im, tol=10):
     lab, _ = ndi.label(close)
     edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
     mask = np.isin(lab, list(edge))
-    # large closed gaps of pure background inside the outline (between stems, handles) – not small whites like eyes
+    # --holes: large closed gaps of pure background inside the outline (between cherry stems, handles).
+    # Off by default: it also eats big white parts of an object (a cloud, a cap).
     sizes = ndi.sum(close, lab, range(1, lab.max() + 1))
     for i, sz in enumerate(sizes, 1):
-        if i not in edge and sz > 0.012 * close.size and (np.abs(rgb[lab == i] - bg).max(axis=1) <= 4).mean() > 0.9:
+        if fill_holes and i not in edge and sz > 0.012 * close.size and (np.abs(rgb[lab == i] - bg).max(axis=1) <= 4).mean() > 0.9:
             mask |= lab == i
     # soft edge: 1px feather
     alpha = np.where(mask, 0, 255).astype(np.uint8)
@@ -46,25 +48,30 @@ def remove_background(im, tol=10):
     return Image.fromarray(a), "background removed"
 
 def drop_crumbs(im, frac=0.015, edge_frac=0.0):
-    """Remove small stray bits (pieces of a neighbour cut by a grid, specks) far smaller than the object.
-    Parts are found on the coloured/solid pixels, so a faint floor shadow does not glue a speck to the object."""
+    """Remove small stray bits (pieces of a neighbour cut by a grid, specks, faint shadows) that are not
+    part of the main object. A mark inside the object's outline (a pupil, a button) is always kept.
+    edge_frac > 0 (grid cells): anything touching the picture's edge that is not the main object goes,
+    up to edge_frac of the main object's size."""
     a = np.asarray(im.convert("RGBA")).copy()
     rgb = a[..., :3].astype(int)
     light_grey = (rgb.min(axis=2) > 200) & (rgb.max(axis=2) - rgb.min(axis=2) < 16)
-    solid = (a[..., 3] > 20) & ~light_grey
-    lab, n = ndi.label(ndi.binary_dilation(solid, iterations=2))
+    vis = a[..., 3] > 20
+    solid = vis & ~light_grey
+    lab, n = ndi.label(ndi.binary_dilation(vis, iterations=2))
     if n <= 1: return im
     sizes = ndi.sum(solid, lab, range(1, n + 1))
+    main = int(np.argmax(sizes)) + 1
+    boxes = ndi.find_objects(lab); big = boxes[main - 1]
     edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
-    # bits cut off at the picture's edge (a neighbour's corner when a sheet is cut on a grid) may be a bit bigger
-    small = [i + 1 for i, s in enumerate(sizes) if s < frac * sizes.max() or (i + 1 in edge and s < edge_frac * sizes.max())]
-    # a mark inside the object's outline (a pupil, a button) is part of it – only bits outside it are crumbs
-    boxes = ndi.find_objects(lab); big = boxes[int(np.argmax(sizes))]
     def outside(sl): return sl[0].stop <= big[0].start or sl[0].start >= big[0].stop or sl[1].stop <= big[1].start or sl[1].start >= big[1].stop
-    small = [i for i in small if outside(boxes[i - 1])]
-    if not small: return im
-    gone = ndi.binary_dilation(np.isin(lab, small), iterations=4) & ~np.isin(lab, [i + 1 for i in range(n) if i + 1 not in small])
-    a[..., 3][gone] = 0
+    drop = []
+    for i in range(1, n + 1):
+        if i == main: continue
+        s_ = sizes[i - 1]
+        if edge_frac and i in edge and s_ < edge_frac * sizes[main - 1]: drop.append(i)
+        elif s_ < frac * sizes[main - 1] and outside(boxes[i - 1]): drop.append(i)
+    if not drop: return im
+    a[..., 3][np.isin(lab, drop)] = 0
     return Image.fromarray(a)
 
 def square(im, size=512):
@@ -98,7 +105,7 @@ def split(im, min_frac=0.004):
 if __name__ == "__main__":
     src, dst = sys.argv[1], sys.argv[2]
     tol = int(sys.argv[sys.argv.index("--tol") + 1]) if "--tol" in sys.argv else 10
-    im, note = remove_background(Image.open(src), tol)
+    im, note = remove_background(Image.open(src), tol, "--holes" in sys.argv)
     print(note)
     if "--split" in sys.argv:
         os.makedirs(dst, exist_ok=True)

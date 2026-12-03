@@ -39,7 +39,7 @@ object VoiceLines {
         Content.stories.forEach { s ->
             s.pages.forEachIndexed { p, t -> put("ar", t, "story_${s.id}_$p") }
             s.questions.forEachIndexed { q, x -> put("ar", x.q, "storyq_${s.id}_$q") }
-            put("ar", storyEnd(s), "story_end_${s.id}")
+            if (!s.bedtime) put("ar", storyEnd(s), "story_end_${s.id}") // bedtime stories end with «تصبحون على خير»
         }
         m
     }

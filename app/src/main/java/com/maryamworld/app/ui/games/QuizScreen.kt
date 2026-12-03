@@ -49,6 +49,7 @@ import com.maryamworld.app.games.QuizKind
 import com.maryamworld.app.games.Visual
 import com.maryamworld.app.ui.common.ColorDot
 import com.maryamworld.app.ui.common.Pic
+import com.maryamworld.app.ui.common.ScenePic
 import com.maryamworld.app.ui.common.ShapeView
 import com.maryamworld.app.ui.common.arDigits
 import com.maryamworld.app.ui.common.praise
@@ -193,7 +194,7 @@ fun VisualView(v: Visual) {
     when (v) {
         Visual.None -> {}
         is Visual.Pic -> Pic(v.img, 160.dp)
-        is Visual.Scene -> Pic(v.img, 220.dp, scene = true)
+        is Visual.Scene -> ScenePic(v.img)
         is Visual.Big -> Text(v.text, fontSize = 72.sp, fontWeight = FontWeight.Bold, color = C.Blue)
         is Visual.PicText -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Pic(v.img, 110.dp)

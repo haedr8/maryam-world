@@ -6,6 +6,11 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
@@ -41,6 +46,19 @@ fun Pic(name: String, size: Dp, modifier: Modifier = Modifier, scene: Boolean = 
     val id = picRes(name, scene)
     if (id != 0) Image(painterResource(id), contentDescription = description, modifier = modifier.size(size))
     else Box(modifier.size(size))
+}
+
+/** A wide scene picture (story page, manners situation): as wide as the screen allows, rounded corners. */
+@Composable
+fun ScenePic(name: String, modifier: Modifier = Modifier, maxWidth: Dp = 560.dp, description: String? = null) {
+    val id = picRes(name, scene = true)
+    if (id == 0) return
+    val painter = painterResource(id)
+    val ratio = painter.intrinsicSize.let { if (it.height > 0f && it.width > 0f) it.width / it.height else 16f / 9f }
+    Image(
+        painter, contentDescription = description, contentScale = ContentScale.Fit,
+        modifier = modifier.widthIn(max = maxWidth).fillMaxWidth().aspectRatio(ratio).clip(RoundedCornerShape(20.dp)),
+    )
 }
 
 @Composable

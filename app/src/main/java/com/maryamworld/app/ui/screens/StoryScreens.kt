@@ -42,6 +42,7 @@ import com.maryamworld.app.AppViewModel
 import com.maryamworld.app.content.Content
 import com.maryamworld.app.data.Child
 import com.maryamworld.app.ui.common.Pic
+import com.maryamworld.app.ui.common.ScenePic
 import com.maryamworld.app.ui.common.arDigits
 import com.maryamworld.app.ui.common.praise
 import com.maryamworld.app.ui.components.BigButton
@@ -176,7 +177,7 @@ fun StoryScreen(vm: AppViewModel, child: Child, storyId: String, onExit: () -> U
                 }
             }
             else -> {
-                Pic("story_${s.id}_$page", 260.dp, scene = true)
+                ScenePic("story_${s.id}_$page")
                 Text(
                     buildAnnotatedString {
                         words.forEachIndexed { i, w ->

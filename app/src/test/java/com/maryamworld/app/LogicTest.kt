@@ -108,7 +108,10 @@ class LogicTest {
     }
 
     @Test fun spotTheDifferenceRounds() {
-        val pool = com.maryamworld.app.content.Content.animals.all.map { it.img }
+        val pool = com.maryamworld.app.ui.games.spotPool()
+        val withPictures = com.maryamworld.app.content.Content.books.values.flatMap { it.all }.filter { it.color == null }.map { it.img }.toSet()
+        assertTrue("colour swatches have no picture", pool.all { it in withPictures })
+        assertTrue(pool.size >= 20)
         for (age in com.maryamworld.app.data.AgeGroup.entries) {
             val (cells, diffs) = com.maryamworld.app.ui.games.spotSize(age)
             repeat(50) { n ->

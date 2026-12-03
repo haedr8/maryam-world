@@ -349,6 +349,10 @@ fun spotSize(age: AgeGroup): Pair<Int, Int> = when (age) {
     else -> 9 to 3
 }
 
+/** Pictures the game may use: animals, things and plants that have a real picture (colour swatches are left out). */
+fun spotPool(): List<String> =
+    (Content.animals.all + Content.books.getValue("home").all + Content.books.getValue("plants").all).filter { it.color == null }.map { it.img }.distinct()
+
 /** Builds a round from a pool of picture names; the changed cells always get a picture not used elsewhere. */
 fun makeSpotRound(pool: List<String>, cells: Int, diffs: Int, rnd: Random = Random.Default): SpotRound {
     val picked = pool.distinct().shuffled(rnd)
@@ -366,7 +370,7 @@ fun SpotDifferenceGame(vm: AppViewModel, child: Child, onExit: () -> Unit) {
     var round by remember(game) { mutableIntStateOf(0) }
     val rounds = 3
     val (cells, diffCount) = spotSize(child.age)
-    val pool = remember { (Content.animals.all + Content.books.getValue("home").all + Content.books.getValue("plants").all).map { it.img } }
+    val pool = remember { spotPool() }
     val r = remember(game, round) { makeSpotRound(pool, cells, diffCount) }
     val found = remember(game, round) { mutableStateListOf<Int>() }
     var wrongTaps by remember(game, round) { mutableIntStateOf(0) }

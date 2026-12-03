@@ -1,0 +1,86 @@
+عالم مريم التعليمي – نصوص متجر كوكل بلي
+(انسخ كل نص وحطه بالخانة اللي بنفس الاسم في Play Console)
+
+==================== العربية (الأساسية) ====================
+
+اسم التطبيق (حد أقصى 30 حرف):
+عالم مريم التعليمي
+
+الوصف القصير (حد أقصى 80 حرف):
+تعلّم الحروف والأرقام والآداب والقصص مع مريم – عربي وإنجليزي، بدون إنترنت
+
+الوصف الكامل:
+عالم مريم التعليمي تطبيق ممتع وآمن للأطفال من سنتين إلى 10 سنوات، تقوده مريم: بنت صغيرة لطيفة ترافق طفلك، تشجّعه وتفرح معه في كل خطوة.
+
+🦁 حديقة الحيوانات: 22 حيواناً بالصور والأصوات، أين الحيوان؟، اسمع بالإنجليزية، ولعبة الذاكرة.
+🔤 مدينة الحروف: 28 حرفاً عربياً و26 حرفاً إنجليزياً، مع الكتابة بالإصبع، والحرف الناقص، ورتّب الحروف.
+🔢 مدينة الأرقام: الأرقام من 1 إلى 20، العدّ، الجمع والطرح بثلاثة مستويات، أكبر وأصغر.
+🏠 بيت العائلة: 50 شيئاً من البيت والمطبخ والمدرسة والشارع وجسم الإنسان.
+🌻 حديقة النباتات: الفواكه والخضروات والزهور والألوان والأشكال.
+💬 مدينة الكلمات: اسمع واختر بالعربي والإنجليزي، وطابق الصورة مع اسمها.
+🤲 بيت الأخلاق: الكلمات الجميلة (بسم الله، الحمد لله، شكراً، من فضلك…) و13 موقفاً يومياً يختار فيها الطفل التصرف الصحيح.
+🎮 عالم الألعاب: 16 لعبة تعليمية، منها «اكتشف الاختلاف».
+🧸 بيت ماما وبابا: مهام ترتيب بسيطة بالسحب، يساعد فيها الطفل ماما.
+📚 مكتبة الحكايات: قصص مصوّرة بصوت جميل، تعلّم الصدق والنظافة والتعاون ومساعدة الأهل، وحكايات هادئة قبل النوم.
+
+👨‍👩‍👧 لوحة ولي الأمر (محمية برمز سري):
+• ملف لكل طفل حسب عمره
+• تحديد وقت اللعب اليومي
+• تقرير تطوّر مفصّل يبيّن ما تعلّمه الطفل وما يحتاج تدريباً
+
+🔒 آمن تماماً:
+• يعمل بالكامل بدون إنترنت
+• بدون إعلانات
+• بدون تتبّع ولا جمع بيانات
+• لا يطلب أي صلاحية من الهاتف
+
+صُنع بحبّ من أب لابنته مريم، ولكل طفل يحب أن يتعلّم وهو يلعب.
+
+
+==================== English ====================
+
+App name (max 30):
+Maryam World – Kids Learning
+
+Short description (max 80):
+Learn letters, numbers, manners & stories with Maryam – Arabic & English, offline
+
+Full description:
+Maryam World is a fun, safe learning app for children aged 2 to 10, guided by Maryam – a sweet little girl who cheers your child on at every step.
+
+🦁 Animal Garden: 22 animals with pictures and voices, "Where is the animal?", listen in English, and a memory game.
+🔤 Letters Town: 28 Arabic letters and 26 English letters, finger tracing, missing letter and spelling games.
+🔢 Numbers Town: numbers 1–20, counting, addition and subtraction in three levels, bigger and smaller.
+🏠 Family House: 50 everyday things from the home, kitchen, school, street and body.
+🌻 Plant Garden: fruits, vegetables, flowers, colours and shapes.
+💬 Words Town: listen and choose in Arabic and English, match the picture to its name.
+🤲 Manners House: kind words (Bismillah, Alhamdulillah, thank you, please…) and 13 everyday situations where the child picks the right thing to do.
+🎮 Games World: 16 learning games, including Spot the Difference.
+🧸 Mum & Dad's House: simple, safe tidy-up tasks by drag and drop.
+📚 Story Library: illustrated, narrated stories about honesty, cleanliness, teamwork and helping family, plus calm bedtime stories.
+
+👨‍👩‍👧 Parent area (PIN protected):
+• A profile for each child by age
+• Daily play-time limit
+• A detailed progress report
+
+🔒 Completely safe:
+• Works fully offline
+• No ads
+• No tracking, no data collection
+• Asks for no permissions
+
+Made with love by a father for his daughter Maryam – and for every child who loves to learn through play.
+
+
+==================== معلومات أخرى للمتجر ====================
+
+الفئة (Category): Education / تعليم
+البريد الإلكتروني للتواصل: (حط إيميلك)
+رابط سياسة الخصوصية:
+https://haedr8.github.io/maryam-world/privacy.html
+
+الجمهور المستهدف (Target audience): 5 وأقل، 6-8، 9-12
+الإعلانات (Contains ads): لا – No
+أمان البيانات (Data safety): التطبيق لا يجمع ولا يشارك أي بيانات – No data collected, no data shared
+تصنيف المحتوى (Content rating): أجب «لا» على كل أسئلة العنف والمحتوى، الفئة: Reference, News, or Educational

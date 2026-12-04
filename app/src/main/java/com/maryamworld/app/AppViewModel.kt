@@ -207,6 +207,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Swap the current screen (prev/next inside a book) without adding to "back". */
     fun replace(s: Screen) { speaker.stop(); screen = s }
 
+    /** Move straight on to [s] in place of this screen (no "back" needed), still keeping the time limit and breaks. */
+    fun continueTo(s: Screen) {
+        speaker.stop()
+        screen = when {
+            isKidScreen(s) && limitReached() -> { stack.clear(); Screen.Rest }
+            breakDue(s) -> Screen.Break(s)
+            else -> s
+        }
+    }
+
     /** Returns false when there is nothing to go back to (the system then closes the app). */
     fun back(): Boolean {
         speaker.stop()

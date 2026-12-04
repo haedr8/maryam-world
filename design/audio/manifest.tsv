@@ -498,6 +498,7 @@ pieces_ar_3	draw_nice	ar	رسمة جميلة!
 pieces_ar_3	draw_done_g	ar	لوّنتِ الصورة كلها! رائعة
 pieces_ar_3	draw_done_b	ar	لوّنتَ الصورة كلها! رائع
 pieces_ar_3	album_hint	ar	اجمع النجوم لتفتح ملصقات جديدة!
+pieces_ar_3	next_game	ar	هيا نلعب لعبة جديدة!
 pieces_ar_3	break_title	ar	استراحة قصيرة!
 pieces_ar_3	break_0	ar	هيا نتمطّط مثل القطة!
 pieces_ar_3	break_1	ar	هيا نشرب ماءً!
@@ -506,7 +507,7 @@ pieces_ar_3	break_3	ar	هيا نقفز خمس قفزات مثل الضفدع!
 pieces_ar_3	break_4	ar	هيا نغمض عيوننا ونعدّ إلى خمسة
 pieces_ar_3	break_5	ar	هيا نرسم دائرة كبيرة بأيدينا في الهواء
 pieces_ar_3	haraka_a	ar	فتحة
-pieces_ar_3	haraka_i	ar	كسرة
+pieces_ar_4	haraka_i	ar	كسرة
 pieces_ar_4	haraka_u	ar	ضمة
 pieces_en	p_where_letter_en	en	Where is the letter
 pieces_en	p_which_one_en	en	Which one is

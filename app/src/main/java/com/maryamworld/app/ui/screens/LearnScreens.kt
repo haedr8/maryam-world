@@ -149,10 +149,10 @@ fun ItemScreen(vm: AppViewModel, child: Child, book: Book, catIndex: Int, index:
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            BigButton("🔊 عربي", color = C.Coral, tag = "say_ar") { vm.speaker.say(it.ar, "ar", key = it.id) }
+            BigButton("🔊 عربي", color = C.Sky, tag = "say_ar") { vm.speaker.say(it.ar, "ar", key = it.id) }
             BigButton("🔊 English", color = C.Sky, tag = "say_en") { vm.speaker.say(it.en, "en", key = it.id) }
         }
-        if (vm.speaker.hasSound(it.id)) BigButton("🐾 اسمع صوته", color = C.Mint, tag = "animal_sound") { vm.speaker.playSound(it.id) }
+        if (vm.speaker.hasSound(it.id)) BigButton("🐾 اسمع صوته", color = C.Sky, tag = "animal_sound") { vm.speaker.playSound(it.id) }
         if (it.fact != null) Text(
             "💡 ${it.fact}", style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(C.Sun.copy(alpha = .25f)).padding(14.dp),
@@ -220,7 +220,7 @@ fun LetterScreen(vm: AppViewModel, child: Child, lang: String, index: Int, onMov
                 Column(horizontalAlignment = Alignment.CenterHorizontally) { Pic(l.img, 84.dp); Text(l.word, style = MaterialTheme.typography.titleMedium) }
             }
         }
-        BigButton("🔊 استمع", color = C.Coral, tag = "say_letter") { vm.speaker.say(say, lang, key = com.maryamworld.app.content.VoiceLines.letterKey(lang, index)) }
+        BigButton("🔊 استمع", color = C.Sky, tag = "say_letter") { vm.speaker.say(say, lang, key = com.maryamworld.app.content.VoiceLines.letterKey(lang, index)) }
         if (lang == "ar") LetterSounds(vm, index)
         if (canWrite) {
             Text("✍️ اكتب الحرف بإصبعك", style = MaterialTheme.typography.titleLarge)
@@ -389,7 +389,7 @@ fun NumbersScreen(vm: AppViewModel, child: Child) {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { Text(Content.enNumberNames[sel], style = MaterialTheme.typography.titleLarge, color = C.Sky) }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                BigButton("🔊 عربي", color = C.Coral, tag = "num_ar") { vm.speaker.say(Content.arNumberNames[sel], "ar", key = "num_$sel") }
+                BigButton("🔊 عربي", color = C.Sky, tag = "num_ar") { vm.speaker.say(Content.arNumberNames[sel], "ar", key = "num_$sel") }
                 BigButton("🔊 English", color = C.Sky, tag = "num_en") { vm.speaker.say(Content.enNumberNames[sel], "en", key = "num_$sel") }
             }
         }

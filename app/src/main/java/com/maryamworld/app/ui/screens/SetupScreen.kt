@@ -68,6 +68,7 @@ fun SetupScreen(onDone: (String, Gender, AgeGroup, String) -> Unit) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("اسم الطفل", style = MaterialTheme.typography.titleMedium)
                 OutlinedTextField(
+                    shape = com.maryamworld.app.ui.components.FieldShape, colors = com.maryamworld.app.ui.components.fieldColors(),
                     value = name, onValueChange = { name = it.take(20) }, singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag("setup_name"),
                     textStyle = MaterialTheme.typography.bodyLarge,
@@ -83,6 +84,7 @@ fun SetupScreen(onDone: (String, Gender, AgeGroup, String) -> Unit) {
                 }
                 Text("رمز ولي الأمر (4 أرقام)", style = MaterialTheme.typography.titleMedium)
                 OutlinedTextField(
+                    shape = com.maryamworld.app.ui.components.FieldShape, colors = com.maryamworld.app.ui.components.fieldColors(),
                     value = pin, onValueChange = { v -> pin = v.filter(Char::isDigit).take(4) }, singleLine = true,
                     label = { Text("الرمز") },
                     visualTransformation = PasswordVisualTransformation(),
@@ -90,6 +92,7 @@ fun SetupScreen(onDone: (String, Gender, AgeGroup, String) -> Unit) {
                     modifier = Modifier.fillMaxWidth().testTag("setup_pin"),
                 )
                 OutlinedTextField(
+                    shape = com.maryamworld.app.ui.components.FieldShape, colors = com.maryamworld.app.ui.components.fieldColors(),
                     value = pin2, onValueChange = { v -> pin2 = v.filter(Char::isDigit).take(4) }, singleLine = true,
                     label = { Text("أعد كتابة الرمز") },
                     visualTransformation = PasswordVisualTransformation(),

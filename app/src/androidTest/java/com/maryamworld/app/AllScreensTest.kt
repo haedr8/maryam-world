@@ -84,6 +84,36 @@ class AllScreensTest {
     private fun exists(tag: String) = compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
     private fun back() { compose.onNodeWithTag("back").performClick(); compose.waitForIdle() }
 
+    /** A young child who finishes a game is not left on the "well done" page: the next game starts by itself. */
+    @Test fun youngChildMovesOnByItself() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitTag("setup_name", 30_000)
+            compose.onNodeWithTag("setup_age_A2_3").performScrollTo().performClick()
+            compose.onNodeWithTag("setup_pin").performScrollTo().performTextInput("1234")
+            compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
+            compose.onNodeWithTag("setup_start").performScrollTo().performClick()
+            waitTag("map", 30_000)
+            compose.onNodeWithTag("zone_animals").performClick()
+            waitTag("zone_home")
+            compose.onNodeWithTag("zone_home").performScrollToNode(hasTestTag("act_WHERE_ANIMAL"))
+            compose.onNodeWithTag("act_WHERE_ANIMAL").performClick()
+            var guard = 0
+            while (!exists("quiz_done") && guard++ < 15) {
+                waitTag("opt_ok", 10_000)
+                compose.onNodeWithTag("opt_ok").performScrollTo().performClick()
+                compose.waitUntil(6_000) { exists("quiz_done") || compose.onAllNodes(hasTestTag("opt_ok")).fetchSemanticsNodes().isNotEmpty() }
+                Thread.sleep(2_200)
+            }
+            waitTag("quiz_done", 10_000)
+            waitTag("quiz_auto_next", 10_000)
+            shot("young_done")
+            // within a few seconds a new game is on screen, without pressing anything
+            compose.waitUntil(20_000) { !exists("quiz_done") && exists("quiz_screen") }
+            waitTag("opt_ok", 10_000)
+            shot("young_next_game")
+        }
+    }
+
     /** Draw a line, colour a picture, and open the sticker album. */
     @Test fun drawingAndStickers() {
         ActivityScenario.launch(MainActivity::class.java).use {

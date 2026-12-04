@@ -113,6 +113,7 @@ fun ParentScreen(vm: AppViewModel, children: List<Child>, current: Child?) {
                 Text("🔑 تغيير الرمز", style = MaterialTheme.typography.titleLarge)
                 listOf(p1 to "الرمز الجديد", p2 to "أعد الرمز").forEachIndexed { i, (v, l) ->
                     OutlinedTextField(
+                    shape = com.maryamworld.app.ui.components.FieldShape, colors = com.maryamworld.app.ui.components.fieldColors(),
                         value = v, onValueChange = { s -> val d = s.filter(Char::isDigit).take(4); if (i == 0) p1 = d else p2 = d },
                         label = { Text(l) }, singleLine = true, visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
@@ -194,6 +195,7 @@ private fun ChildEditor(c: Child, count: Int, vm: AppViewModel, modifier: Modifi
             Text("✏️ ملف ${c.name}", style = MaterialTheme.typography.titleLarge)
             val focus = LocalFocusManager.current
             OutlinedTextField(
+                    shape = com.maryamworld.app.ui.components.FieldShape, colors = com.maryamworld.app.ui.components.fieldColors(),
                 name, { name = it.take(20) }, label = { Text("الاسم") }, singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),

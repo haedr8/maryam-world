@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.maryamworld.app.ui.components.squish
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
@@ -90,13 +91,15 @@ fun MapScreen(vm: AppViewModel, child: Child, wide: Boolean, welcome: Boolean, o
 
 @Composable
 private fun ZoneCard(z: Zone, open: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val src = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     Row(
         modifier
+            .squish(src)
             .widthIn(max = 520.dp)
             .shadow(6.dp, RoundedCornerShape(28.dp))
             .clip(RoundedCornerShape(28.dp))
             .background(if (open) C.White else Color(0xFFF2EEE8))
-            .clickable(onClick = onClick)
+            .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, onClick = onClick)
             .testTag("zone_${z.id}")
             .padding(10.dp),
         verticalAlignment = Alignment.CenterVertically,

@@ -3,6 +3,8 @@ package com.maryamworld.app.ui.games
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -57,6 +59,7 @@ import com.maryamworld.app.ui.common.arDigits
 import com.maryamworld.app.ui.common.praise
 import com.maryamworld.app.ui.components.BigButton
 import com.maryamworld.app.ui.components.MaryamSays
+import com.maryamworld.app.ui.components.squish
 import com.maryamworld.app.ui.maryam.MaryamEvent
 import com.maryamworld.app.ui.maryam.encourageAfterWrong
 import com.maryamworld.app.ui.maryam.rememberMaryam
@@ -133,8 +136,30 @@ fun QuizScreen(vm: AppViewModel, child: Child, kind: QuizKind, level: Int, onExi
             MaryamSays(msg, maryam.mood)
             Text(kind.title, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.testTag("quiz_done"))
             Text("★ ★ ★", fontSize = 40.sp, color = C.Sun, fontWeight = FontWeight.Bold)
-            BigButton("العب مرة أخرى 🔁", Modifier.widthIn(min = 240.dp), tag = "quiz_again") { game++ }
-            BigButton("رجوع", Modifier.widthIn(min = 240.dp), color = C.White, textColor = C.Ink, tag = "quiz_exit", onClick = onExit)
+            // Children up to 5 cannot read the buttons: the next game starts by itself, and the
+            // buttons are big pictures (▶ new game, 🔁 again, 🏠 back to the area).
+            val young = child.age <= com.maryamworld.app.data.AgeGroup.A4_5
+            var auto by remember(game) { mutableStateOf(young) }
+            var left by remember(game) { mutableIntStateOf(AUTO_NEXT_SECONDS) }
+            fun nextGame() { if (kind == QuizKind.DAILY) game++ else vm.continueTo(com.maryamworld.app.Screen.Quiz(QuizKind.DAILY)) }
+            LaunchedEffect(game, auto) {
+                if (!auto) return@LaunchedEffect
+                delay(2600) // let Maryam finish her praise
+                vm.speaker.say("هيا نلعب لعبة جديدة!")
+                while (left > 0) { delay(1000); left-- }
+                nextGame()
+            }
+            if (young) {
+                Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
+                    PictureButton("🏠", "رجوع", C.White, "quiz_exit") { auto = false; onExit() }
+                    PictureButton("🔁", "العب مرة أخرى", C.Sun, "quiz_again") { auto = false; game++ }
+                    PictureButton("▶", "لعبة جديدة", C.Coral, "quiz_next", big = true) { auto = false; nextGame() }
+                }
+                if (auto) Text("⏳ ${arDigits("$left")}", fontSize = 28.sp, color = C.Soft, modifier = Modifier.testTag("quiz_auto_next"))
+            } else {
+                BigButton("العب مرة أخرى 🔁", Modifier.widthIn(min = 240.dp), tag = "quiz_again") { game++ }
+                BigButton("رجوع", Modifier.widthIn(min = 240.dp), color = C.White, textColor = C.Ink, tag = "quiz_exit", onClick = onExit)
+            }
             return@Column
         }
         MaryamSays(if (kind in numberKinds) arDigits(q.prompt) else q.prompt, maryam.mood)
@@ -171,15 +196,17 @@ private fun OptionCard(o: Opt, state: Int, hint: Boolean, wide: Boolean, number:
     val bg = when (state) { 1 -> C.Mint; -1 -> C.Peach.copy(alpha = .55f); else -> C.White }
     // bigger cards on tablets, so small fingers hit them easily
     val k = if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600) 1.4f else 1f
+    val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     Box(
         Modifier
+            .squish(src)
             .then(if (wide) Modifier.fillMaxWidth() else Modifier.width(104.dp * k))
             .defaultMinSize(minHeight = 96.dp * k)
             .shadow(5.dp, RoundedCornerShape(24.dp))
             .clip(RoundedCornerShape(24.dp))
             .background(bg)
             .then(if (hint) Modifier.border(4.dp, C.Mint, RoundedCornerShape(24.dp)) else Modifier)
-            .clickable(onClickLabel = optName(o).ifBlank { null }, onClick = onClick)
+            .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, onClickLabel = optName(o).ifBlank { null }, onClick = onClick)
             .testTag(tag)
             .padding(10.dp),
         contentAlignment = Alignment.Center,
@@ -266,3 +293,21 @@ private fun picName(img: String): String? = picNames[img]
 /** What TalkBack says for a choice: its text, picture name, colour or shape. */
 private fun optName(o: com.maryamworld.app.games.Opt): String =
     o.text ?: o.img?.let(::picName) ?: picNames[o.id] ?: o.shape?.ar ?: com.maryamworld.app.content.Content.books.values.flatMap { it.all }.firstOrNull { it.id == o.id }?.ar ?: ""
+
+/** Seconds before the next game starts by itself for young children. */
+const val AUTO_NEXT_SECONDS = 6
+
+/** A big round picture button for children who cannot read yet. */
+@Composable
+private fun PictureButton(symbol: String, label: String, color: androidx.compose.ui.graphics.Color, tag: String, big: Boolean = false, onClick: () -> Unit) {
+    val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    Box(
+        Modifier.squish(src).size(if (big) 120.dp else 88.dp).shadow(6.dp, androidx.compose.foundation.shape.CircleShape)
+            .clip(androidx.compose.foundation.shape.CircleShape).background(color)
+            .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, onClickLabel = label) {
+                com.maryamworld.app.Sfx.play(com.maryamworld.app.Sfx.S.TAP); onClick()
+            }
+            .semantics { contentDescription = label }.testTag(tag),
+        contentAlignment = Alignment.Center,
+    ) { Text(symbol, fontSize = if (big) 56.sp else 40.sp, color = if (color == C.White) C.Ink else C.White) }
+}

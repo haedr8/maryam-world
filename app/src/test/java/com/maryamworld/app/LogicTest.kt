@@ -114,7 +114,7 @@ class LogicTest {
     @Test fun newCornersAreRecorded() {
         val v = com.maryamworld.app.content.VoiceLines
         listOf("هيا نرسم!", "اختر لوناً واضغط على الصورة لتلوّنها", "رسمة جميلة!", "لوّنتِ الصورة كلها! رائعة",
-            "لوّنتَ الصورة كلها! رائع", "اجمع النجوم لتفتح ملصقات جديدة!")
+            "لوّنتَ الصورة كلها! رائع", "اجمع النجوم لتفتح ملصقات جديدة!", "هيا نلعب لعبة جديدة!")
             .forEach { assertTrue("no recording: $it", v.keyFor("ar", it) != null) }
         val names = Content.books.values.flatMap { it.all }.associate { it.img to it.ar }
         com.maryamworld.app.ui.screens.Stickers.ids.forEach { assertTrue("sticker without a name: $it", names[it] != null && v.keyFor("ar", names.getValue(it)) != null) }

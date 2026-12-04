@@ -39,6 +39,7 @@ import com.maryamworld.app.data.Progress
 import com.maryamworld.app.games.QuizKind
 import com.maryamworld.app.ui.common.Pic
 import com.maryamworld.app.ui.components.MaryamSays
+import com.maryamworld.app.ui.components.squish
 import com.maryamworld.app.ui.maryam.MaryamEvent
 import com.maryamworld.app.ui.theme.C
 
@@ -164,17 +165,19 @@ fun activitiesFor(zone: Zone, child: Child, progress: List<Progress>, unlockAll:
 fun ZoneHomeScreen(vm: AppViewModel, zone: Zone, child: Child, onOpen: (Screen) -> Unit, onLocked: (String) -> Unit) {
     val progress by vm.progress.collectAsState()
     val list = activitiesFor(zone, child, progress, vm.unlockAll)
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp).testTag("zone_home"), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    // the area's own colour continues inside it, so the child feels where they are
+    Column(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to zone.tint, .55f to C.Cream)).verticalScroll(rememberScrollState()).padding(14.dp).testTag("zone_home"), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         MaryamSays(if (child.isGirl) "ماذا تحبين أن نفعل في ${zone.title}؟" else "ماذا تحب أن نفعل في ${zone.title}؟", MaryamEvent.Explaining.mood)
         // tablets: two cards side by side; phones: one per row
         val twoCols = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 700
         list.chunked(if (twoCols) 2 else 1).forEach { pair -> Row(Modifier.widthIn(max = if (twoCols) 1100.dp else 640.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) { pair.forEach { a ->
             val doneKey = doneSkillOf(a)
             val done = progress.any { it.skill == doneKey || it.skill == "lesson:${a.id}" || (a.screen !is Screen.Quiz && it.skill.startsWith("lesson:${a.id.substringBefore('_')}")) }
+            val src = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
             Row(
-                Modifier.weight(1f).widthIn(max = 640.dp).shadow(5.dp, RoundedCornerShape(26.dp)).clip(RoundedCornerShape(26.dp))
+                Modifier.weight(1f).widthIn(max = 640.dp).squish(src).shadow(5.dp, RoundedCornerShape(26.dp)).clip(RoundedCornerShape(26.dp))
                     .background(C.White).alpha(if (a.lockedText != null) .55f else 1f)
-                    .clickable { if (a.lockedText != null) onLocked(a.lockedText) else onOpen(a.screen) }
+                    .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current) { if (a.lockedText != null) onLocked(a.lockedText) else onOpen(a.screen) }
                     .testTag("act_${a.id}").padding(10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

@@ -18,6 +18,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -75,6 +79,13 @@ fun MaryamSays(text: String, mood: MaryamMood, modifier: Modifier = Modifier) {
     }
 }
 
+/** A soft "squish" while pressed, so a small child feels the tap landed. Put it first in the chain. */
+fun Modifier.squish(src: androidx.compose.foundation.interaction.MutableInteractionSource): Modifier = androidx.compose.ui.composed {
+    val pressed by src.collectIsPressedAsState()
+    val k by androidx.compose.animation.core.animateFloatAsState(if (pressed) .93f else 1f, label = "squish")
+    graphicsLayer { scaleX = k; scaleY = k }
+}
+
 /** Big, candy-like button that is easy for small fingers (min 56dp tall). */
 @Composable
 fun BigButton(
@@ -86,13 +97,15 @@ fun BigButton(
     tag: String? = null,
     onClick: () -> Unit,
 ) {
+    val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     Box(
         modifier
+            .squish(src)
             .defaultMinSize(minHeight = 58.dp)
             .shadow(if (enabled) 5.dp else 0.dp, RoundedCornerShape(24.dp))
             .clip(RoundedCornerShape(24.dp))
             .background(if (enabled) color else color.copy(alpha = .4f))
-            .clickable(enabled = enabled) { com.maryamworld.app.Sfx.play(com.maryamworld.app.Sfx.S.TAP); onClick() }
+            .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, enabled = enabled) { com.maryamworld.app.Sfx.play(com.maryamworld.app.Sfx.S.TAP); onClick() }
             .then(if (tag != null) Modifier.testTag(tag) else Modifier)
             .padding(horizontal = 20.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
@@ -104,13 +117,15 @@ fun BigButton(
 /** Round icon button for the top bar (back, parent lock). */
 @Composable
 fun RoundIcon(symbol: String, label: String, tag: String, onClick: () -> Unit) {
+    val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     Box(
         Modifier
+            .squish(src)
             .size(50.dp)
             .shadow(3.dp, RoundedCornerShape(18.dp))
             .clip(RoundedCornerShape(18.dp))
             .background(C.White)
-            .clickable(onClick = onClick)
+            .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, onClick = onClick)
             .semantics { contentDescription = label }
             .testTag(tag),
         contentAlignment = Alignment.Center,
@@ -154,15 +169,27 @@ fun Card(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
 /** Selectable pill (age group, gender...). */
 @Composable
 fun Chip(text: String, selected: Boolean, tag: String, onClick: () -> Unit) {
+    val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     Box(
         Modifier
+            .squish(src)
             .defaultMinSize(minHeight = 48.dp)
+            .then(if (selected) Modifier.shadow(3.dp, RoundedCornerShape(18.dp)) else Modifier)
             .clip(RoundedCornerShape(18.dp))
-            .background(if (selected) C.Ink else C.White)
-            .border(2.dp, if (selected) C.Ink else Color(0xFFEEE3D2), RoundedCornerShape(18.dp))
-            .clickable(onClick = onClick)
+            .background(if (selected) C.Blue else C.White)
+            .border(2.dp, if (selected) C.Blue else Color(0xFFEEE3D2), RoundedCornerShape(18.dp))
+            .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, onClick = onClick)
             .testTag(tag)
             .padding(horizontal = 14.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
-    ) { Text(text, color = if (selected) C.White else C.Ink, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false) }
+    ) { Text(if (selected) "✓ $text" else text, color = if (selected) C.White else C.Ink, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false) }
 }
+
+/** Text fields (child's name, PIN): rounded, white, blue while typing. */
+val FieldShape = RoundedCornerShape(18.dp)
+@Composable
+fun fieldColors() = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+    focusedBorderColor = C.Blue, unfocusedBorderColor = Color(0xFFD9D2E6),
+    focusedContainerColor = C.White, unfocusedContainerColor = C.White,
+    cursorColor = C.Blue, focusedLabelColor = C.Blue,
+)

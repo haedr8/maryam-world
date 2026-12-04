@@ -114,7 +114,7 @@ private fun PathMap(child: Child, done: (Int) -> Boolean, open: (Int) -> Boolean
                     Text(Reading.levelIcons[i], fontSize = 26.sp, color = C.Ink)
                 }
                 Column(Modifier.weight(1f)) {
-                    Text("${i + 1}. $name", style = MaterialTheme.typography.titleMedium, color = C.Ink)
+                    Text(name, style = MaterialTheme.typography.titleMedium, color = C.Ink)
                     Text(when { done(i) -> "✓ أنجزتها"; ok -> "ابدأ"; else -> "🔒 أكمل الخطوة السابقة أولاً" }, style = MaterialTheme.typography.bodyMedium, color = C.Soft)
                 }
             }

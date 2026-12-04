@@ -94,7 +94,7 @@ object VoiceLines {
 
     private val byNorm: Map<String, Map<String, String>> by lazy {
         val r = mapOf("ar" to HashMap<String, String>(), "en" to HashMap<String, String>())
-        map.forEach { (lt, key) -> val n = norm(lt.second); if (n.isNotEmpty()) r[lt.first]?.putIfAbsent(n, key) }
+        map.forEach { (lt, key) -> val n = norm(lt.second); val t = r[lt.first]; if (n.isNotEmpty() && t != null && n !in t) t[n] = key } // no putIfAbsent: Android 6
         r
     }
 

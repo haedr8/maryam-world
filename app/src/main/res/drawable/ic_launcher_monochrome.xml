@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-colour icon for Android 13+ "themed icons": a star, the app's reward. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M54.00,29.00 L60.47,46.10 L78.73,46.97 L64.46,58.40 L69.28,76.03 L54.00,66.00 L38.72,76.03 L43.54,58.40 L29.27,46.97 L47.53,46.10 Z" />
+</vector>

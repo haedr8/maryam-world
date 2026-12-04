@@ -35,13 +35,15 @@ object C {
 }
 
 val Baloo = FontFamily(Font(R.font.baloo_bhaijaan2, FontWeight.Normal))
+/** Bold rounded display font for titles (Lalezar, SIL OFL – see FONT_LICENSE_OFL.txt). It has one weight, so it is never asked for Bold. */
+val Display = FontFamily(Font(R.font.lalezar, FontWeight.Normal))
 
 // TextDirection.Content: Arabic sentences flow right-to-left, English ones left-to-right (correct "?" and "!").
 private val base = TextStyle(fontFamily = Baloo, color = C.Ink, textDirection = TextDirection.Content)
 private val type = Typography(
-    displayLarge = base.copy(fontSize = 44.sp, fontWeight = FontWeight.Bold, lineHeight = 52.sp),
-    headlineMedium = base.copy(fontSize = 28.sp, fontWeight = FontWeight.Bold, lineHeight = 36.sp),
-    titleLarge = base.copy(fontSize = 22.sp, fontWeight = FontWeight.Bold, lineHeight = 30.sp),
+    displayLarge = base.copy(fontFamily = Display, fontSize = 44.sp, fontWeight = FontWeight.Normal, lineHeight = 58.sp),
+    headlineMedium = base.copy(fontFamily = Display, fontSize = 28.sp, fontWeight = FontWeight.Normal, lineHeight = 40.sp),
+    titleLarge = base.copy(fontFamily = Display, fontSize = 22.sp, fontWeight = FontWeight.Normal, lineHeight = 32.sp),
     titleMedium = base.copy(fontSize = 19.sp, fontWeight = FontWeight.Bold, lineHeight = 26.sp),
     bodyLarge = base.copy(fontSize = 18.sp, lineHeight = 27.sp),
     bodyMedium = base.copy(fontSize = 16.sp, lineHeight = 24.sp),

@@ -287,10 +287,17 @@ class QuizEngine(
     }
 
     private fun colors(): Question {
-        val pool = Content.plants.categories.first { it.id == "colors" }.items
+        val all = Content.plants.categories.first { it.id == "colors" }.items
+        // the ten main colours first; the shades (gray, sky blue, navy, gold, silver, turquoise) from age 4
+        val pool = if (age == AgeGroup.A2_3) all.take(10) else all
         val a = adaptive.pick(pool) { "wordAr:${it.id}" }
         val en = age >= AgeGroup.A6_8 && rnd.nextBoolean()
-        val opts = pick(pool, a).map { Opt(it.id, color = it.color) }
+        // never put two colours a child could mix up side by side (yellow/gold, blue/sky/navy, gray/silver...)
+        fun alike(x: Item, y: Item) = Content.similarColors.any { x.id in it && y.id in it }
+        val chosen = mutableListOf(a)
+        for (c in pool.shuffled(rnd)) if (chosen.size < nOpts && chosen.none { it == c || alike(it, c) }) chosen += c
+        for (c in pool.shuffled(rnd)) if (chosen.size < nOpts && c !in chosen && !alike(a, c)) chosen += c
+        val opts = chosen.shuffled(rnd).map { Opt(it.id, color = it.color) }
         val prompt = if (en) "Which one is ${a.en}?" else "أين اللون ال${a.ar}؟"
         return Question(prompt, if (en) "Which one is ${a.en}?" else "أين اللون ${a.ar}؟", if (en) "en" else "ar", Visual.None, opts, a.id, if (en) "wordEn:${a.id}" else "wordAr:${a.id}")
     }
@@ -425,7 +432,7 @@ class QuizEngine(
 
     private fun pattern(): Question {
         val useShapes = rnd.nextBoolean()
-        val colors = Content.plants.categories.first { it.id == "colors" }.items
+        val colors = Content.plants.categories.first { it.id == "colors" }.items.take(10) // the main, clearly different colours
         val tokens: List<Opt> = if (useShapes) ShapeKind.entries.shuffled(rnd).map { Opt(it.name, shape = it) }
             else colors.shuffled(rnd).map { Opt(it.id, color = it.color) }
         // AB AB… for the youngest, then ABB / AAB / ABC

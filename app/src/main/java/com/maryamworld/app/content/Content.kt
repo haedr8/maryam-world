@@ -35,6 +35,15 @@ object Content {
         Item("butterfly", "فراشة", "Butterfly", "الفراشة تطير من زهرة إلى زهرة."),
         Item("zebra", "حمار وحشي", "Zebra", "الحمار الوحشي مخطط بالأبيض والأسود."),
         Item("frog", "ضفدع", "Frog", "الضفدع يقفز عالياً ويعيش قرب الماء."),
+        Item("fox", "ثعلب", "Fox", "الثعلب ذكي وذيله طويل كثيف."),
+        Item("deer", "غزال", "Deer", "الغزال يركض بسرعة كبيرة."),
+        Item("owl", "بومة", "Owl", "البومة تسهر في الليل وترى في الظلام."),
+        Item("squirrel", "سنجاب", "Squirrel", "السنجاب يجمع البندق ويخبئه للشتاء."),
+        Item("mouse", "فأر", "Mouse", "الفأر صغير ويحب الجبن."),
+        Item("ant", "نملة", "Ant", "النملة صغيرة لكنها قوية ونشيطة."),
+        Item("ladybug", "دعسوقة", "Ladybug", "الدعسوقة حمراء وعليها نقاط سوداء."),
+        Item("rooster", "ديك", "Rooster", "الديك يصيح في الصباح: كوكو كوكو!"),
+        Item("donkey", "حمار", "Donkey", "الحمار يحمل الأشياء الثقيلة ويساعد الفلاح."),
     ))))
 
     val home = Book("home", "أشياء حولنا", listOf(
@@ -44,32 +53,45 @@ object Content {
             Item("phone", "هاتف", "Phone"), Item("tv", "تلفزيون", "Television"),
             Item("lamp", "مصباح", "Lamp", "المصباح يضيء الغرفة في الليل."), Item("clock", "ساعة", "Clock", "الساعة تخبرنا بالوقت."),
             Item("window", "نافذة", "Window"),
+            Item("table", "طاولة", "Table", "نجلس حول الطاولة لنأكل معاً."), Item("mirror", "مرآة", "Mirror", "نرى أنفسنا في المرآة."),
+            Item("carpet", "سجادة", "Carpet"), Item("curtain", "ستارة", "Curtains"),
+            Item("fan", "مروحة", "Fan", "المروحة تعطينا هواءً بارداً في الصيف."), Item("washer", "غسالة", "Washing machine", "الغسالة تغسل ملابسنا."),
+            Item("baby", "طفل رضيع", "Baby", "الطفل الرضيع صغير، نكلمه بهدوء ونحبه."),
         )),
         Category("kitchen", "المطبخ", listOf(
             Item("spoon", "ملعقة", "Spoon", "نأكل الحساء بالملعقة."), Item("cup", "كوب", "Cup"),
             Item("plate", "صحن", "Plate"), Item("fork", "شوكة", "Fork"),
             Item("teapot", "إبريق", "Teapot"), Item("bowl", "وعاء", "Bowl"),
+            Item("fridge", "ثلاجة", "Fridge", "الثلاجة تحفظ الطعام بارداً."), Item("pot", "قدر", "Pot"),
+            Item("milk", "حليب", "Milk", "الحليب يقوّي العظام والأسنان."), Item("bread", "خبز", "Bread"), Item("egg", "بيضة", "Egg"),
         )),
         Category("bedroom", "غرفة النوم", listOf(
             Item("bed", "سرير", "Bed", "نرتب سريرنا كل صباح."), Item("teddy", "دبدوب", "Teddy bear"),
             Item("clothes", "ملابس", "Clothes"), Item("shoes", "حذاء", "Shoes"),
             Item("socks", "جوارب", "Socks"), Item("dress", "فستان", "Dress"),
+            Item("pillow", "وسادة", "Pillow"), Item("blanket", "بطانية", "Blanket", "البطانية تدفئنا في الشتاء."),
+            Item("tshirt", "قميص", "T-shirt"), Item("pants", "بنطلون", "Pants"), Item("cap", "قبعة", "Cap"),
+            Item("glasses", "نظارة", "Glasses"), Item("blocks", "مكعبات", "Blocks", "نبني بالمكعبات بيتاً وبرجاً."),
         )),
         Category("bathroom", "الحمام", listOf(
             Item("toothbrush", "فرشاة أسنان", "Toothbrush", "ننظف أسناننا مرتين كل يوم."), Item("soap", "صابون", "Soap", "نغسل أيدينا بالماء والصابون."),
             Item("bathtub", "حوض الاستحمام", "Bathtub"), Item("shower", "دُش", "Shower"), Item("tissue", "مناديل", "Tissue"),
+            Item("towel", "منشفة", "Towel", "ننشف أيدينا بالمنشفة."), Item("comb", "مشط", "Comb", "نسرّح شعرنا بالمشط."),
         )),
         Category("school", "المدرسة", listOf(
             Item("bag", "حقيبة", "Bag"), Item("pencil", "قلم", "Pencil", "نكتب ونرسم بالقلم."), Item("books", "كتب", "Books"),
             Item("crayon", "ألوان", "Crayons"), Item("ruler", "مسطرة", "Ruler"), Item("school", "مدرسة", "School"),
+            Item("notebook", "دفتر", "Notebook"), Item("eraser", "ممحاة", "Eraser"),
         )),
         Category("street", "الشارع والمواصلات", listOf(
             Item("car", "سيارة", "Car"), Item("bus", "حافلة", "Bus", "الحافلة تنقل الكثير من الناس."), Item("airplane", "طائرة", "Airplane", "الطائرة تطير في السماء."),
             Item("bicycle", "دراجة", "Bicycle"), Item("train", "قطار", "Train"), Item("ship", "سفينة", "Ship"),
             Item("trafficlight", "إشارة المرور", "Traffic light", "الأحمر: قف. الأخضر: امشِ."), Item("ambulance", "سيارة إسعاف", "Ambulance"),
+            Item("truck", "شاحنة", "Truck"), Item("firetruck", "سيارة إطفاء", "Fire truck", "رجال الإطفاء يساعدون الناس."), Item("helicopter", "مروحية", "Helicopter"),
         )),
         Category("park", "الحديقة", listOf(
             Item("ball", "كرة", "Ball"), Item("kite", "طائرة ورقية", "Kite"), Item("slide", "زحليقة", "Slide"),
+            Item("swing", "أرجوحة", "Swing"), Item("balloon", "بالون", "Balloon"),
         )),
         Category("body", "جسمي", listOf(
             Item("eye", "عين", "Eye", "نرى بعيوننا."), Item("ear", "أذن", "Ear", "نسمع بآذاننا."), Item("nose", "أنف", "Nose", "نشم بأنفنا."),
@@ -99,8 +121,18 @@ object Content {
             Item("color_purple", "بنفسجي", "Purple", color = 0xFF8E7CDB), Item("color_orange", "برتقالي", "Orange", color = 0xFFFF9F45),
             Item("color_pink", "وردي", "Pink", color = 0xFFFF8FB1), Item("color_brown", "بني", "Brown", color = 0xFF8B5A3C),
             Item("color_black", "أسود", "Black", color = 0xFF2B2B2B), Item("color_white", "أبيض", "White", color = 0xFFFFFFFF),
+            Item("color_gray", "رمادي", "Gray", color = 0xFF9E9E9E), Item("color_sky", "سماوي", "Sky blue", color = 0xFF7CCBF5),
+            Item("color_navy", "كحلي", "Navy blue", color = 0xFF233C7A), Item("color_gold", "ذهبي", "Gold", color = 0xFFE3B23C),
+            Item("color_silver", "فضي", "Silver", color = 0xFFC4C8CF), Item("color_turquoise", "تركوازي", "Turquoise", color = 0xFF2EC4C0),
         )),
     ))
+
+    /** Colours that look alike: never shown together as choices. */
+    val similarColors = listOf(
+        setOf("color_yellow", "color_gold", "color_orange"), setOf("color_blue", "color_sky", "color_navy", "color_turquoise"),
+        setOf("color_green", "color_turquoise"), setOf("color_gray", "color_silver", "color_white"), setOf("color_black", "color_navy"),
+        setOf("color_pink", "color_red"), setOf("color_purple", "color_navy"), setOf("color_brown", "color_orange"),
+    )
 
     /** "كلمات جميلة" – Islamic manners and polite words. */
     val phrases = Book("phrases", "كلمات جميلة", listOf(Category("phrases", "كلمات جميلة", listOf(
@@ -136,8 +168,8 @@ object Content {
     /** Where animals live (science). */
     val habitats: Map<String, List<String>> = linkedMapOf(
         "sea" to listOf("fish", "turtle"),
-        "farm" to listOf("cow", "sheep", "chicken", "horse", "duck", "rabbit"),
-        "forest" to listOf("lion", "tiger", "monkey", "elephant", "giraffe", "zebra", "bear"),
+        "farm" to listOf("cow", "sheep", "chicken", "horse", "duck", "rabbit", "rooster", "donkey"),
+        "forest" to listOf("lion", "tiger", "monkey", "elephant", "giraffe", "zebra", "bear", "fox", "deer", "owl", "squirrel"),
         "desert" to listOf("camel"),
     )
     val habitatNames = mapOf("sea" to "🌊 البحر", "farm" to "🐄 المزرعة", "forest" to "🌳 الغابة", "desert" to "🏜️ الصحراء")

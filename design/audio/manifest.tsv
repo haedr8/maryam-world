@@ -45,6 +45,15 @@ animals_ar_2	bee	ar	نحلة
 animals_ar_2	butterfly	ar	فراشة
 animals_ar_2	zebra	ar	حمار وحشي
 animals_ar_2	frog	ar	ضفدع
+animals_ar_2	fox	ar	ثعلب
+animals_ar_2	deer	ar	غزال
+animals_ar_2	owl	ar	بومة
+animals_ar_2	squirrel	ar	سنجاب
+animals_ar_2	mouse	ar	فأر
+animals_ar_2	ant	ar	نملة
+animals_ar_2	ladybug	ar	دعسوقة
+animals_ar_2	rooster	ar	ديك
+animals_ar_3	donkey	ar	حمار
 animals_en_1	lion	en	Lion
 animals_en_1	cat	en	Cat
 animals_en_1	dog	en	Dog
@@ -67,6 +76,15 @@ animals_en_2	bee	en	Bee
 animals_en_2	butterfly	en	Butterfly
 animals_en_2	zebra	en	Zebra
 animals_en_2	frog	en	Frog
+animals_en_2	fox	en	Fox
+animals_en_2	deer	en	Deer
+animals_en_2	owl	en	Owl
+animals_en_2	squirrel	en	Squirrel
+animals_en_2	mouse	en	Mouse
+animals_en_2	ant	en	Ant
+animals_en_2	ladybug	en	Ladybug
+animals_en_2	rooster	en	Rooster
+animals_en_3	donkey	en	Donkey
 home_ar_1	door	ar	باب
 home_ar_1	chair	ar	كرسي
 home_ar_1	sofa	ar	أريكة
@@ -76,47 +94,75 @@ home_ar_1	tv	ar	تلفزيون
 home_ar_1	lamp	ar	مصباح
 home_ar_1	clock	ar	ساعة
 home_ar_1	window	ar	نافذة
-home_ar_1	spoon	ar	ملعقة
-home_ar_1	cup	ar	كوب
-home_ar_1	plate	ar	صحن
-home_ar_1	fork	ar	شوكة
-home_ar_1	teapot	ar	إبريق
-home_ar_1	bowl	ar	وعاء
+home_ar_1	table	ar	طاولة
+home_ar_1	mirror	ar	مرآة
+home_ar_1	carpet	ar	سجادة
+home_ar_1	curtain	ar	ستارة
+home_ar_1	fan	ar	مروحة
+home_ar_1	washer	ar	غسالة
+home_ar_2	baby	ar	طفل رضيع
+home_ar_2	spoon	ar	ملعقة
+home_ar_2	cup	ar	كوب
+home_ar_2	plate	ar	صحن
+home_ar_2	fork	ar	شوكة
+home_ar_2	teapot	ar	إبريق
+home_ar_2	bowl	ar	وعاء
+home_ar_2	fridge	ar	ثلاجة
+home_ar_2	pot	ar	قدر
+home_ar_2	milk	ar	حليب
+home_ar_2	bread	ar	خبز
+home_ar_2	egg	ar	بيضة
 home_ar_2	bed	ar	سرير
 home_ar_2	teddy	ar	دبدوب
 home_ar_2	clothes	ar	ملابس
-home_ar_2	shoes	ar	حذاء
-home_ar_2	socks	ar	جوارب
-home_ar_2	dress	ar	فستان
-home_ar_2	toothbrush	ar	فرشاة أسنان
-home_ar_2	soap	ar	صابون
-home_ar_2	bathtub	ar	حوض الاستحمام
-home_ar_2	shower	ar	دُش
-home_ar_2	tissue	ar	مناديل
-home_ar_2	bag	ar	حقيبة
-home_ar_2	pencil	ar	قلم
-home_ar_2	books	ar	كتب
-home_ar_2	crayon	ar	ألوان
-home_ar_3	ruler	ar	مسطرة
-home_ar_3	school	ar	مدرسة
-home_ar_3	car	ar	سيارة
-home_ar_3	bus	ar	حافلة
-home_ar_3	airplane	ar	طائرة
-home_ar_3	bicycle	ar	دراجة
-home_ar_3	train	ar	قطار
-home_ar_3	ship	ar	سفينة
-home_ar_3	trafficlight	ar	إشارة المرور
-home_ar_3	ambulance	ar	سيارة إسعاف
-home_ar_3	ball	ar	كرة
-home_ar_3	kite	ar	طائرة ورقية
-home_ar_3	slide	ar	زحليقة
-home_ar_3	eye	ar	عين
-home_ar_3	ear	ar	أذن
-home_ar_4	nose	ar	أنف
-home_ar_4	mouth	ar	فم
-home_ar_4	hand	ar	يد
-home_ar_4	foot	ar	قدم
-home_ar_4	tooth	ar	سن
+home_ar_3	shoes	ar	حذاء
+home_ar_3	socks	ar	جوارب
+home_ar_3	dress	ar	فستان
+home_ar_3	pillow	ar	وسادة
+home_ar_3	blanket	ar	بطانية
+home_ar_3	tshirt	ar	قميص
+home_ar_3	pants	ar	بنطلون
+home_ar_3	cap	ar	قبعة
+home_ar_3	glasses	ar	نظارة
+home_ar_3	blocks	ar	مكعبات
+home_ar_3	toothbrush	ar	فرشاة أسنان
+home_ar_3	soap	ar	صابون
+home_ar_3	bathtub	ar	حوض الاستحمام
+home_ar_3	shower	ar	دُش
+home_ar_3	tissue	ar	مناديل
+home_ar_4	towel	ar	منشفة
+home_ar_4	comb	ar	مشط
+home_ar_4	bag	ar	حقيبة
+home_ar_4	pencil	ar	قلم
+home_ar_4	books	ar	كتب
+home_ar_4	crayon	ar	ألوان
+home_ar_4	ruler	ar	مسطرة
+home_ar_4	school	ar	مدرسة
+home_ar_4	notebook	ar	دفتر
+home_ar_4	eraser	ar	ممحاة
+home_ar_4	car	ar	سيارة
+home_ar_4	bus	ar	حافلة
+home_ar_4	airplane	ar	طائرة
+home_ar_4	bicycle	ar	دراجة
+home_ar_4	train	ar	قطار
+home_ar_5	ship	ar	سفينة
+home_ar_5	trafficlight	ar	إشارة المرور
+home_ar_5	ambulance	ar	سيارة إسعاف
+home_ar_5	truck	ar	شاحنة
+home_ar_5	firetruck	ar	سيارة إطفاء
+home_ar_5	helicopter	ar	مروحية
+home_ar_5	ball	ar	كرة
+home_ar_5	kite	ar	طائرة ورقية
+home_ar_5	slide	ar	زحليقة
+home_ar_5	swing	ar	أرجوحة
+home_ar_5	balloon	ar	بالون
+home_ar_5	eye	ar	عين
+home_ar_5	ear	ar	أذن
+home_ar_5	nose	ar	أنف
+home_ar_5	mouth	ar	فم
+home_ar_6	hand	ar	يد
+home_ar_6	foot	ar	قدم
+home_ar_6	tooth	ar	سن
 home_en_1	door	en	Door
 home_en_1	chair	en	Chair
 home_en_1	sofa	en	Sofa
@@ -126,47 +172,75 @@ home_en_1	tv	en	Television
 home_en_1	lamp	en	Lamp
 home_en_1	clock	en	Clock
 home_en_1	window	en	Window
-home_en_1	spoon	en	Spoon
-home_en_1	cup	en	Cup
-home_en_1	plate	en	Plate
-home_en_1	fork	en	Fork
-home_en_1	teapot	en	Teapot
-home_en_1	bowl	en	Bowl
+home_en_1	table	en	Table
+home_en_1	mirror	en	Mirror
+home_en_1	carpet	en	Carpet
+home_en_1	curtain	en	Curtains
+home_en_1	fan	en	Fan
+home_en_1	washer	en	Washing machine
+home_en_2	baby	en	Baby
+home_en_2	spoon	en	Spoon
+home_en_2	cup	en	Cup
+home_en_2	plate	en	Plate
+home_en_2	fork	en	Fork
+home_en_2	teapot	en	Teapot
+home_en_2	bowl	en	Bowl
+home_en_2	fridge	en	Fridge
+home_en_2	pot	en	Pot
+home_en_2	milk	en	Milk
+home_en_2	bread	en	Bread
+home_en_2	egg	en	Egg
 home_en_2	bed	en	Bed
 home_en_2	teddy	en	Teddy bear
 home_en_2	clothes	en	Clothes
-home_en_2	shoes	en	Shoes
-home_en_2	socks	en	Socks
-home_en_2	dress	en	Dress
-home_en_2	toothbrush	en	Toothbrush
-home_en_2	soap	en	Soap
-home_en_2	bathtub	en	Bathtub
-home_en_2	shower	en	Shower
-home_en_2	tissue	en	Tissue
-home_en_2	bag	en	Bag
-home_en_2	pencil	en	Pencil
-home_en_2	books	en	Books
-home_en_2	crayon	en	Crayons
-home_en_3	ruler	en	Ruler
-home_en_3	school	en	School
-home_en_3	car	en	Car
-home_en_3	bus	en	Bus
-home_en_3	airplane	en	Airplane
-home_en_3	bicycle	en	Bicycle
-home_en_3	train	en	Train
-home_en_3	ship	en	Ship
-home_en_3	trafficlight	en	Traffic light
-home_en_3	ambulance	en	Ambulance
-home_en_3	ball	en	Ball
-home_en_3	kite	en	Kite
-home_en_3	slide	en	Slide
-home_en_3	eye	en	Eye
-home_en_3	ear	en	Ear
-home_en_4	nose	en	Nose
-home_en_4	mouth	en	Mouth
-home_en_4	hand	en	Hand
-home_en_4	foot	en	Foot
-home_en_4	tooth	en	Tooth
+home_en_3	shoes	en	Shoes
+home_en_3	socks	en	Socks
+home_en_3	dress	en	Dress
+home_en_3	pillow	en	Pillow
+home_en_3	blanket	en	Blanket
+home_en_3	tshirt	en	T-shirt
+home_en_3	pants	en	Pants
+home_en_3	cap	en	Cap
+home_en_3	glasses	en	Glasses
+home_en_3	blocks	en	Blocks
+home_en_3	toothbrush	en	Toothbrush
+home_en_3	soap	en	Soap
+home_en_3	bathtub	en	Bathtub
+home_en_3	shower	en	Shower
+home_en_3	tissue	en	Tissue
+home_en_4	towel	en	Towel
+home_en_4	comb	en	Comb
+home_en_4	bag	en	Bag
+home_en_4	pencil	en	Pencil
+home_en_4	books	en	Books
+home_en_4	crayon	en	Crayons
+home_en_4	ruler	en	Ruler
+home_en_4	school	en	School
+home_en_4	notebook	en	Notebook
+home_en_4	eraser	en	Eraser
+home_en_4	car	en	Car
+home_en_4	bus	en	Bus
+home_en_4	airplane	en	Airplane
+home_en_4	bicycle	en	Bicycle
+home_en_4	train	en	Train
+home_en_5	ship	en	Ship
+home_en_5	trafficlight	en	Traffic light
+home_en_5	ambulance	en	Ambulance
+home_en_5	truck	en	Truck
+home_en_5	firetruck	en	Fire truck
+home_en_5	helicopter	en	Helicopter
+home_en_5	ball	en	Ball
+home_en_5	kite	en	Kite
+home_en_5	slide	en	Slide
+home_en_5	swing	en	Swing
+home_en_5	balloon	en	Balloon
+home_en_5	eye	en	Eye
+home_en_5	ear	en	Ear
+home_en_5	nose	en	Nose
+home_en_5	mouth	en	Mouth
+home_en_6	hand	en	Hand
+home_en_6	foot	en	Foot
+home_en_6	tooth	en	Tooth
 plants_ar_1	apple	ar	تفاحة
 plants_ar_1	banana	ar	موزة
 plants_ar_1	orange	ar	برتقالة
@@ -203,6 +277,12 @@ plants_ar_3	color_pink	ar	وردي
 plants_ar_3	color_brown	ar	بني
 plants_ar_3	color_black	ar	أسود
 plants_ar_3	color_white	ar	أبيض
+plants_ar_3	color_gray	ar	رمادي
+plants_ar_3	color_sky	ar	سماوي
+plants_ar_3	color_navy	ar	كحلي
+plants_ar_3	color_gold	ar	ذهبي
+plants_ar_3	color_silver	ar	فضي
+plants_ar_3	color_turquoise	ar	تركوازي
 plants_en_1	apple	en	Apple
 plants_en_1	banana	en	Banana
 plants_en_1	orange	en	Orange
@@ -238,6 +318,12 @@ plants_en_3	color_pink	en	Pink
 plants_en_3	color_brown	en	Brown
 plants_en_3	color_black	en	Black
 plants_en_3	color_white	en	White
+plants_en_3	color_gray	en	Gray
+plants_en_3	color_sky	en	Sky blue
+plants_en_3	color_navy	en	Navy blue
+plants_en_3	color_gold	en	Gold
+plants_en_3	color_silver	en	Silver
+plants_en_3	color_turquoise	en	Turquoise
 phrases_ar	ph_bismillah	ar	بسم الله الرحمن الرحيم
 phrases_ar	ph_alhamdulillah	ar	الحمد لله
 phrases_ar	ph_morning	ar	صباح الخير يا ماما، صباح الخير يا بابا
@@ -579,7 +665,6 @@ letter_names_ar	lname_ar_25	ar	نون
 letter_names_ar	lname_ar_26	ar	هاء
 letter_names_ar	lname_ar_27	ar	واو
 letter_names_ar	lname_ar_28	ar	ياء
-letter_words_ar	lword_ar_04	ar	ثعلب
 letter_words_ar	lword_ar_10	ar	رسالة
 letter_words_ar	lword_ar_13	ar	شمس
 letter_words_ar	lword_ar_14	ar	صاروخ
@@ -612,7 +697,6 @@ letter_chars_en	lchar_en_23	en	W
 letter_chars_en	lchar_en_24	en	X
 letter_chars_en	lchar_en_25	en	Y
 letter_chars_en	lchar_en_26	en	Z
-letter_words_en	lword_en_05	en	Egg
 letter_words_en	lword_en_09	en	Ice cream
 letter_words_en	lword_en_10	en	Juice
 letter_words_en	lword_en_13	en	Moon

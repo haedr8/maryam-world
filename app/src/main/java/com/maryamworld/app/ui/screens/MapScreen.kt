@@ -69,6 +69,7 @@ import com.maryamworld.app.ui.components.squish
 import com.maryamworld.app.ui.maryam.MaryamCharacter
 import com.maryamworld.app.ui.maryam.MaryamEvent
 import com.maryamworld.app.ui.theme.C
+import com.maryamworld.app.ui.theme.Display
 import kotlinx.coroutines.launch
 
 /** Two colours per area for the bright card gradients of the home screen. */
@@ -159,7 +160,7 @@ fun MapScreen(
                 ) {
                     Text("▶", color = Color.White, fontSize = 22.sp)
                     Spacer(Modifier.width(10.dp))
-                    Text("العب مع مريم", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+                    Text("العب مع مريم", color = Color.White, fontSize = 22.sp, fontFamily = Display)
                 } }
             }
             itemsIndexed(zones, key = { _, z -> z.id }) { _, z ->
@@ -192,9 +193,9 @@ private fun Hero(h: Dp, w: Dp, greet: String, event: MaryamEvent, onParent: () -
             val big = minOf(w.value * .1f, h.value * .16f).coerceIn(26f, 76f).sp
             Box {
                 Text(
-                    "عالم مريم\nالتعليمي", textAlign = TextAlign.Center, lineHeight = big * 1.12f,
+                    "عالم مريم\nالتعليمي", textAlign = TextAlign.Center, lineHeight = big * 1.18f,
                     style = TextStyle(
-                        fontSize = big, fontWeight = FontWeight.ExtraBold,
+                        fontSize = big, fontFamily = Display,
                         shadow = androidx.compose.ui.graphics.Shadow(Color.White, Offset(0f, 5f), 3f),
                         brush = Brush.horizontalGradient(listOf(Color(0xFF6B4FD8), Color(0xFF9B5BE8), Color(0xFFFF5FA8))),
                     ),
@@ -330,7 +331,7 @@ private fun ZoneCard(z: Zone, open: Boolean, cardW: Dp, onClick: () -> Unit) {
             Image(painterResource(z.icon), contentDescription = null, colorFilter = if (open) null else gray, modifier = Modifier.size(icon))
             Spacer(Modifier.width(8.dp))
             Column(Modifier.weight(1f)) {
-                Text(z.title, color = C.Ink, fontSize = (cardW.value / 11.5f).coerceIn(15f, 22f).sp, fontWeight = FontWeight.ExtraBold, lineHeight = 22.sp)
+                Text(z.title, color = C.Ink, fontSize = (cardW.value / 11.5f).coerceIn(15f, 22f).sp, fontFamily = Display, lineHeight = 26.sp)
                 Text(if (open) z.subtitle else "🔒 تُفتح عند ${arDigits(z.starsNeeded.toString())} نجوم", color = Color(0xFF5E5A82),
                     fontSize = (cardW.value / 15f).coerceIn(12f, 16f).sp, lineHeight = 18.sp)
             }

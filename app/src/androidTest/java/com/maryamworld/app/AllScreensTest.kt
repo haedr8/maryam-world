@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
@@ -63,7 +64,7 @@ class AllScreensTest {
             compose.onNodeWithTag("setup_pin").performScrollTo().performTextInput("1234")
             compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
             // the keyboard can cover the start button on some phones
-            runCatching { androidx.test.espresso.Espresso.closeSoftKeyboard() }
+            runCatching { compose.onNodeWithTag("setup_pin2").performImeAction() }
             compose.onNodeWithTag("setup_start").performScrollTo().performClick()
             waitTag("map", 30_000)
             Thread.sleep(6_000)

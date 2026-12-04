@@ -52,6 +52,29 @@ class AllScreensTest {
         val bmp: Bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: return
         val dir = File(ctx.getExternalFilesDir(null), "shots").apply { mkdirs() }
         FileOutputStream(File(dir, "$name.png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 90, it) }
+        runCatching { audit(name, dir) }
+    }
+
+    /**
+     * Child-friendly check of every button on the screen: big enough for a small finger
+     * (48dp, Android's own advice) and with a name a screen reader can say. Problems are
+     * written to shots/a11y.txt; the CI summary counts them.
+     */
+    private fun audit(screen: String, dir: File) {
+        val d = ctx.resources.displayMetrics.density
+        val lines = mutableListOf<String>()
+        compose.onAllNodes(androidx.compose.ui.test.hasClickAction()).fetchSemanticsNodes().forEach { n ->
+            val c = n.config
+            val tag = c.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag) ?: "?"
+            val text = c.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text)?.joinToString(" ") { it.text }.orEmpty()
+            val desc = c.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription)?.joinToString(" ").orEmpty()
+            val label = c.getOrNull(androidx.compose.ui.semantics.SemanticsActions.OnClick)?.label.orEmpty()
+            val b = n.touchBoundsInRoot
+            val w = b.width / d; val h = b.height / d
+            if (b.width > 0 && b.height > 0 && (w < 47.5f || h < 47.5f)) lines += "$screen\tsmall\t$tag\t${w.toInt()}x${h.toInt()}dp\t${(text + desc).take(30)}"
+            if (text.isBlank() && desc.isBlank() && label.isBlank()) lines += "$screen\tnoname\t$tag"
+        }
+        if (lines.isNotEmpty()) File(dir, "a11y.txt").appendText(lines.joinToString("\n", postfix = "\n"))
     }
 
     private fun waitTag(tag: String, ms: Long = 8_000) = compose.waitUntil(ms) { compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty() }

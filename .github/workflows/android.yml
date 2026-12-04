@@ -59,10 +59,15 @@ jobs:
       matrix:
         include:
           - { name: android6-phone,   api: 23, profile: pixel_2 }
-          - { name: android11-small,  api: 30, profile: small_phone }
+          # a cheap phone: small screen and only 2 GB of memory
+          - { name: android11-small,  api: 30, profile: small_phone, ram: 2048M }
           - { name: android14-phone,  api: 34, profile: pixel_6 }
           - { name: android14-tablet, api: 34, profile: pixel_c }
           - { name: android15-phone,  api: 35, profile: pixel_7 }
+          # a phone that folds open into a small tablet
+          - { name: android15-fold,   api: 35, profile: pixel_fold }
+          - { name: android16-phone,  api: 36, profile: pixel_7 }
+          - { name: android17-phone,  api: 37, profile: pixel_7 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -86,6 +91,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: ${{ matrix.profile }}
+          ram-size: ${{ matrix.ram || '' }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash .github/scripts/emulator-run.sh ${{ matrix.name }}
@@ -97,6 +103,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: ${{ matrix.profile }}
+          ram-size: ${{ matrix.ram || '' }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash .github/scripts/emulator-run.sh ${{ matrix.name }}
@@ -129,6 +136,27 @@ jobs:
             echo "emulators: ${{ needs.emulator.result }}"
             for f in r/*/result.txt; do [ -f "$f" ] && echo "$(basename $(dirname $f)): $(cat $f)"; done
           } > r/SUMMARY.md
+          # keep a history of how fast the app opens, and warn when it gets much slower
+          git clone -q --depth 1 -b ci-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" old 2>/dev/null || true
+          cp old/startup-history.csv r/ 2>/dev/null || echo "date,commit,device,start_ms" > r/startup-history.csv
+          python3 - "${{ github.sha }}" <<'PY' >> r/SUMMARY.md
+          import csv, re, sys, glob, os, datetime
+          rows = list(csv.DictReader(open("r/startup-history.csv")))
+          out = []
+          for f in sorted(glob.glob("r/*/result.txt")):
+              dev = os.path.basename(os.path.dirname(f))
+              m = re.search(r"start (\d+)ms", open(f).read())
+              if not m: continue
+              ms = int(m.group(1))
+              old = [int(r["start_ms"]) for r in rows if r["device"] == dev][-5:]
+              if old:
+                  avg = sum(old) / len(old)
+                  if ms > avg * 1.3: out.append(f"⚠️ {dev}: opens slower ({ms}ms, usually {avg:.0f}ms)")
+              rows.append({"date": datetime.date.today().isoformat(), "commit": sys.argv[1][:7], "device": dev, "start_ms": ms})
+          w = csv.DictWriter(open("r/startup-history.csv", "w"), fieldnames=["date", "commit", "device", "start_ms"])
+          w.writeheader(); w.writerows(rows[-400:])
+          print("\n".join(out) if out else "startup: no slowdown")
+          PY
           cat r/SUMMARY.md
           cd r
           git init -q -b ci-results

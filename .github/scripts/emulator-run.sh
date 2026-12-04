@@ -95,5 +95,11 @@ if grep -q "^OK (" "$OUT/test.txt" && [ "$MONKEY" = PASS ] && [ ! -s "$OUT/app-c
 else echo "FAIL (tests: $(grep -c '^OK (' "$OUT/test.txt"), monkey: $MONKEY, app crashes: $(wc -l < "$OUT/app-crashes.txt"))" > "$OUT/result.txt"; fi
 # how long the app takes to open (cold start), shown in the summary
 st=$(grep -E "TotalTime" "$OUT/startup.txt" | grep -oE "[0-9]+" | head -1)
-echo "$(cat "$OUT/result.txt") · start ${st:-?}ms · $(head -1 "$OUT/landscape.txt" 2>/dev/null)" > "$OUT/result.txt"
+# buttons too small for a child's finger, or without a name for a screen reader (each button once)
+a11y=0
+if [ -f "$OUT/shots/a11y.txt" ]; then
+  cut -f2,3 "$OUT/shots/a11y.txt" | sort -u > "$OUT/a11y-unique.txt"
+  a11y=$(wc -l < "$OUT/a11y-unique.txt")
+fi
+echo "$(cat "$OUT/result.txt") · start ${st:-?}ms · a11y ${a11y} · $(head -1 "$OUT/landscape.txt" 2>/dev/null)" > "$OUT/result.txt"
 cat "$OUT/result.txt"

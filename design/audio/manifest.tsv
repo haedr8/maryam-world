@@ -1,24 +1,27 @@
 batch	key	lang	text
-maryam	praise_g1	ar	أحسنتِ يا بطلة!
-maryam	praise_b1	ar	أحسنتَ يا بطل!
-maryam	praise_g2	ar	ممتازة!
-maryam	praise_b2	ar	ممتاز!
-maryam	praise_g3	ar	برافو عليكِ!
-maryam	praise_b3	ar	برافو عليك!
-maryam	encourage_g	ar	لا بأس يا بطلة، لنحاول مرة أخرى!
-maryam	encourage_b	ar	لا بأس يا بطل، لنحاول مرة أخرى!
-maryam	lesson_done_g	ar	أنهيتِ الدرس! أنتِ رائعة
-maryam	lesson_done_b	ar	أنهيتَ الدرس! أنتَ رائع
-maryam	game_done_g	ar	أنهيتِ اللعبة! أنتِ رائعة
-maryam	game_done_b	ar	أنهيتَ اللعبة! أنتَ رائع
-maryam	memory_intro	ar	اقلب بطاقتين، وابحث عن الحيوانين المتشابهين
-maryam	spot_intro	ar	ابحث عن الأشياء المختلفة بين الصورتين
-maryam	count_q	ar	كم واحدة ترى؟ لنعدّ معاً
-maryam	name_q	ar	ما اسم هذه الصورة؟
-maryam	bigger_q	ar	أيهما أكبر؟
-maryam	smaller_q	ar	أيهما أصغر؟
-maryam	order_numbers	ar	رتّب الأرقام من الأصغر إلى الأكبر
-maryam	good_night	ar	تصبحون على خير
+maryam_1	praise_g1	ar	أحسنتِ يا بطلة!
+maryam_1	praise_b1	ar	أحسنتَ يا بطل!
+maryam_1	praise_g2	ar	ممتازة!
+maryam_1	praise_b2	ar	ممتاز!
+maryam_1	praise_g3	ar	برافو عليكِ!
+maryam_1	praise_b3	ar	برافو عليك!
+maryam_1	encourage_g	ar	لا بأس يا بطلة، لنحاول مرة أخرى!
+maryam_1	encourage_b	ar	لا بأس يا بطل، لنحاول مرة أخرى!
+maryam_1	lesson_done_g	ar	أنهيتِ الدرس! أنتِ رائعة
+maryam_1	lesson_done_b	ar	أنهيتَ الدرس! أنتَ رائع
+maryam_1	game_done_g	ar	أنهيتِ اللعبة! أنتِ رائعة
+maryam_1	game_done_b	ar	أنهيتَ اللعبة! أنتَ رائع
+maryam_1	memory_intro	ar	اقلب بطاقتين، وابحث عن الحيوانين المتشابهين
+maryam_1	spot_intro	ar	ابحث عن الأشياء المختلفة بين الصورتين
+maryam_1	count_q	ar	كم واحدة ترى؟ لنعدّ معاً
+maryam_1	name_q	ar	ما اسم هذه الصورة؟
+maryam_1	bigger_q	ar	أيهما أكبر؟
+maryam_1	smaller_q	ar	أيهما أصغر؟
+maryam_1	order_numbers	ar	رتّب الأرقام من الأصغر إلى الأكبر
+maryam_1	good_night	ar	تصبحون على خير
+maryam_2	odd_q	ar	أيهم مختلف؟
+maryam_2	shadow_q	ar	لمن هذا الظل؟
+maryam_2	pattern_q	ar	ماذا يأتي بعد؟
 animals_ar_1	lion	ar	أسد
 animals_ar_1	cat	ar	قطة
 animals_ar_1	dog	ar	كلب

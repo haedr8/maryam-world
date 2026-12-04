@@ -25,6 +25,9 @@ enum class QuizKind(val title: String) {
     COMPARE("أكبر وأصغر"),
     MULTIPLY("جدول الضرب"),
     MANNERS("اختر التصرف الصحيح"),
+    ODD_ONE_OUT("أيهم مختلف؟"),
+    SHADOW("لمن هذا الظل؟"),
+    PATTERN("ماذا يأتي بعد؟"),
 }
 
 enum class ShapeKind(val ar: String) { CIRCLE("دائرة"), SQUARE("مربع"), TRIANGLE("مثلث"), STAR("نجمة"), HEART("قلب"), RECT("مستطيل") }
@@ -39,6 +42,10 @@ sealed interface Visual {
     data class Apples(val a: Int, val op: Char? = null, val b: Int = 0, val img: String = "apple") : Visual
     data class TwoGroups(val a: Int, val b: Int, val img: String = "apple") : Visual
     data class Groups(val groups: Int, val each: Int, val img: String = "star") : Visual
+    /** The picture drawn as a black shadow. */
+    data class Shadow(val img: String) : Visual
+    /** A row of colours or shapes with a question mark at the end. */
+    data class Pattern(val seq: List<Opt>) : Visual
 }
 
 data class Opt(
@@ -95,6 +102,9 @@ class QuizEngine(private val age: AgeGroup, private val level: Int = 1, private 
         QuizKind.COMPARE -> compare()
         QuizKind.MULTIPLY -> multiply()
         QuizKind.MANNERS -> manners()
+        QuizKind.ODD_ONE_OUT -> oddOneOut()
+        QuizKind.SHADOW -> shadow()
+        QuizKind.PATTERN -> pattern()
     }
 
     private fun itemOpt(i: Item) = Opt(i.id, img = i.img)
@@ -221,6 +231,51 @@ class QuizEngine(private val age: AgeGroup, private val level: Int = 1, private 
         val a = rnd.nextInt(1, top + 1); val b = rnd.nextInt(1, top + 1)
         val vis = if (a * b <= 25) Visual.Groups(a, b) else Visual.Big("$a × $b", ltr = true)
         return Question("$a × $b = ؟", "$a ضرب $b", "ar", vis, numberOpts(a * b, 0, 100), "${a * b}", "math:mul")
+    }
+
+    /** Groups that small children can tell apart easily. */
+    private val oddGroups: List<List<Item>> get() = listOf(
+        Content.animals.all,
+        Content.plants.categories.first { it.id == "fruits" }.items,
+        Content.home.categories.first { it.id == "street" }.items,
+        Content.home.categories.first { it.id == "body" }.items,
+        Content.home.categories.first { it.id == "school" }.items,
+    ).map { g -> g.distinctBy { it.img } }
+
+    private fun oddOneOut(): Question {
+        val n = if (age == AgeGroup.A2_3) 3 else 4
+        val groups = oddGroups.filter { it.size >= n - 1 }.shuffled(rnd)
+        val same = groups[0].shuffled(rnd).take(n - 1)
+        val odd = groups[1].random(rnd)
+        val opts = (same + odd).shuffled(rnd).map(::itemOpt)
+        return Question("أيهم مختلف؟", "أيهم مختلف؟", "ar", Visual.None, opts, odd.id, "logic:odd")
+    }
+
+    private fun shadow(): Question {
+        val pool = (animals + Content.plants.categories.first { it.id == "fruits" }.items + Content.home.categories.first { it.id == "street" }.items)
+            .distinctBy { it.img }
+        val a = pool.random(rnd)
+        return Question("لمن هذا الظل؟", "لمن هذا الظل؟", "ar", Visual.Shadow(a.img), pick(pool, a).map(::itemOpt), a.id, "logic:shadow")
+    }
+
+    private fun pattern(): Question {
+        val useShapes = rnd.nextBoolean()
+        val colors = Content.plants.categories.first { it.id == "colors" }.items
+        val tokens: List<Opt> = if (useShapes) ShapeKind.entries.shuffled(rnd).map { Opt(it.name, shape = it) }
+            else colors.shuffled(rnd).map { Opt(it.id, color = it.color) }
+        // AB AB… for the youngest, then ABB / AAB / ABC
+        val unit = when (age) {
+            AgeGroup.A2_3 -> listOf(0, 1)
+            AgeGroup.A4_5 -> listOf(listOf(0, 1), listOf(0, 0, 1), listOf(0, 1, 1)).random(rnd)
+            else -> listOf(listOf(0, 1, 2), listOf(0, 0, 1), listOf(0, 1, 1), listOf(0, 1, 2, 1)).random(rnd)
+        }
+        val shown = if (age == AgeGroup.A2_3) 4 else 5 + rnd.nextInt(2)
+        val seq = List(shown) { tokens[unit[it % unit.size]] }
+        val answer = tokens[unit[shown % unit.size]]
+        val used = unit.distinct().map { tokens[it] }
+        val optsPool = (used + tokens.filter { it !in used }).distinctBy { it.id }
+        val opts = (listOf(answer) + optsPool.filter { it.id != answer.id }.take(nOpts.coerceAtLeast(3) - 1)).shuffled(rnd)
+        return Question("ماذا يأتي بعد؟", "ماذا يأتي بعد؟", "ar", Visual.Pattern(seq), opts, answer.id, "logic:pattern")
     }
 
     private fun manners(): Question {

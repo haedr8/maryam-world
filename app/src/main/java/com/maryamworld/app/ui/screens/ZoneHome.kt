@@ -79,6 +79,7 @@ fun activitiesFor(zone: Zone, child: Child, progress: List<Progress>, unlockAll:
             Activity("book", "كتاب الحيوانات", "صور وأسماء وأصوات", "lion", Screen.BookGrid("animals")),
             quiz(QuizKind.WHERE_ANIMAL, "monkey", "اسمع واختر الحيوان"),
             if (!small) quiz(QuizKind.LISTEN_EN_ANIMAL, "elephant", "Listen and choose") else null,
+            quiz(QuizKind.SHADOW, "giraffe", "لمن هذا الظل؟"),
             Activity("memory", "لعبة الذاكرة", "ابحث عن الحيوانين المتشابهين", "rabbit", Screen.Memory),
         )
         "letters" -> listOfNotNull(
@@ -137,6 +138,9 @@ fun activitiesFor(zone: Zone, child: Child, progress: List<Progress>, unlockAll:
             Activity("room", "رتّب غرفتك", "", "teddy", Screen.Drag("toys")),
             quiz(QuizKind.MANNERS, "soap"),
             Activity("moving", "الحروف المتحركة", "", "balloon", Screen.MovingLetters),
+            quiz(QuizKind.SHADOW, "elephant"),
+            quiz(QuizKind.ODD_ONE_OUT, "banana"),
+            quiz(QuizKind.PATTERN, "crayon"),
         )
         "helpmama" -> Content.tasks.map { Activity(it.id, it.title, "اسحب الأشياء إلى ${it.targetName}", it.items.first(), Screen.Drag(it.id)) }
         else -> emptyList()

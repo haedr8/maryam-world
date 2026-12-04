@@ -42,9 +42,10 @@ fun picRes(name: String, scene: Boolean = false): Int {
 }
 
 @Composable
-fun Pic(name: String, size: Dp, modifier: Modifier = Modifier, scene: Boolean = false, description: String? = null) {
+fun Pic(name: String, size: Dp, modifier: Modifier = Modifier, scene: Boolean = false, description: String? = null,
+        colorFilter: androidx.compose.ui.graphics.ColorFilter? = null) {
     val id = picRes(name, scene)
-    if (id != 0) Image(painterResource(id), contentDescription = description, modifier = modifier.size(size))
+    if (id != 0) Image(painterResource(id), contentDescription = description, modifier = modifier.size(size), colorFilter = colorFilter)
     else Box(modifier.size(size))
 }
 

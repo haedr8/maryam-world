@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
@@ -215,6 +216,24 @@ fun VisualView(v: Visual) {
         }
         is Visual.Groups -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             repeat(v.groups) { ItemsRow(v.each, v.img, 0, 24) }
+        }
+        is Visual.Shadow -> Pic(v.img, 170.dp, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(C.Ink))
+        is Visual.Pattern -> FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.testTag("pattern_row"),
+        ) {
+            v.seq.forEach { o ->
+                Box(Modifier.size(54.dp).clip(RoundedCornerShape(14.dp)).background(C.White), contentAlignment = Alignment.Center) {
+                    when {
+                        o.color != null -> ColorDot(o.color, 40.dp)
+                        o.shape != null -> ShapeView(o.shape, 42.dp)
+                    }
+                }
+            }
+            Box(Modifier.size(54.dp).clip(RoundedCornerShape(14.dp)).background(C.Sun), contentAlignment = Alignment.Center) {
+                Text("؟", fontSize = 30.sp, fontWeight = FontWeight.Bold, color = C.Ink)
+            }
         }
     }
 }

@@ -37,7 +37,10 @@ adb shell dumpsys meminfo $PKG | head -40 > "$OUT/memory.txt" 2>&1 || true
 # --- Stress test: thousands of random taps and swipes, like a small child playing ---
 adb shell am force-stop $PKG
 timeout 1200 adb shell monkey -p $PKG -s 7 --throttle 60 --pct-syskeys 0 --kill-process-after-error --pct-appswitch 3 --pct-anyevent 0 -v 6000 > "$OUT/monkey.txt" 2>&1 || true
-if grep -qE "// CRASH|// NOT RESPONDING" "$OUT/monkey.txt"; then MONKEY=FAIL; else MONKEY=PASS; fi
+# Only our app counts: the emulator's own system screen sometimes freezes on slow cloud machines
+# (that is written down as a note, not a failure of the app).
+if grep -qE "// (CRASH|NOT RESPONDING): $PKG( |$)" "$OUT/monkey.txt"; then MONKEY=FAIL; else MONKEY=PASS; fi
+grep -E "// (CRASH|NOT RESPONDING): " "$OUT/monkey.txt" | grep -v "$PKG" > "$OUT/system-hiccups.txt" || true
 { echo "monkey: $MONKEY"; grep -E "Events injected|// CRASH|// NOT RESPONDING|Long Msg|Short Msg" "$OUT/monkey.txt" | head -20; } > "$OUT/monkey-summary.txt"
 # the random taps can pull down the system's notification shade: close it before any screenshot
 collapse() { adb shell cmd statusbar collapse > /dev/null 2>&1 || adb shell service call statusbar 2 > /dev/null 2>&1 || true; adb shell input keyevent 4 > /dev/null 2>&1 || true; }

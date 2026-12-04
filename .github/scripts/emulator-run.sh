@@ -24,7 +24,8 @@ adb logcat -G 16M > /dev/null 2>&1 || true
 adb logcat -c || true
 adb install -r app/build/outputs/apk/debug/app-debug.apk > "$OUT/install.txt" 2>&1
 adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> "$OUT/install.txt" 2>&1
-adb shell am instrument -w -r $PKG.test/androidx.test.runner.AndroidJUnitRunner > "$OUT/test.txt" 2>&1 || true
+# never let a stuck test hold the whole run: 35 minutes at most
+timeout 2100 adb shell am instrument -w -r $PKG.test/androidx.test.runner.AndroidJUnitRunner > "$OUT/test.txt" 2>&1 || true
 adb pull /sdcard/Android/data/$PKG/files/shots "$OUT/" > /dev/null 2>&1 || true
 # Cold start of the real app (not the test) to measure startup and catch crashes
 adb shell am force-stop $PKG

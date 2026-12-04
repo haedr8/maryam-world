@@ -467,7 +467,14 @@ pieces_ar_2	target_plate	ar	المائدة
 pieces_ar_2	target_bag	ar	الحقيبة
 pieces_ar_2	p_hear_pick_letter	ar	اسمع الصوت واختر الحرف
 pieces_ar_2	p_hear_pick_haraka	ar	اسمع واختر الحركة الصحيحة
-pieces_ar_2	haraka_a	ar	فتحة
+pieces_ar_2	break_title	ar	استراحة قصيرة!
+pieces_ar_3	break_0	ar	هيا نتمطّط مثل القطة!
+pieces_ar_3	break_1	ar	هيا نشرب ماءً!
+pieces_ar_3	break_2	ar	هيا ننظر من النافذة إلى شيء بعيد
+pieces_ar_3	break_3	ar	هيا نقفز خمس قفزات مثل الضفدع!
+pieces_ar_3	break_4	ar	هيا نغمض عيوننا ونعدّ إلى خمسة
+pieces_ar_3	break_5	ar	هيا نرسم دائرة كبيرة بأيدينا في الهواء
+pieces_ar_3	haraka_a	ar	فتحة
 pieces_ar_3	haraka_i	ar	كسرة
 pieces_ar_3	haraka_u	ar	ضمة
 pieces_en	p_where_letter_en	en	Where is the letter

@@ -22,6 +22,12 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -83,8 +89,33 @@ fun RestScreen(child: Child?) {
         "وقت الراحة 🌙",
         "تعبنا اليوم يا ${child?.name ?: ""}! تعلّمنا أشياء جميلة، نكمل غداً إن شاء الله.",
         null, "rest", null,
-        note = "انتهى وقت اللعب الذي حدده ولي الأمر. التقدم محفوظ.",
+        note = "انتهى وقت اللعب لهذا اليوم. التقدم محفوظ.",
     )
+}
+
+/** A short movement break: Maryam suggests something to do away from the screen, then the child continues. */
+@Composable
+fun BreakScreen(vm: com.maryamworld.app.AppViewModel, child: Child, onContinue: () -> Unit) {
+    val idea = remember { vm.breakIdea }
+    var left by remember { mutableIntStateOf(com.maryamworld.app.data.Wellbeing.BREAK_SECONDS) }
+    LaunchedEffect(Unit) {
+        com.maryamworld.app.Sfx.play(com.maryamworld.app.Sfx.S.STAR)
+        delay(400)
+        vm.speaker.say(com.maryamworld.app.data.Wellbeing.BREAK_TITLE, done = { vm.speaker.say(idea.text) })
+        while (left > 0) { delay(1000); left-- }
+    }
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp).testTag("break_screen"),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        MaryamCharacter(MaryamEvent.Explaining.mood, 220.dp)
+        Text(com.maryamworld.app.data.Wellbeing.BREAK_TITLE, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+        Text(idea.emoji, fontSize = 88.sp)
+        Text(idea.text, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center, modifier = Modifier.testTag("break_idea"))
+        if (left > 0) Text("⏳ $left", style = MaterialTheme.typography.titleMedium, color = C.Soft)
+        else BigButton("نكمل اللعب ▶", Modifier.widthIn(min = 220.dp), color = C.Mint, tag = "break_continue", onClick = onContinue)
+        Text("استراحة قصيرة كل ربع ساعة تريح العيون والجسم.", style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, color = C.Soft)
+    }
 }
 
 @Composable

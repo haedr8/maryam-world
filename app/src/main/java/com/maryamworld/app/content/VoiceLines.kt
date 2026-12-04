@@ -50,6 +50,10 @@ object VoiceLines {
         P("p_drag_all_to", "ar", "اسحب كل شيء إلى"),
         P("target_box", "ar", "الصندوق"), P("target_basket", "ar", "سلة الملابس"), P("target_plate", "ar", "المائدة"), P("target_bag", "ar", "الحقيبة"),
         P("p_hear_pick_letter", "ar", "اسمع الصوت واختر الحرف"), P("p_hear_pick_haraka", "ar", "اسمع واختر الحركة الصحيحة"),
+        P("break_title", "ar", "استراحة قصيرة!"),
+        P("break_0", "ar", "هيا نتمطّط مثل القطة!"), P("break_1", "ar", "هيا نشرب ماءً!"),
+        P("break_2", "ar", "هيا ننظر من النافذة إلى شيء بعيد"), P("break_3", "ar", "هيا نقفز خمس قفزات مثل الضفدع!"),
+        P("break_4", "ar", "هيا نغمض عيوننا ونعدّ إلى خمسة"), P("break_5", "ar", "هيا نرسم دائرة كبيرة بأيدينا في الهواء"),
         P("haraka_a", "ar", "فتحة"), P("haraka_i", "ar", "كسرة"), P("haraka_u", "ar", "ضمة"),
         P("p_where_letter_en", "en", "Where is the letter"), P("p_which_one_en", "en", "Which one is"), P("p_tap_letter_en", "en", "Tap the letter"),
     )

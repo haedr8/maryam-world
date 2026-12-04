@@ -126,6 +126,7 @@ fun AppRoot(vm: AppViewModel, exit: () -> Unit) {
                         Screen.Pin -> PinScreen(vm.pinLockedUntil) { vm.tryPin(it) }
                         Screen.Parent -> ParentScreen(vm, children, child)
                         Screen.Rest -> RestScreen(child)
+                        is Screen.Break -> com.maryamworld.app.ui.screens.BreakScreen(vm, child!!) { vm.endBreak(st.next) }
                     }
                 }
             }
@@ -152,6 +153,7 @@ fun titleOf(s: Screen): String = when (s) {
     Screen.MovingLetters -> "الحروف المتحركة"
     is Screen.Drag -> Content.tasks.first { it.id == s.taskId }.title
     Screen.Stories -> "مكتبة الحكايات"
+    is Screen.Break -> "استراحة قصيرة"
     is Screen.StoryPage -> Content.stories.first { it.id == s.storyId }.title
     else -> "عالم مريم التعليمي"
 }

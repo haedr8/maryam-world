@@ -36,6 +36,8 @@ class AllScreensTest {
     @Before fun fresh() {
         AppDatabase.get(ctx).clearAllTables() // the database stays open between tests, so empty it
         ctx.getSharedPreferences(Settings.NAME, Context.MODE_PRIVATE).edit().clear().commit()
+        Settings(ctx).dailyLimitMinutes = 0  // these tests walk through the app: no time limit, no breaks
+        Settings(ctx).breaksOn = false
         Settings(ctx).unlockAll = true      // open every area and level
         Settings(ctx).soundOn = false       // quiet and fast
     }
@@ -51,6 +53,27 @@ class AllScreensTest {
     private fun waitTag(tag: String, ms: Long = 8_000) = compose.waitUntil(ms) { compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty() }
     private fun exists(tag: String) = compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
     private fun back() { compose.onNodeWithTag("back").performClick(); compose.waitForIdle() }
+
+    /** After some play Maryam asks for a movement break, then the child goes where they wanted. */
+    @Test fun movementBreak() {
+        Settings(ctx).breaksOn = true
+        Settings(ctx).breakEveryOverride = 3
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitTag("setup_name")
+            compose.onNodeWithTag("setup_pin").performScrollTo().performTextInput("1234")
+            compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
+            compose.onNodeWithTag("setup_start").performScrollTo().performClick()
+            waitTag("map")
+            Thread.sleep(6_000)
+            compose.onNodeWithTag("zone_animals").performScrollTo().performClick()
+            waitTag("break_screen")
+            shot("09_break")
+            waitTag("break_continue", 45_000)
+            compose.onNodeWithTag("break_continue").performClick()
+            waitTag("zone_home")
+        }
+        Settings(ctx).breakEveryOverride = 0
+    }
 
     @Test fun openEverything() {
         ActivityScenario.launch(MainActivity::class.java).use {

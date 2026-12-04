@@ -30,6 +30,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -100,6 +103,9 @@ fun StoryScreen(vm: AppViewModel, child: Child, storyId: String, onExit: () -> U
     var wrongPick by remember { mutableStateOf(setOf<Int>()) }
     var done by remember { mutableStateOf(false) }
     var timeUp by remember { mutableStateOf(false) }
+    // Bedtime: listen with the screen dark (no bright light before sleep, no questions)
+    var dark by remember { mutableStateOf(false) }
+    DimScreen(dark)
     val maryam = rememberMaryam(if (s.bedtime) MaryamEvent.Bedtime else MaryamEvent.Explaining)
     val ink = if (s.bedtime) Color.White else C.Ink
     val text = s.pages.getOrElse(page) { "" }
@@ -130,7 +136,7 @@ fun StoryScreen(vm: AppViewModel, child: Child, storyId: String, onExit: () -> U
         if (spent < minMs) delay(minMs - spent)
         word = -1
         delay(1200)
-        if (page + 1 < s.pages.size) page++ else { question = 0; playing = false }
+        if (page + 1 < s.pages.size) page++ else { question = if (dark) s.questions.size else 0; playing = false }
     }
     LaunchedEffect(question) {
         if (question in s.questions.indices) { maryam.setBase(MaryamEvent.Question); delay(300); vm.speaker.say(s.questions[question].q) }
@@ -142,6 +148,17 @@ fun StoryScreen(vm: AppViewModel, child: Child, storyId: String, onExit: () -> U
         }
     }
 
+    if (dark) {
+        // whole screen black; a tap brings the pictures back
+        Column(
+            Modifier.fillMaxSize().background(Color.Black).clickable(onClickLabel = "أظهر الشاشة") { dark = false }.testTag("story_dark_screen"),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+        ) {
+            Text("🌙", fontSize = 40.sp, modifier = Modifier.alpha(.35f))
+            Text(if (timeUp || done) "تصبح على خير" else "اسمع الحكاية…", color = Color(0xFF55507A), style = MaterialTheme.typography.bodyLarge)
+        }
+        return
+    }
     Column(
         Modifier.fillMaxSize().background(if (s.bedtime) Night else C.Cream).verticalScroll(rememberScrollState()).padding(14.dp).testTag("story_screen"),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -197,8 +214,23 @@ fun StoryScreen(vm: AppViewModel, child: Child, storyId: String, onExit: () -> U
                         vm.speaker.stop(); if (page + 1 < s.pages.size) page++ else { question = 0; playing = false }
                     }
                 }
+                if (s.bedtime) BigButton("🌙 اسمع والشاشة مطفأة", color = NightCard, textColor = Color.White, tag = "story_dark") {
+                    dark = true; if (!playing) playing = true
+                }
                 Text("صفحة ${arDigits("${page + 1}")} من ${arDigits("${s.pages.size}")}", style = MaterialTheme.typography.bodySmall, color = if (s.bedtime) Color(0xFFC9C1F2) else C.Soft)
             }
         }
+    }
+}
+
+/** Turns the screen brightness right down while [on] (bedtime listening), and back when it ends. */
+@Composable
+private fun DimScreen(on: Boolean) {
+    val activity = LocalContext.current as? android.app.Activity ?: return
+    DisposableEffect(on) {
+        val w = activity.window
+        val old = w.attributes.screenBrightness
+        if (on) w.attributes = w.attributes.apply { screenBrightness = 0.02f }
+        onDispose { if (on) w.attributes = w.attributes.apply { screenBrightness = old } }
     }
 }

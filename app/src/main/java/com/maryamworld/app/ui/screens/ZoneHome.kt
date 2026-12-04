@@ -157,11 +157,13 @@ fun ZoneHomeScreen(vm: AppViewModel, zone: Zone, child: Child, onOpen: (Screen) 
     val list = activitiesFor(zone, child, progress, vm.unlockAll)
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp).testTag("zone_home"), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         MaryamSays(if (child.isGirl) "ماذا تحبين أن نفعل في ${zone.title}؟" else "ماذا تحب أن نفعل في ${zone.title}؟", MaryamEvent.Explaining.mood)
-        list.forEach { a ->
+        // tablets: two cards side by side; phones: one per row
+        val twoCols = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 700
+        list.chunked(if (twoCols) 2 else 1).forEach { pair -> Row(Modifier.widthIn(max = if (twoCols) 1100.dp else 640.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) { pair.forEach { a ->
             val doneKey = doneSkillOf(a)
             val done = progress.any { it.skill == doneKey || it.skill == "lesson:${a.id}" || (a.screen !is Screen.Quiz && it.skill.startsWith("lesson:${a.id.substringBefore('_')}")) }
             Row(
-                Modifier.fillMaxWidth().widthIn(max = 640.dp).shadow(5.dp, RoundedCornerShape(26.dp)).clip(RoundedCornerShape(26.dp))
+                Modifier.weight(1f).widthIn(max = 640.dp).shadow(5.dp, RoundedCornerShape(26.dp)).clip(RoundedCornerShape(26.dp))
                     .background(C.White).alpha(if (a.lockedText != null) .55f else 1f)
                     .clickable { if (a.lockedText != null) onLocked(a.lockedText) else onOpen(a.screen) }
                     .testTag("act_${a.id}").padding(10.dp),
@@ -176,6 +178,6 @@ fun ZoneHomeScreen(vm: AppViewModel, zone: Zone, child: Child, onOpen: (Screen) 
                 }
                 Text(if (a.lockedText != null) "🔒" else if (done) "★" else "", fontSize = 22.sp, color = C.Sun)
             }
-        }
+        }; if (pair.size == 1 && twoCols) Spacer(Modifier.weight(1f)) } }
     }
 }

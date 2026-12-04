@@ -38,6 +38,7 @@ import com.maryamworld.app.AppViewModel
 import com.maryamworld.app.data.AgeGroup
 import com.maryamworld.app.data.Child
 import com.maryamworld.app.data.Gender
+import com.maryamworld.app.data.Wellbeing
 import com.maryamworld.app.ui.components.BigButton
 import com.maryamworld.app.ui.components.Card
 import com.maryamworld.app.ui.components.Chip
@@ -73,12 +74,19 @@ fun ParentScreen(vm: AppViewModel, children: List<Child>, current: Child?) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("⏰ وقت اللعب اليومي", style = MaterialTheme.typography.titleLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val auto = current?.let { Wellbeing.autoLimit(it.age) }
+                    Chip(if (auto != null) "حسب العمر ($auto د)" else "حسب العمر", vm.limitMinutes == Wellbeing.AUTO, "limit_auto") { vm.setLimit(Wellbeing.AUTO) }
                     listOf(0, 10, 20, 30, 45, 60).forEach { m ->
                         Chip(if (m == 0) "بدون حد" else "$m دقيقة", vm.limitMinutes == m, "limit_$m") { vm.setLimit(m) }
                     }
                 }
                 val used = vm.settings.usedSecondsToday(vm.currentChildId) / 60
-                Text("استُخدم اليوم: $used دقيقة", style = MaterialTheme.typography.bodySmall)
+                Text("استُخدم اليوم: $used دقيقة" + (if (vm.effectiveLimit > 0) " من ${vm.effectiveLimit}" else ""), style = MaterialTheme.typography.bodySmall)
+                Text("ينصح أطباء الأطفال بوقت شاشة قصير للصغار، مع اللعب والحركة بعيداً عن الشاشة.", style = MaterialTheme.typography.bodySmall)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("🤸 استراحة حركة قصيرة كل ربع ساعة", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    Switch(checked = vm.breaksOn, onCheckedChange = { vm.changeBreaks(it) }, modifier = Modifier.testTag("breaks_switch"))
+                }
                 BigButton("إعطاء وقت إضافي لليوم", color = C.Sun, textColor = C.Ink, tag = "more_time") {
                     vm.giveMoreTimeToday(); msg = "بدأ وقت اليوم من جديد"
                 }
@@ -144,6 +152,15 @@ fun ParentScreen(vm: AppViewModel, children: List<Child>, current: Child?) {
                 Text("التطبيق يستخدم محرك النطق في الهاتف. لأفضل صوت عربي: ثبّت \"Speech Services by Google\" وحمّل اللغة العربية من الإعدادات.", style = MaterialTheme.typography.bodySmall)
                 BigButton("فتح إعدادات النطق", color = C.Sky, tag = "tts_settings") {
                     runCatching { ctx.startActivity(Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                }
+            }
+        }
+
+        Card(w) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("together")) {
+                Text("🏡 أنشطة مع طفلك اليوم (بدون شاشة)", style = MaterialTheme.typography.titleLarge)
+                Wellbeing.togetherToday(System.currentTimeMillis() / 86_400_000L).forEach { i ->
+                    Text("${i.emoji}  ${i.text}", style = MaterialTheme.typography.bodyLarge)
                 }
             }
         }

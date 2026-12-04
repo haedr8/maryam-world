@@ -169,10 +169,12 @@ fun QuizScreen(vm: AppViewModel, child: Child, kind: QuizKind, level: Int, onExi
 @Composable
 private fun OptionCard(o: Opt, state: Int, hint: Boolean, wide: Boolean, number: Boolean, tag: String, onClick: () -> Unit) {
     val bg = when (state) { 1 -> C.Mint; -1 -> C.Peach.copy(alpha = .55f); else -> C.White }
+    // bigger cards on tablets, so small fingers hit them easily
+    val k = if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600) 1.4f else 1f
     Box(
         Modifier
-            .then(if (wide) Modifier.fillMaxWidth() else Modifier.width(104.dp))
-            .defaultMinSize(minHeight = 96.dp)
+            .then(if (wide) Modifier.fillMaxWidth() else Modifier.width(104.dp * k))
+            .defaultMinSize(minHeight = 96.dp * k)
             .shadow(5.dp, RoundedCornerShape(24.dp))
             .clip(RoundedCornerShape(24.dp))
             .background(bg)
@@ -184,17 +186,17 @@ private fun OptionCard(o: Opt, state: Int, hint: Boolean, wide: Boolean, number:
     ) {
         val ink = if (state == 1) C.White else C.Ink
         when {
-            o.img != null -> Pic(o.img, 76.dp)
-            o.color != null -> ColorDot(o.color, 70.dp)
-            o.shape != null -> ShapeView(o.shape, 74.dp)
+            o.img != null -> Pic(o.img, 76.dp * k)
+            o.color != null -> ColorDot(o.color, 70.dp * k)
+            o.shape != null -> ShapeView(o.shape, 74.dp * k)
             number -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(arDigits(o.text ?: ""), fontSize = 40.sp, fontWeight = FontWeight.Bold, color = ink)
+                Text(arDigits(o.text ?: ""), fontSize = 40.sp * k, fontWeight = FontWeight.Bold, color = ink)
                 Text(o.text ?: "", fontSize = 16.sp, color = if (state == 1) C.White else C.Soft)
             }
             o.ltr -> CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                Text(o.text ?: "", fontSize = if (wide) 20.sp else 38.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, color = ink)
+                Text(o.text ?: "", fontSize = if (wide) 20.sp else 38.sp * k, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, color = ink)
             }
-            else -> Text(o.text ?: "", fontSize = if (wide) 20.sp else 38.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, color = ink)
+            else -> Text(o.text ?: "", fontSize = if (wide) 20.sp else 38.sp * k, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, color = ink)
         }
     }
 }

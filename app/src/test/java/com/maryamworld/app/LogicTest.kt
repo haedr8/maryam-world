@@ -110,6 +110,21 @@ class LogicTest {
         assertTrue("recordings that no sentence uses: $extra", extra.isEmpty())
     }
 
+    /** The day's limit follows the child's age unless the parent chose one; every break line is recorded. */
+    @Test fun healthyScreenTime() {
+        val w = com.maryamworld.app.data.Wellbeing
+        assertEquals(20, w.effectiveLimit(w.AUTO, AgeGroup.A2_3))
+        assertEquals(60, w.effectiveLimit(w.AUTO, AgeGroup.A9_10))
+        assertEquals(0, w.effectiveLimit(0, AgeGroup.A2_3))      // the parent chose "no limit"
+        assertEquals(10, w.effectiveLimit(10, AgeGroup.A9_10))
+        assertEquals(0, w.effectiveLimit(w.AUTO, null))
+        assertTrue(w.breakEverySeconds(AgeGroup.A2_3) < w.breakEverySeconds(AgeGroup.A6_8))
+        val v = com.maryamworld.app.content.VoiceLines
+        (w.breakIdeas.map { it.text } + w.BREAK_TITLE).forEach { assertTrue("no recording: $it", v.keyFor("ar", it) != null) }
+        assertEquals(3, w.togetherToday(20_000L).toSet().size)
+        assertEquals(w.breakIdeas[1], w.breakIdea(w.breakIdeas.size + 1))
+    }
+
     /** بَ بِ بُ are three different recordings, and every letter has all three. */
     @Test fun letterSoundsAreAllDifferent() {
         val v = com.maryamworld.app.content.VoiceLines

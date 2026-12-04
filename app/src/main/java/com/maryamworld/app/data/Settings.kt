@@ -21,10 +21,25 @@ class Settings(context: Context) {
         get() = p.getLong("current_child", -1L)
         set(v) { p.edit().putLong("current_child", v).apply() }
 
-    /** Minutes per day, 0 = no limit. */
+    /** Minutes per day, 0 = no limit, [Wellbeing.AUTO] = by the child's age (the default). */
     var dailyLimitMinutes: Int
-        get() = p.getInt("daily_limit", 0)
+        get() = p.getInt("daily_limit", Wellbeing.AUTO)
         set(v) { p.edit().putInt("daily_limit", v).apply() }
+
+    /** A short movement break every 10–15 minutes of play. */
+    var breaksOn: Boolean
+        get() = p.getBoolean("breaks", true)
+        set(v) { p.edit().putBoolean("breaks", v).apply() }
+
+    /** Seconds between breaks when set (tests use a few seconds); 0 = by the child's age. */
+    var breakEveryOverride: Int
+        get() = p.getInt("break_every", 0)
+        set(v) { p.edit().putInt("break_every", v).apply() }
+
+    /** How many breaks so far (each break shows the next idea). */
+    var breakCount: Int
+        get() = p.getInt("break_count", 0)
+        set(v) { p.edit().putInt("break_count", v).apply() }
 
     var soundOn: Boolean
         get() = p.getBoolean("sound", true)

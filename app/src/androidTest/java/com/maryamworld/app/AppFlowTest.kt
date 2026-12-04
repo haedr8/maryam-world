@@ -43,6 +43,8 @@ class AppFlowTest {
     @Before fun freshInstall() {
         AppDatabase.get(ctx).clearAllTables() // the database stays open between tests, so empty it
         ctx.getSharedPreferences(Settings.NAME, Context.MODE_PRIVATE).edit().clear().commit()
+        Settings(ctx).dailyLimitMinutes = 0  // these tests walk through the app: no time limit, no breaks
+        Settings(ctx).breaksOn = false
     }
 
     private fun shot(name: String) {

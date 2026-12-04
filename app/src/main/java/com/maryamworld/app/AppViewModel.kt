@@ -16,6 +16,7 @@ import com.maryamworld.app.data.Progress
 import com.maryamworld.app.data.DayStat
 import com.maryamworld.app.data.Recorder
 import com.maryamworld.app.data.Settings
+import com.maryamworld.app.data.Wellbeing
 import com.maryamworld.app.games.QuizKind
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -50,6 +51,8 @@ sealed interface Screen {
     data object Pin : Screen
     data object Parent : Screen
     data object Rest : Screen
+    /** A short movement break; [next] opens after it. */
+    data class Break(val next: Screen) : Screen
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -129,12 +132,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     // in the background: stop sounds, save the time, then sleep until the app is back
                     speaker.stop(); Music.pause()
                     if (pending > 0) { settings.addUsedSeconds(currentChildId, pending); pending = 0 }
+                    val away = System.currentTimeMillis()
                     resumedFlow.first { it }
+                    // a long time away is a real break
+                    if (System.currentTimeMillis() - away > Wellbeing.AWAY_RESETS_SECONDS * 1000L) playedSinceBreak = 0
                 }
                 delay(1000)
                 Music.want(getApplication(), musicTrack())
                 if (resumed && isKidScreen(screen)) {
                     pending++
+                    if (screen !is Screen.Break) playedSinceBreak++
                     if (pending >= 5 || limitReached(pending)) { settings.addUsedSeconds(currentChildId, pending); pending = 0 }
                     if (limitReached()) {
                         stack.clear(); screen = Screen.Rest
@@ -149,7 +156,34 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun isKidScreen(s: Screen) = s !is Screen.Setup && s !is Screen.Pin && s !is Screen.Parent && s !is Screen.Rest
 
-    fun limitReached(extra: Int = 0): Boolean = limitMinutes > 0 && settings.usedSecondsToday(currentChildId) + extra >= limitMinutes * 60
+    /** The current child's age group (for the limit that fits the age). */
+    private val currentAge: AgeGroup? get() = currentChild(children.value)?.age
+
+    /** Minutes allowed today for the current child (0 = no limit). */
+    val effectiveLimit: Int get() = Wellbeing.effectiveLimit(limitMinutes, currentAge)
+
+    fun limitReached(extra: Int = 0): Boolean {
+        val m = effectiveLimit
+        return m > 0 && settings.usedSecondsToday(currentChildId) + extra >= m * 60
+    }
+
+    /** Seconds of play since the last movement break. */
+    private var playedSinceBreak = 0
+    var breaksOn by mutableStateOf(settings.breaksOn)
+        private set
+    fun changeBreaks(on: Boolean) { breaksOn = on; settings.breaksOn = on }
+
+    private fun breakDue(next: Screen) = breaksOn && isKidScreen(next) && next !is Screen.Break &&
+        playedSinceBreak >= (settings.breakEveryOverride.takeIf { it > 0 } ?: Wellbeing.breakEverySeconds(currentAge))
+
+    /** The idea shown on the break that is on screen now. */
+    val breakIdea: Wellbeing.Idea get() = Wellbeing.breakIdea(settings.breakCount)
+
+    /** Leave the break screen for where the child was going. */
+    fun endBreak(next: Screen) {
+        speaker.stop(); playedSinceBreak = 0; settings.breakCount = settings.breakCount + 1
+        screen = if (isKidScreen(next) && limitReached()) Screen.Rest else next
+    }
 
     /** How deep the child is (map = 0, a zone = 1, a game inside a zone = 2...). */
     val depth: Int get() = stack.size
@@ -165,7 +199,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         speaker.stop()
         if (screen is Screen.Map) welcomedChildId = currentChildId
         if (isKidScreen(s) && limitReached()) { stack.clear(); screen = Screen.Rest; return }
-        stack.addLast(screen); screen = s
+        stack.addLast(screen); screen = if (breakDue(s)) Screen.Break(s) else s
     }
 
     /** Swap the current screen (prev/next inside a book) without adding to "back". */

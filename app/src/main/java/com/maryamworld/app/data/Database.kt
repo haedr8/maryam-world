@@ -106,7 +106,7 @@ interface ProgressDao {
     suspend fun clearDays(childId: Long)
 }
 
-@Database(entities = [Child::class, Progress::class, DayStat::class], version = 2, exportSchema = false)
+@Database(entities = [Child::class, Progress::class, DayStat::class], version = 2, exportSchema = true)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun children(): ChildDao
     abstract fun progress(): ProgressDao

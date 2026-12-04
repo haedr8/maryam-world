@@ -38,13 +38,19 @@ adb shell am force-stop $PKG
 adb shell monkey -p $PKG -s 7 --throttle 60 --pct-syskeys 0 --pct-appswitch 3 --pct-anyevent 0 -v 6000 > "$OUT/monkey.txt" 2>&1 || true
 if grep -qE "// CRASH|// NOT RESPONDING" "$OUT/monkey.txt"; then MONKEY=FAIL; else MONKEY=PASS; fi
 { echo "monkey: $MONKEY"; grep -E "Events injected|// CRASH|// NOT RESPONDING|Long Msg|Short Msg" "$OUT/monkey.txt" | head -20; } > "$OUT/monkey-summary.txt"
+# the random taps can pull down the system's notification shade: close it before any screenshot
+collapse() { adb shell cmd statusbar collapse > /dev/null 2>&1 || adb shell service call statusbar 2 > /dev/null 2>&1 || true; adb shell input keyevent 4 > /dev/null 2>&1 || true; }
+collapse
 adb exec-out screencap -p > "$OUT/shots/97_after_monkey.png" || true
 
 # --- The same app in other phone settings: big text, landscape, dark mode ---
-shot_fresh() { adb shell am force-stop $PKG; adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1; sleep 5; adb exec-out screencap -p > "$OUT/shots/$1.png" || true; }
+shot_fresh() { collapse; adb shell am force-stop $PKG; adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1; sleep 5; collapse; adb shell am start -n $PKG/.MainActivity > /dev/null 2>&1; sleep 2; adb exec-out screencap -p > "$OUT/shots/$1.png" || true; }
 adb shell settings put system font_scale 1.3; shot_fresh 96_big_text; adb shell settings put system font_scale 1.0
 adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1
-shot_fresh 95_landscape; adb shell settings put system user_rotation 0
+adb shell wm set-fix-to-user-rotation enabled > /dev/null 2>&1 || true
+adb shell wm user-rotation lock 1 > /dev/null 2>&1 || true
+shot_fresh 95_landscape
+adb shell wm user-rotation lock 0 > /dev/null 2>&1 || true; adb shell settings put system user_rotation 0
 if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 29 ]; then adb shell cmd uimode night yes > /dev/null 2>&1; shot_fresh 94_dark_mode; adb shell cmd uimode night no > /dev/null 2>&1; fi
 adb logcat -d > "$OUT/logcat.txt" 2>&1 || true
 grep -E "FATAL EXCEPTION|ANR in" -A 25 "$OUT/logcat.txt" > "$OUT/crashes.txt" || true

@@ -108,8 +108,9 @@ fun QuizScreen(vm: AppViewModel, child: Child, kind: QuizKind, level: Int, onExi
                 }
             }
         } else {
+            // only the first wrong tap of a question counts in the report (trying every card is not "weak")
+            if (tries == 0) vm.answer(q.skill, false, false)
             tries++; wrong = wrong + o.id
-            vm.answer(q.skill, false, false)
             maryam.react(MaryamEvent.Wrong)
             vm.speaker.say(encourageAfterWrong(child.isGirl))
         }

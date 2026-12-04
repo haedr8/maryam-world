@@ -13,6 +13,18 @@ import org.junit.Test
 import kotlin.random.Random
 
 class LogicTest {
+    /** The same question never comes twice in a row (and not within 3 questions when the pool allows it). */
+    @Test fun questionsDoNotRepeatRightAway() {
+        for (kind in listOf(QuizKind.WHERE_ANIMAL, QuizKind.PICK_AR_LETTER, QuizKind.COLORS, QuizKind.ADD, QuizKind.SHADOW)) {
+            val e = QuizEngine(AgeGroup.A6_8, 2, Random(5))
+            var last = ""
+            repeat(80) {
+                val q = e.next(kind); val k = q.say + "|" + q.answer
+                assertTrue("$kind repeated: $k", k != last); last = k
+            }
+        }
+    }
+
     @Test fun everyAnimalSoundFileIsThere() {
         val dir = listOf(java.io.File("src/main/assets/sounds"), java.io.File("app/src/main/assets/sounds")).first { it.isDirectory }
         val missing = Content.animalSounds.filter { !java.io.File(dir, "$it.mp3").isFile }

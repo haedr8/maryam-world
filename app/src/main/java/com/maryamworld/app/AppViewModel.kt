@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -100,7 +101,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
 
     /** Set by MainActivity: time only counts while the app is really on screen. */
-    var resumed = false
+    private val resumedFlow = MutableStateFlow(false)
+    var resumed: Boolean
+        get() = resumedFlow.value
+        set(v) { resumedFlow.value = v }
 
     var limitMinutes by mutableIntStateOf(settings.dailyLimitMinutes)
         private set
@@ -110,9 +114,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
 
     // PIN protection
-    var pinFails by mutableIntStateOf(0)
-        private set
-    var pinLockedUntil by mutableLongStateOf(0L)
+    var pinLockedUntil by mutableLongStateOf(settings.pinLockedUntil)
         private set
 
     init {
@@ -121,12 +123,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             if (settings.setupDone && db.children().count() > 1) screen = Screen.Kids
         }
         viewModelScope.launch {
+            var pending = 0
             while (true) {
+                if (!resumed) {
+                    // in the background: stop sounds, save the time, then sleep until the app is back
+                    speaker.stop(); Music.pause()
+                    if (pending > 0) { settings.addUsedSeconds(currentChildId, pending); pending = 0 }
+                    resumedFlow.first { it }
+                }
                 delay(1000)
-                if (!resumed) speaker.stop()
                 Music.want(getApplication(), musicTrack())
                 if (resumed && isKidScreen(screen)) {
-                    settings.addUsedSecond()
+                    pending++
+                    if (pending >= 5 || limitReached(pending)) { settings.addUsedSeconds(currentChildId, pending); pending = 0 }
                     if (limitReached()) {
                         stack.clear(); screen = Screen.Rest
                     }
@@ -140,7 +149,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun isKidScreen(s: Screen) = s !is Screen.Setup && s !is Screen.Pin && s !is Screen.Parent && s !is Screen.Rest
 
-    fun limitReached(): Boolean = limitMinutes > 0 && settings.usedSecondsToday() >= limitMinutes * 60
+    fun limitReached(extra: Int = 0): Boolean = limitMinutes > 0 && settings.usedSecondsToday(currentChildId) + extra >= limitMinutes * 60
+
+    /** How deep the child is (map = 0, a zone = 1, a game inside a zone = 2...). */
+    val depth: Int get() = stack.size
 
     /** The child Maryam already waved to in this session (wave only when the app opens / a child is chosen). */
     var welcomedChildId by mutableLongStateOf(-1L)
@@ -188,16 +200,25 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun chooseChild(id: Long) { selectChild(id); resetTo(Screen.Map) }
 
     // ---------- parent gate ----------
-    /** Returns true when the PIN is right. After 5 wrong tries the pad locks for 30 seconds. */
+    /**
+     * Returns true when the PIN is right. After 5 wrong tries the pad locks: 30 seconds, then 1, 2, 4… minutes
+     * (at most 15). The count and the lock are saved, so closing and reopening the app does not reset them.
+     */
     fun tryPin(pin: String): Boolean {
-        if (System.currentTimeMillis() < pinLockedUntil) return false
+        val now = System.currentTimeMillis()
+        if (now < settings.pinLockedUntil) { pinLockedUntil = settings.pinLockedUntil; return false }
         if (settings.checkPin(pin)) {
-            pinFails = 0
+            settings.pinFails = 0; settings.pinLocks = 0
             screen = Screen.Parent // replace the PIN screen, so "back" never returns to it
             return true
         }
-        pinFails++
-        if (pinFails >= 5) { pinLockedUntil = System.currentTimeMillis() + 30_000; pinFails = 0 }
+        val fails = settings.pinFails + 1
+        if (fails >= 5) {
+            val locks = settings.pinLocks
+            val ms = (30_000L shl locks.coerceAtMost(5)).coerceAtMost(15 * 60_000L)
+            settings.pinLockedUntil = now + ms; settings.pinLocks = locks + 1; settings.pinFails = 0
+            pinLockedUntil = settings.pinLockedUntil
+        } else settings.pinFails = fails
         return false
     }
 
@@ -236,7 +257,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setLimit(min: Int) { limitMinutes = min; settings.dailyLimitMinutes = min }
-    fun giveMoreTimeToday() = settings.resetUsageToday()
+    fun giveMoreTimeToday() = settings.resetUsageToday(currentChildId)
     fun setMusic(on: Boolean) { musicOn = on; settings.musicOn = on; Music.want(getApplication(), musicTrack()) }
 
     /** Which background track fits the screen now (null = quiet, e.g. while a story is read aloud). */

@@ -77,7 +77,7 @@ fun ParentScreen(vm: AppViewModel, children: List<Child>, current: Child?) {
                         Chip(if (m == 0) "بدون حد" else "$m دقيقة", vm.limitMinutes == m, "limit_$m") { vm.setLimit(m) }
                     }
                 }
-                val used = vm.settings.usedSecondsToday() / 60
+                val used = vm.settings.usedSecondsToday(vm.currentChildId) / 60
                 Text("استُخدم اليوم: $used دقيقة", style = MaterialTheme.typography.bodySmall)
                 BigButton("إعطاء وقت إضافي لليوم", color = C.Sun, textColor = C.Ink, tag = "more_time") {
                     vm.giveMoreTimeToday(); msg = "بدأ وقت اليوم من جديد"

@@ -3,6 +3,8 @@ package com.maryamworld.app.data
 import android.content.Context
 import java.security.MessageDigest
 import java.security.SecureRandom
+import javax.crypto.SecretKeyFactory
+import javax.crypto.spec.PBEKeySpec
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -44,27 +46,51 @@ class Settings(context: Context) {
 
     fun setPin(pin: String) {
         val salt = ByteArray(16).also { SecureRandom().nextBytes(it) }.toHex()
-        p.edit().putString("pin_salt", salt).putString("pin_hash", hash(salt, pin)).apply()
+        p.edit().putString("pin_salt", salt).putString("pin_hash", pbkdf2(salt, pin)).putString("pin_algo", "pbkdf2").apply()
     }
 
+    /**
+     * PINs made by older versions used one round of SHA-256; they still work once and are
+     * then stored again with PBKDF2 (slow to guess even if the phone's files were copied).
+     */
     fun checkPin(pin: String): Boolean {
         val salt = p.getString("pin_salt", null) ?: return false
-        return hash(salt, pin) == p.getString("pin_hash", null)
+        val stored = p.getString("pin_hash", null) ?: return false
+        if (p.getString("pin_algo", null) == "pbkdf2") return pbkdf2(salt, pin) == stored
+        val ok = hash(salt, pin) == stored
+        if (ok) setPin(pin)
+        return ok
     }
 
-    /** Seconds the child has used the app today (resets every day). */
-    fun usedSecondsToday(): Int =
-        if (p.getString("used_day", "") == today()) p.getInt("used_seconds", 0) else 0
+    // ----- PIN lockout: kept on disk, so closing the app does not reset it -----
+    var pinFails: Int
+        get() = p.getInt("pin_fails", 0)
+        set(v) { p.edit().putInt("pin_fails", v).apply() }
+    var pinLockedUntil: Long
+        get() = p.getLong("pin_locked_until", 0L)
+        set(v) { p.edit().putLong("pin_locked_until", v).apply() }
+    /** How many times the pad has locked in a row: each lock lasts longer (30 s, 1, 2, 4… up to 15 min). */
+    var pinLocks: Int
+        get() = p.getInt("pin_locks", 0)
+        set(v) { p.edit().putInt("pin_locks", v).apply() }
 
-    fun addUsedSecond() {
+    /** Seconds this child has used the app today (resets every day). Each child has their own time. */
+    fun usedSecondsToday(childId: Long): Int =
+        if (p.getString("used_day_$childId", "") == today()) p.getInt("used_seconds_$childId", 0) else 0
+
+    fun addUsedSeconds(childId: Long, n: Int) {
         val t = today()
-        val now = if (p.getString("used_day", "") == t) p.getInt("used_seconds", 0) else 0
-        p.edit().putString("used_day", t).putInt("used_seconds", now + 1).apply()
+        val now = usedSecondsToday(childId)
+        p.edit().putString("used_day_$childId", t).putInt("used_seconds_$childId", now + n).apply()
     }
 
-    fun resetUsageToday() { p.edit().putInt("used_seconds", 0).putString("used_day", today()).apply() }
+    fun resetUsageToday(childId: Long) { p.edit().putInt("used_seconds_$childId", 0).putString("used_day_$childId", today()).apply() }
 
     private fun today() = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+
+    private fun pbkdf2(salt: String, pin: String): String =
+        SecretKeyFactory.getInstance("PBKDF2WithHmacSHA1") // available on Android 6
+            .generateSecret(PBEKeySpec(pin.toCharArray(), salt.toByteArray(), 20_000, 256)).encoded.toHex()
 
     private fun hash(salt: String, pin: String): String =
         MessageDigest.getInstance("SHA-256").digest((salt + pin).toByteArray()).toHex()

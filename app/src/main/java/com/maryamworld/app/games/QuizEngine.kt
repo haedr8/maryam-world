@@ -86,7 +86,19 @@ class QuizEngine(private val age: AgeGroup, private val level: Int = 1, private 
     private val words: List<Item> get() =
         Content.animals.all + Content.home.all + Content.plants.categories.filter { it.id != "colors" }.flatMap { it.items }
 
-    fun next(kind: QuizKind): Question = when (kind) {
+    /** The last questions asked, so the same one does not come back straight away. */
+    private val recent = ArrayDeque<String>()
+
+    fun next(kind: QuizKind): Question {
+        var q = make(kind)
+        var tries = 0
+        while ((q.say + "|" + q.answer) in recent && tries++ < 12) q = make(kind)
+        recent.addLast(q.say + "|" + q.answer)
+        while (recent.size > 3) recent.removeFirst()
+        return q
+    }
+
+    private fun make(kind: QuizKind): Question = when (kind) {
         QuizKind.WHERE_ANIMAL -> pictureQuestion(animals, "أين ال", true, "item")
         QuizKind.LISTEN_EN_ANIMAL -> listenEn(animals)
         QuizKind.PICK_PICTURE -> pictureQuestion(Content.home.all, "اختر صورة ", false, "item")

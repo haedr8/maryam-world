@@ -44,9 +44,26 @@ object Content {
         Item("ladybug", "دعسوقة", "Ladybug", "الدعسوقة حمراء وعليها نقاط سوداء."),
         Item("rooster", "ديك", "Rooster", "الديك يصيح في الصباح: كوكو كوكو!"),
         Item("donkey", "حمار", "Donkey", "الحمار يحمل الأشياء الثقيلة ويساعد الفلاح."),
+        Item("goat", "ماعز", "Goat", "الماعز يتسلق الصخور بمهارة."),
+        Item("parrot", "ببغاء", "Parrot", "الببغاء ريشه ملوّن ويقلّد الكلام."),
+        Item("peacock", "طاووس", "Peacock", "الطاووس يفتح ذيله الملوّن مثل المروحة."),
+        Item("panda", "باندا", "Panda", "الباندا يحب أكل نبات الخيزران."),
+        Item("kangaroo", "كنغر", "Kangaroo", "الكنغر يحمل صغيره في جيب على بطنه."),
+        Item("hippo", "فرس النهر", "Hippo", "فرس النهر يحب أن يبقى في الماء طوال النهار."),
+        Item("crocodile", "تمساح", "Crocodile", "التمساح يعيش في النهر وأسنانه كثيرة."),
+        Item("snail", "حلزون", "Snail", "الحلزون يمشي ببطء ويحمل بيته على ظهره."),
+        Item("penguin", "بطريق", "Penguin", "البطريق طائر لا يطير، لكنه يسبح جيداً."),
+        Item("dolphin", "دلفين", "Dolphin", "الدلفين ذكي ويحب اللعب في البحر."),
+        Item("whale", "حوت", "Whale", "الحوت أكبر حيوان في البحر."),
+        Item("octopus", "أخطبوط", "Octopus", "الأخطبوط له ثماني أذرع."),
     ))))
 
     val home = Book("home", "أشياء حولنا", listOf(
+        Category("family", "العائلة", listOf(
+            Item("mom", "ماما", "Mom", "ماما تحبنا وتعتني بنا."), Item("dad", "بابا", "Dad", "بابا يحبنا ويلعب معنا."),
+            Item("grandpa", "جدّ", "Grandpa", "نحترم جدّنا ونسمع حكاياته."), Item("grandma", "جدّة", "Grandma", "نزور جدّتنا ونفرحها."),
+            Item("brother", "أخ", "Brother"), Item("sister", "أخت", "Sister"),
+        )),
         Category("house", "البيت", listOf(
             Item("door", "باب", "Door", "نطرق الباب قبل أن ندخل."), Item("chair", "كرسي", "Chair", "نجلس على الكرسي."),
             Item("sofa", "أريكة", "Sofa"), Item("key", "مفتاح", "Key", "بالمفتاح نفتح الباب."),
@@ -167,9 +184,9 @@ object Content {
     )
     /** Where animals live (science). */
     val habitats: Map<String, List<String>> = linkedMapOf(
-        "sea" to listOf("fish", "turtle"),
-        "farm" to listOf("cow", "sheep", "chicken", "horse", "duck", "rabbit", "rooster", "donkey"),
-        "forest" to listOf("lion", "tiger", "monkey", "elephant", "giraffe", "zebra", "bear", "fox", "deer", "owl", "squirrel"),
+        "sea" to listOf("fish", "turtle", "dolphin", "whale", "octopus"),
+        "farm" to listOf("cow", "sheep", "chicken", "horse", "duck", "rabbit", "rooster", "donkey", "goat"),
+        "forest" to listOf("lion", "tiger", "monkey", "elephant", "giraffe", "zebra", "bear", "fox", "deer", "owl", "squirrel", "panda", "parrot"),
         "desert" to listOf("camel"),
     )
     val habitatNames = mapOf("sea" to "🌊 البحر", "farm" to "🐄 المزرعة", "forest" to "🌳 الغابة", "desert" to "🏜️ الصحراء")

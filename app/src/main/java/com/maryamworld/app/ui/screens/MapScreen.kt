@@ -277,7 +277,11 @@ private fun StatCard(child: Child, modifier: Modifier) {
                 Modifier.size(58.dp).clip(CircleShape).background(Brush.verticalGradient(listOf(Color(0xFFEDE7FB), Color(0xFFD9CCFF))))
                     .border(3.dp, Color(0xFFC9B8FF), CircleShape),
                 contentAlignment = Alignment.Center,
-            ) { Text(if (child.isGirl) "👧" else "👦", fontSize = 30.sp) }
+            ) {
+                // Maryam's own face, the same picture as everywhere else in the app
+                Image(painterResource(com.maryamworld.app.R.drawable.maryam_face), contentDescription = "مريم",
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize().clip(CircleShape))
+            }
             Spacer(Modifier.width(8.dp))
             Text("مرحباً يا ${child.name} 💜", color = C.Ink, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 22.sp, maxLines = 2)
         }

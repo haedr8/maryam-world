@@ -22,7 +22,9 @@ stories = []
 for m in re.finditer(r'Story\("(\w+)", "([^"]+)", "\w+", (?:true|false), listOf\((.*?)\),\s*listOf\((.*?)\)\s*,\s*"([^"]+)"\)', block("stories"), re.S):
     sid, title, pages, qs, lesson = m.groups()
     stories.append((sid, title, re.findall(r'"([^"]+)"', pages), re.findall(r'StoryQ\("([^"]+)"', qs), lesson))
-maryam = re.findall(r'"(\w+)" to "([^"]+)"', voice)
+maryam_block = voice[voice.index("val maryam = listOf("):voice.index("data class P(")]
+maryam = re.findall(r'"(\w+)" to "([^"]+)"', maryam_block)
+parts = re.findall(r'P\("(\w+)", "(ar|en)", "([^"]+)"\)', voice)
 
 rows = []
 def add(batch, key, lang, text): rows.append((batch, key, lang, text))
@@ -45,6 +47,14 @@ for sid, title, pages, qs, lesson in stories:
     ent = [(f"story_{sid}_{p}", "ar", t) for p, t in enumerate(pages)] + [(f"storyq_{sid}_{q}", "ar", t) for q, t in enumerate(qs)]
     if sid not in ("moon", "star"): ent.append((f"story_end_{sid}", "ar", f"انتهت القصة! تعلّمنا {lesson}"))
     chunked(f"story_{sid}", ent, 20)
+
+# sentence pieces the app joins (questions, sums, letter names...). Added last: existing recordings win.
+chunked("pieces_ar", [(k, l, t) for k, l, t in parts if l == "ar"], 25)
+chunked("pieces_en", [(k, l, t) for k, l, t in parts if l == "en"], 25)
+chunked("letter_names_ar", [(f"lname_ar_{n+1:02d}", "ar", nm) for n, (ch, nm, w) in enumerate(letters_ar)], 28)
+chunked("letter_words_ar", [(f"lword_ar_{n+1:02d}", "ar", w) for n, (ch, nm, w) in enumerate(letters_ar)], 28)
+chunked("letter_chars_en", [(f"lchar_en_{n+1:02d}", "en", ch) for n, (ch, nm, w) in enumerate(letters_en)], 26)
+chunked("letter_words_en", [(f"lword_en_{n+1:02d}", "en", w) for n, (ch, nm, w) in enumerate(letters_en)], 26)
 
 # phrases share text with maryam lines ("تصبحون على خير"): first key wins in the app, keep the same here
 seen, out = set(), []

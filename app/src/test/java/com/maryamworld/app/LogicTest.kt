@@ -13,6 +13,29 @@ import org.junit.Test
 import kotlin.random.Random
 
 class LogicTest {
+    /** Every question and instruction the games say can be built from recorded pieces (no phone voice needed). */
+    @Test fun everySpokenSentenceIsRecorded() {
+        val v = com.maryamworld.app.content.VoiceLines
+        fun ok(lang: String, t: String) = v.keyFor(lang, t) != null || v.pieces(lang, t) != null
+        val missing = sortedSetOf<String>()
+        for (age in AgeGroup.entries) for (level in 1..3) for (kind in QuizKind.entries) {
+            val e = QuizEngine(age, level, Random(7 * age.ordinal + level))
+            repeat(40) { val q = e.next(kind); if (!ok(q.sayLang, q.say)) missing += "${q.sayLang}: ${q.say}" }
+        }
+        Content.arLetters.forEach { if (!ok("ar", "اضغط على حرف ${it.name}")) missing += it.name; if (!ok("ar", it.char)) missing += it.char }
+        Content.enLetters.forEach { if (!ok("en", "Tap the letter ${it.char}")) missing += it.char }
+        Content.spellWords.forEach { if (!ok("ar", "رتّب الحروف لتكتب كلمة ${it.word}")) missing += it.word }
+        for (girl in listOf(true, false)) Content.tasks.forEach { t ->
+            val s = "مريم، هل ${if (girl) "تساعدين" else "تساعد"} ماما في ${t.ask}؟ اسحب كل شيء إلى ${t.targetName}"
+            if (!ok("ar", s)) missing += s
+        }
+        listOf(3 to "بيت العائلة", 6 to "حديقة النباتات", 10 to "مدينة الكلمات", 14 to "عالم الألعاب").forEach { (n, z) ->
+            if (!ok("ar", "اجمع $n نجوم لنفتح $z")) missing += z
+        }
+        listOf("سهل", "متوسط").forEach { if (!ok("ar", "أكمل مستوى «$it» مرتين أولاً")) missing += it }
+        assertTrue("sentences without recordings: $missing", missing.isEmpty())
+    }
+
     /** Every sentence the app knows has a real recording in both places it is used, and no file is left over. */
     @Test fun everySentenceHasItsRecording() {
         val dir = listOf(java.io.File("src/main/assets/audio"), java.io.File("app/src/main/assets/audio")).first { it.isDirectory }

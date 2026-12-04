@@ -414,3 +414,124 @@ story_star	story_star_1	ar	في ليلة غائمة، حزنت النجمة لأ
 story_star	story_star_2	ar	قال لها القمر: لا تحزني، الغيوم ستذهب، وستلمعين من جديد.
 story_star	story_star_3	ar	ذهبت الغيوم، ولمعت النجمة، ثم نامت سعيدة.
 story_star	storyq_star_0	ar	ماذا غطّى النجمة؟
+pieces_ar_1	p_where	ar	أين
+pieces_ar_1	p_pick_picture	ar	اختر صورة
+pieces_ar_1	p_where_letter	ar	أين حرف
+pieces_ar_1	p_starts_with	ar	بأي حرف تبدأ كلمة
+pieces_ar_1	p_where_color	ar	أين اللون
+pieces_ar_1	p_we_have	ar	عندنا
+pieces_ar_1	p_then_added	ar	ثم أضفنا
+pieces_ar_1	p_how_many_now	ar	كم أصبح لدينا؟
+pieces_ar_1	p_then_went	ar	ثم ذهبت
+pieces_ar_1	p_how_many_left	ar	كم بقي؟
+pieces_ar_1	p_times	ar	ضرب
+pieces_ar_1	p_spell	ar	رتّب الحروف لتكتب كلمة
+pieces_ar_1	p_tap_letter	ar	اضغط على حرف
+pieces_ar_1	p_collect	ar	اجمع
+pieces_ar_1	p_stars_to_open	ar	نجوم لنفتح
+pieces_ar_1	p_finish_level	ar	أكمل مستوى
+pieces_ar_1	p_twice_first	ar	مرتين أولاً
+pieces_ar_1	level_1	ar	سهل
+pieces_ar_1	level_2	ar	متوسط
+pieces_ar_1	level_3	ar	متقدم
+pieces_ar_1	zone_animals	ar	حديقة الحيوانات
+pieces_ar_1	zone_letters	ar	مدينة الحروف
+pieces_ar_1	zone_numbers	ar	مدينة الأرقام
+pieces_ar_1	zone_home	ar	بيت العائلة
+pieces_ar_1	zone_plants	ar	حديقة النباتات
+pieces_ar_2	zone_words	ar	مدينة الكلمات
+pieces_ar_2	zone_manners	ar	بيت الأخلاق
+pieces_ar_2	zone_games	ar	عالم الألعاب
+pieces_ar_2	zone_helpmama	ar	بيت ماما وبابا
+pieces_ar_2	zone_stories	ar	مكتبة الحكايات
+pieces_ar_2	shape_circle	ar	الدائرة
+pieces_ar_2	shape_square	ar	المربع
+pieces_ar_2	shape_triangle	ar	المثلث
+pieces_ar_2	shape_star	ar	النجمة
+pieces_ar_2	shape_heart	ar	القلب
+pieces_ar_2	shape_rect	ar	المستطيل
+pieces_ar_2	p_help_mama_g	ar	هل تساعدين ماما في
+pieces_ar_2	p_help_mama_b	ar	هل تساعد ماما في
+pieces_ar_2	task_toys	ar	ترتيب الألعاب
+pieces_ar_2	task_clothes	ar	وضع الملابس في السلة
+pieces_ar_2	task_table	ar	ترتيب المائدة
+pieces_ar_2	task_books	ar	وضع الكتب في الحقيبة
+pieces_ar_2	p_drag_all_to	ar	اسحب كل شيء إلى
+pieces_ar_2	target_box	ar	الصندوق
+pieces_ar_2	target_basket	ar	سلة الملابس
+pieces_ar_2	target_plate	ar	المائدة
+pieces_ar_2	target_bag	ar	الحقيبة
+pieces_en	p_where_letter_en	en	Where is the letter
+pieces_en	p_which_one_en	en	Which one is
+pieces_en	p_tap_letter_en	en	Tap the letter
+letter_names_ar	lname_ar_01	ar	ألف
+letter_names_ar	lname_ar_02	ar	باء
+letter_names_ar	lname_ar_03	ar	تاء
+letter_names_ar	lname_ar_04	ar	ثاء
+letter_names_ar	lname_ar_05	ar	جيم
+letter_names_ar	lname_ar_06	ar	حاء
+letter_names_ar	lname_ar_07	ar	خاء
+letter_names_ar	lname_ar_08	ar	دال
+letter_names_ar	lname_ar_09	ar	ذال
+letter_names_ar	lname_ar_10	ar	راء
+letter_names_ar	lname_ar_11	ar	زاي
+letter_names_ar	lname_ar_12	ar	سين
+letter_names_ar	lname_ar_13	ar	شين
+letter_names_ar	lname_ar_14	ar	صاد
+letter_names_ar	lname_ar_15	ar	ضاد
+letter_names_ar	lname_ar_16	ar	طاء
+letter_names_ar	lname_ar_17	ar	ظاء
+letter_names_ar	lname_ar_19	ar	غين
+letter_names_ar	lname_ar_20	ar	فاء
+letter_names_ar	lname_ar_21	ar	قاف
+letter_names_ar	lname_ar_22	ar	كاف
+letter_names_ar	lname_ar_23	ar	لام
+letter_names_ar	lname_ar_24	ar	ميم
+letter_names_ar	lname_ar_25	ar	نون
+letter_names_ar	lname_ar_26	ar	هاء
+letter_names_ar	lname_ar_27	ar	واو
+letter_names_ar	lname_ar_28	ar	ياء
+letter_words_ar	lword_ar_04	ar	ثعلب
+letter_words_ar	lword_ar_10	ar	رسالة
+letter_words_ar	lword_ar_13	ar	شمس
+letter_words_ar	lword_ar_14	ar	صاروخ
+letter_words_ar	lword_ar_17	ar	ظبي
+letter_words_ar	lword_ar_19	ar	غيمة
+letter_words_ar	lword_ar_26	ar	هلال
+letter_chars_en	lchar_en_01	en	A
+letter_chars_en	lchar_en_02	en	B
+letter_chars_en	lchar_en_03	en	C
+letter_chars_en	lchar_en_04	en	D
+letter_chars_en	lchar_en_05	en	E
+letter_chars_en	lchar_en_06	en	F
+letter_chars_en	lchar_en_07	en	G
+letter_chars_en	lchar_en_08	en	H
+letter_chars_en	lchar_en_09	en	I
+letter_chars_en	lchar_en_10	en	J
+letter_chars_en	lchar_en_11	en	K
+letter_chars_en	lchar_en_12	en	L
+letter_chars_en	lchar_en_13	en	M
+letter_chars_en	lchar_en_14	en	N
+letter_chars_en	lchar_en_15	en	O
+letter_chars_en	lchar_en_16	en	P
+letter_chars_en	lchar_en_17	en	Q
+letter_chars_en	lchar_en_18	en	R
+letter_chars_en	lchar_en_19	en	S
+letter_chars_en	lchar_en_20	en	T
+letter_chars_en	lchar_en_21	en	U
+letter_chars_en	lchar_en_22	en	V
+letter_chars_en	lchar_en_23	en	W
+letter_chars_en	lchar_en_24	en	X
+letter_chars_en	lchar_en_25	en	Y
+letter_chars_en	lchar_en_26	en	Z
+letter_words_en	lword_en_05	en	Egg
+letter_words_en	lword_en_09	en	Ice cream
+letter_words_en	lword_en_10	en	Juice
+letter_words_en	lword_en_13	en	Moon
+letter_words_en	lword_en_17	en	Queen
+letter_words_en	lword_en_19	en	Sun
+letter_words_en	lword_en_21	en	Umbrella
+letter_words_en	lword_en_22	en	Van
+letter_words_en	lword_en_23	en	Watch
+letter_words_en	lword_en_24	en	Box
+letter_words_en	lword_en_25	en	Yo-yo

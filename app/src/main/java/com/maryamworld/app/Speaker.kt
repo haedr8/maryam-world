@@ -59,7 +59,15 @@ class Speaker(context: Context) {
 
     /** True when a recorded file will be played for this sentence (no word timing from recordings). */
     fun hasRecording(lang: String, key: String?, text: String = ""): Boolean =
-        enabled && listOfNotNull(key, com.maryamworld.app.content.VoiceLines.keyFor(lang, text)).any { hasAsset(lang, it) }
+        enabled && (listOfNotNull(key, com.maryamworld.app.content.VoiceLines.keyFor(lang, text)).any { hasAsset(lang, it) } || piecesFor(lang, text) != null)
+
+    /** The sentence as recorded pieces (all files present), or null. */
+    private fun piecesFor(lang: String, text: String): List<String>? {
+        if (text.isBlank()) return null
+        val p = com.maryamworld.app.content.VoiceLines.pieces(lang, text) ?: return null
+        if (!p.all { (l, k) -> hasAsset(l, k) }) return null
+        return p.map { (l, k) -> "audio/$l/$k.mp3" }
+    }
 
     /** Word highlighting (onRangeStart) exists from Android 8; older phones get null callbacks. */
     val supportsWordTracking get() = Build.VERSION.SDK_INT >= 26
@@ -68,10 +76,12 @@ class Speaker(context: Context) {
         stop()
         // the given key first, then the key of the same sentence (one recording can serve two places)
         val k = listOfNotNull(key, com.maryamworld.app.content.VoiceLines.keyFor(lang, text)).firstOrNull { hasAsset(lang, it) }
+        val pieces = if (k == null) piecesFor(lang, text) else null
         // The emulator tests collect these lines: every sentence that has no recording yet.
-        if (k == null && text.isNotBlank()) Log.i("MaryamVoice", "no-recording [$lang] ${text.trim()}")
+        if (k == null && pieces == null && text.isNotBlank()) Log.i("MaryamVoice", "no-recording [$lang] ${text.trim()}")
         if (!enabled) { done?.invoke(); return }
         if (k != null) { playAsset("audio/$lang/$k.mp3", done); return }
+        if (pieces != null) { playChain(pieces, ++chain, done); return }
         val t = tts
         if (!ready || t == null) { done?.invoke(); return }
         this.onDone = done
@@ -82,6 +92,15 @@ class Speaker(context: Context) {
             t.setPitch(1.15f)
             t.speak(text, TextToSpeech.QUEUE_FLUSH, Bundle(), "u${System.nanoTime()}")
         }.onFailure { val d = onDone; onDone = null; d?.invoke() }
+    }
+
+    private var chain = 0
+
+    /** Plays the pieces one after another; a newer sound (or stop) breaks the chain. */
+    private fun playChain(paths: List<String>, id: Int, done: (() -> Unit)?) {
+        if (id != chain) return
+        if (paths.isEmpty()) { done?.invoke(); return }
+        playAsset(paths.first()) { playChain(paths.drop(1), id, done) }
     }
 
     private fun playAsset(path: String, done: (() -> Unit)?) {
@@ -96,6 +115,7 @@ class Speaker(context: Context) {
     }
 
     fun stop() {
+        chain++
         onDone = null; onWord = null
         runCatching { tts?.stop() }
         runCatching { player?.stop(); player?.release() }

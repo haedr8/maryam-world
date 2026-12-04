@@ -35,7 +35,7 @@ adb shell dumpsys meminfo $PKG | head -40 > "$OUT/memory.txt" 2>&1 || true
 
 # --- Stress test: thousands of random taps and swipes, like a small child playing ---
 adb shell am force-stop $PKG
-adb shell monkey -p $PKG -s 7 --throttle 60 --pct-syskeys 0 --pct-appswitch 3 --pct-anyevent 0 -v 6000 > "$OUT/monkey.txt" 2>&1 || true
+timeout 1200 adb shell monkey -p $PKG -s 7 --throttle 60 --pct-syskeys 0 --kill-process-after-error --pct-appswitch 3 --pct-anyevent 0 -v 6000 > "$OUT/monkey.txt" 2>&1 || true
 if grep -qE "// CRASH|// NOT RESPONDING" "$OUT/monkey.txt"; then MONKEY=FAIL; else MONKEY=PASS; fi
 { echo "monkey: $MONKEY"; grep -E "Events injected|// CRASH|// NOT RESPONDING|Long Msg|Short Msg" "$OUT/monkey.txt" | head -20; } > "$OUT/monkey-summary.txt"
 # the random taps can pull down the system's notification shade: close it before any screenshot

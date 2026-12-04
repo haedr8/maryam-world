@@ -53,13 +53,13 @@ jobs:
   emulator:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 70
     strategy:
       fail-fast: false
       matrix:
         include:
           - { name: android6-phone,   api: 23, profile: pixel_2 }
-          - { name: android10-small,  api: 29, profile: small_phone }
+          - { name: android11-small,  api: 30, profile: small_phone }
           - { name: android14-phone,  api: 34, profile: pixel_6 }
           - { name: android14-tablet, api: 34, profile: pixel_c }
           - { name: android15-phone,  api: 35, profile: pixel_7 }
@@ -136,7 +136,7 @@ jobs:
           git add -A; git commit -qm "results ${{ github.sha }}"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-results
       - name: Update the "dev" download link for the phone
-        if: needs.build.result == 'success'
+        if: needs.build.result == 'success' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

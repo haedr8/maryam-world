@@ -186,7 +186,7 @@ private fun OptionCard(o: Opt, state: Int, hint: Boolean, wide: Boolean, number:
     ) {
         val ink = if (state == 1) C.White else C.Ink
         when {
-            o.img != null -> Pic(o.img, 76.dp * k)
+            o.img != null -> Pic(o.img, 76.dp * k, description = picName(o.img))
             o.color != null -> ColorDot(o.color, 70.dp * k)
             o.shape != null -> ShapeView(o.shape, 74.dp * k)
             number -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -259,3 +259,7 @@ private fun ItemsRow(n: Int, img: String, fadeLast: Int, size: Int = 40) {
         }
     }
 }
+
+/** The Arabic name of a picture, read aloud by TalkBack for children who use it. */
+private val picNames: Map<String, String> by lazy { com.maryamworld.app.content.Content.books.values.flatMap { it.all }.associate { it.img to it.ar } }
+private fun picName(img: String): String? = picNames[img]

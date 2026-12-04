@@ -69,7 +69,7 @@ class AllScreensTest {
             waitTag("break_screen")
             shot("09_break")
             waitTag("break_continue", 45_000)
-            compose.onNodeWithTag("break_continue").performClick()
+            compose.onNodeWithTag("break_continue").performScrollTo().performClick()
             waitTag("zone_home")
         }
         Settings(ctx).breakEveryOverride = 0

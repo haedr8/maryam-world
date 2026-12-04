@@ -52,6 +52,7 @@ adb shell settings put system accelerometer_rotation 0
 for rot in 1 0 3; do
   adb shell settings put system user_rotation $rot
   adb shell wm set-fix-to-user-rotation enabled > /dev/null 2>&1 || true
+  adb shell wm fixed-to-user-rotation enabled > /dev/null 2>&1 || true
   adb shell wm user-rotation lock $rot > /dev/null 2>&1 || true
   adb shell cmd window user-rotation lock $rot > /dev/null 2>&1 || true
   sleep 3
@@ -64,6 +65,19 @@ print(f"landscape: {'YES' if w>h else 'NO'} ({w}x{h}, rotation {sys.argv[2]})")
 PY
   grep -q YES "$OUT/landscape.txt" && break
 done
+# last resort: turn the emulator itself, like a child turning the phone
+if ! grep -q YES "$OUT/landscape.txt"; then
+  adb shell settings put system accelerometer_rotation 1
+  adb emu rotate > /dev/null 2>&1 || true; sleep 4
+  shot_fresh 95_landscape
+  python3 - "$OUT/shots/95_landscape.png" > "$OUT/landscape.txt" 2>&1 <<'PY' || true
+import struct,sys
+d=open(sys.argv[1],'rb').read(24); w,h=struct.unpack('>II',d[16:24])
+print(f"landscape: {'YES' if w>h else 'NO'} ({w}x{h}, emulator turned)")
+PY
+  adb emu rotate > /dev/null 2>&1 || true; adb emu rotate > /dev/null 2>&1 || true; adb emu rotate > /dev/null 2>&1 || true
+  adb shell settings put system accelerometer_rotation 0
+fi
 adb shell wm user-rotation lock 0 > /dev/null 2>&1 || true; adb shell cmd window user-rotation lock 0 > /dev/null 2>&1 || true; adb shell settings put system user_rotation 0
 if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 29 ]; then adb shell cmd uimode night yes > /dev/null 2>&1; shot_fresh 94_dark_mode; adb shell cmd uimode night no > /dev/null 2>&1; fi
 adb logcat -d > "$OUT/logcat.txt" 2>&1 || true
@@ -75,4 +89,7 @@ grep -E "ANR in $PKG" "$OUT/logcat.txt" >> "$OUT/app-crashes.txt" || true
 grep -o "no-recording .*" "$OUT/logcat.txt" | sort | uniq -c | sort -rn > "$OUT/voice-gaps.txt" || true
 if grep -q "^OK (" "$OUT/test.txt" && [ "$MONKEY" = PASS ] && [ ! -s "$OUT/app-crashes.txt" ]; then echo PASS > "$OUT/result.txt"
 else echo "FAIL (tests: $(grep -c '^OK (' "$OUT/test.txt"), monkey: $MONKEY, app crashes: $(wc -l < "$OUT/app-crashes.txt"))" > "$OUT/result.txt"; fi
+# how long the app takes to open (cold start), shown in the summary
+st=$(grep -E "TotalTime" "$OUT/startup.txt" | grep -oE "[0-9]+" | head -1)
+echo "$(cat "$OUT/result.txt") · start ${st:-?}ms · $(head -1 "$OUT/landscape.txt" 2>/dev/null)" > "$OUT/result.txt"
 cat "$OUT/result.txt"

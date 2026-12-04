@@ -19,9 +19,9 @@ ar_nums = re.findall(r'"([^"]+)"', block("arNumberNames"))[0:21]
 en_nums = re.findall(r'"([^"]+)"', block("enNumberNames"))[0:21]
 manners = re.findall(r'Manner\("([^"]+)", "[^"]+", "[^"]+", "([^"]+)"\)', block("manners"))
 stories = []
-for m in re.finditer(r'Story\("(\w+)", "([^"]+)", "\w+", (?:true|false), listOf\((.*?)\),\s*listOf\((.*?)\)\s*,\s*"([^"]+)"\)', block("stories"), re.S):
-    sid, title, pages, qs, lesson = m.groups()
-    stories.append((sid, title, re.findall(r'"([^"]+)"', pages), re.findall(r'StoryQ\("([^"]+)"', qs), lesson))
+for m in re.finditer(r'Story\("(\w+)", "([^"]+)", "\w+", (?:true|false), listOf\((.*?)\),\s*listOf\((.*?)\)\s*,\s*"([^"]+)"(, iraqi = true)?\)', block("stories"), re.S):
+    sid, title, pages, qs, lesson, iraqi = m.groups()
+    stories.append((sid, title, re.findall(r'"([^"]+)"', pages), re.findall(r'StoryQ\("([^"]+)"', qs), lesson, bool(iraqi)))
 maryam_block = voice[voice.index("val maryam = listOf("):voice.index("data class P(")]
 maryam = re.findall(r'"(\w+)" to "([^"]+)"', maryam_block)
 parts = re.findall(r'P\("(\w+)", "(ar|en)", "([^"]+)"\)', voice)
@@ -43,9 +43,9 @@ chunked("letters_en", [(f"letter_en_{n+1:02d}", "en", f"{ch}. {ch} is for {w}") 
 chunked("numbers_ar", [(f"num_{n}", "ar", ar_nums[n]) for n in range(1, 21)], 20)
 chunked("numbers_en", [(f"num_{n}", "en", en_nums[n]) for n in range(1, 21)], 20)
 chunked("manners", [(f"manner_q_{i}", "ar", q) for i, (q, s) in enumerate(manners)] + [(f"manner_say_{i}", "ar", s) for i, (q, s) in enumerate(manners)], 13)
-for sid, title, pages, qs, lesson in stories:
+for sid, title, pages, qs, lesson, iraqi in stories:
     ent = [(f"story_{sid}_{p}", "ar", t) for p, t in enumerate(pages)] + [(f"storyq_{sid}_{q}", "ar", t) for q, t in enumerate(qs)]
-    if sid not in ("moon", "star"): ent.append((f"story_end_{sid}", "ar", f"انتهت القصة! تعلّمنا {lesson}"))
+    if sid not in ("moon", "star"): ent.append((f"story_end_{sid}", "ar", f"{'خلصت الحكاية' if iraqi else 'انتهت القصة'}! تعلّمنا {lesson}"))
     chunked(f"story_{sid}", ent, 20)
 
 # sentence pieces the app joins (questions, sums, letter names...). Added last: existing recordings win.

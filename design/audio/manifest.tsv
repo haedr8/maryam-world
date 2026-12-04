@@ -418,6 +418,20 @@ story_star	story_star_1	ar	في ليلة غائمة، حزنت النجمة لأ
 story_star	story_star_2	ar	قال لها القمر: لا تحزني، الغيوم ستذهب، وستلمعين من جديد.
 story_star	story_star_3	ar	ذهبت الغيوم، ولمعت النجمة، ثم نامت سعيدة.
 story_star	storyq_star_0	ar	ماذا غطّى النجمة؟
+story_iq_ball	story_iq_ball_0	ar	مريم عدها طوبة حلوة، وتلعب بيها بالحديقة يم البيت.
+story_iq_ball	story_iq_ball_1	ar	إجه صديقها علي، وگال: مريم، أگدر ألعب وياچ؟
+story_iq_ball	story_iq_ball_2	ar	مريم فكّرت شوية، وگالت: أكيد! تعال نلعب سوا.
+story_iq_ball	story_iq_ball_3	ar	صارت اللعبة أحلى، وضحكوا هواية. اللعب ويّا الأصدقاء يفرّح.
+story_iq_ball	storyq_iq_ball_0	ar	شنو كان عند مريم؟
+story_iq_ball	storyq_iq_ball_1	ar	شنو سوّت مريم ويّا علي؟
+story_iq_ball	story_end_iq_ball	ar	خلصت الحكاية! تعلّمنا المشاركة
+story_iq_cat	story_iq_cat_0	ar	بيوم بارد، سمعت مريم صوت: مياو مياو، يم باب البيت.
+story_iq_cat	story_iq_cat_1	ar	طلعت تشوف، لگت بزونة صغيرة بردانة وجوعانة.
+story_iq_cat	story_iq_cat_2	ar	گالت مريم لماما: ماما، خلّي ننطيها شوية حليب.
+story_iq_cat	story_iq_cat_3	ar	شربت البزونة الحليب ونامت دافية. مريم فرحت لأن ساعدت البزونة.
+story_iq_cat	storyq_iq_cat_0	ar	منو لگت مريم يم الباب؟
+story_iq_cat	storyq_iq_cat_1	ar	شنو نطوا للبزونة؟
+story_iq_cat	story_end_iq_cat	ar	خلصت الحكاية! تعلّمنا الرحمة بالحيوانات
 pieces_ar_1	p_where	ar	أين
 pieces_ar_1	p_pick_picture	ar	اختر صورة
 pieces_ar_1	p_where_letter	ar	أين حرف

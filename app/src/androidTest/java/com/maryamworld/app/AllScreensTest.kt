@@ -92,7 +92,14 @@ class AllScreensTest {
                         compose.onNodeWithTag("stories_screen").performScrollToNode(hasTestTag("story_${s.id}"))
                         compose.onNodeWithTag("story_${s.id}").performClick()
                         waitTag("story_screen")
-                        if (s.id == "rabbit" || s.id == "moon") shot("story_${s.id}")
+                        if (s.id == "rabbit" || s.id == "moon" || s.id == "iq_cat") shot("story_${s.id}")
+                        if (s.id == "moon") {
+                            // bedtime: listen with the screen dark, then a tap brings the page back
+                            compose.onNodeWithTag("story_dark").performScrollTo().performClick()
+                            waitTag("story_dark_screen"); shot("story_moon_dark")
+                            compose.onNodeWithTag("story_dark_screen").performClick()
+                            waitTag("story_screen")
+                        }
                         var guard = 0
                         while (!exists("story_done") && guard++ < 20) {
                             when {

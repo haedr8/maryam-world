@@ -25,11 +25,15 @@ jobs:
         run: |
           set -o pipefail
           gradle testDebugUnitTest assembleDebug assembleDebugAndroidTest lintDebug --stacktrace 2>&1 | tee build.log
+      - name: Which libraries have newer stable versions
+        continue-on-error: true
+        run: gradle dependencyUpdates -Drevision=release -DoutputFormatter=plain -DoutputDir=build/dependencyUpdates > /dev/null 2>&1; cp build/dependencyUpdates/report.txt deps.txt 2>/dev/null || true
       - name: Save build log
         if: always()
         run: |
           mkdir -p out/build
           cp build.log out/build/ 2>/dev/null || true
+          cp deps.txt out/build/deps.txt 2>/dev/null || true
           grep -E "^e: |error:|FAILURE|What went wrong" -A 6 build.log > out/build/errors.txt 2>/dev/null || true
           cp app/build/reports/lint-results-debug.txt out/build/lint.txt 2>/dev/null || true
           mkdir -p out/build/unit && cp app/build/test-results/testDebugUnitTest/*.xml out/build/unit/ 2>/dev/null || true
@@ -55,8 +59,10 @@ jobs:
       matrix:
         include:
           - { name: android6-phone,   api: 23, profile: pixel_2 }
+          - { name: android10-small,  api: 29, profile: small_phone }
           - { name: android14-phone,  api: 34, profile: pixel_6 }
           - { name: android14-tablet, api: 34, profile: pixel_c }
+          - { name: android15-phone,  api: 35, profile: pixel_7 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -73,6 +79,8 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
+        id: first
+        continue-on-error: true
         with:
           api-level: ${{ matrix.api }}
           target: google_apis
@@ -81,6 +89,19 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash .github/scripts/emulator-run.sh ${{ matrix.name }}
+      # The cloud emulator sometimes does not start at all (not the app's fault): try once more.
+      - uses: reactivecircus/android-emulator-runner@v2
+        if: steps.first.outcome == 'failure' && hashFiles(format('out/{0}/result.txt', matrix.name)) == ''
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.profile }}
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash .github/scripts/emulator-run.sh ${{ matrix.name }}
+      - name: The emulator must have given a result
+        run: test -f out/${{ matrix.name }}/result.txt && cat out/${{ matrix.name }}/result.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'emu-${{ matrix.name }}', path: out }

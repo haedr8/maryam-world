@@ -91,7 +91,7 @@ object VoiceLines {
         m
     }
 
-    fun storyEnd(s: Content.Story) = "انتهت القصة! تعلّمنا ${s.lesson}"
+    fun storyEnd(s: Content.Story) = if (s.iraqi) "خلصت الحكاية! تعلّمنا ${s.lesson}" else "انتهت القصة! تعلّمنا ${s.lesson}"
 
     /** The recording key for a sentence, or null when it has none. */
     fun keyFor(lang: String, text: String): String? = map[lang to text.trim()]

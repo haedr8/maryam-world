@@ -194,7 +194,8 @@ object Content {
     )
 
     data class StoryQ(val q: String, val options: List<String>, val answer: Int)
-    data class Story(val id: String, val title: String, val cover: String, val bedtime: Boolean, val pages: List<String>, val questions: List<StoryQ>, val lesson: String)
+    /** [iraqi]: told in our Iraqi dialect (its own shelf in the library). */
+    data class Story(val id: String, val title: String, val cover: String, val bedtime: Boolean, val pages: List<String>, val questions: List<StoryQ>, val lesson: String, val iraqi: Boolean = false)
     val stories = listOf(
         Story("rabbit", "الأرنب الصادق", "rabbit", false, listOf(
             "في الغابة الخضراء، كان هناك أرنب صغير اسمه فرفور.",
@@ -243,6 +244,21 @@ object Content {
             "قال لها القمر: لا تحزني، الغيوم ستذهب، وستلمعين من جديد.",
             "ذهبت الغيوم، ولمعت النجمة، ثم نامت سعيدة."),
             listOf(StoryQ("ماذا غطّى النجمة؟", listOf("الغيوم", "الشمس", "الأشجار"), 0)), "الصبر"),
+        // حكايات بلهجتنا العراقية
+        Story("iq_ball", "مريم والطوبة", "ball", false, listOf(
+            "مريم عدها طوبة حلوة، وتلعب بيها بالحديقة يم البيت.",
+            "إجه صديقها علي، وگال: مريم، أگدر ألعب وياچ؟",
+            "مريم فكّرت شوية، وگالت: أكيد! تعال نلعب سوا.",
+            "صارت اللعبة أحلى، وضحكوا هواية. اللعب ويّا الأصدقاء يفرّح."),
+            listOf(StoryQ("شنو كان عند مريم؟", listOf("طوبة", "سيارة", "كتاب"), 0), StoryQ("شنو سوّت مريم ويّا علي؟", listOf("لعبت وياه", "زعلت", "راحت للبيت"), 0)),
+            "المشاركة", iraqi = true),
+        Story("iq_cat", "البزونة الجوعانة", "cat", false, listOf(
+            "بيوم بارد، سمعت مريم صوت: مياو مياو، يم باب البيت.",
+            "طلعت تشوف، لگت بزونة صغيرة بردانة وجوعانة.",
+            "گالت مريم لماما: ماما، خلّي ننطيها شوية حليب.",
+            "شربت البزونة الحليب ونامت دافية. مريم فرحت لأن ساعدت البزونة."),
+            listOf(StoryQ("منو لگت مريم يم الباب؟", listOf("بزونة", "چلب", "عصفور"), 0), StoryQ("شنو نطوا للبزونة؟", listOf("حليب", "عصير", "خبز"), 0)),
+            "الرحمة بالحيوانات", iraqi = true),
     )
 
     /** "ساعد ماما وبابا" – safe tidy-up tasks only (no fire, knives, electricity or cleaning products). */

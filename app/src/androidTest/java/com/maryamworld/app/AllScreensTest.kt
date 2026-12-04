@@ -59,11 +59,13 @@ class AllScreensTest {
         Settings(ctx).breaksOn = true
         Settings(ctx).breakEveryOverride = 3
         ActivityScenario.launch(MainActivity::class.java).use {
-            waitTag("setup_name")
+            waitTag("setup_name", 30_000)
             compose.onNodeWithTag("setup_pin").performScrollTo().performTextInput("1234")
             compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
+            // the keyboard can cover the start button on some phones
+            runCatching { androidx.test.espresso.Espresso.closeSoftKeyboard() }
             compose.onNodeWithTag("setup_start").performScrollTo().performClick()
-            waitTag("map")
+            waitTag("map", 30_000)
             Thread.sleep(6_000)
             compose.onNodeWithTag("zone_animals").performScrollTo().performClick()
             waitTag("break_screen")

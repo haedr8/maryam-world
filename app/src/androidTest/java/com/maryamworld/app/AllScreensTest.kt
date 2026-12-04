@@ -7,6 +7,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
@@ -94,7 +95,7 @@ class AllScreensTest {
             compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
             compose.onNodeWithTag("setup_start").performScrollTo().performClick()
             waitTag("map", 30_000)
-            compose.onNodeWithTag("zone_animals").performClick()
+            compose.onNodeWithTag("map").performScrollToNode(androidx.compose.ui.test.hasTestTag("zone_animals")); compose.onNodeWithTag("zone_animals").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
             waitTag("zone_home")
             compose.onNodeWithTag("zone_home").performScrollToNode(hasTestTag("act_WHERE_ANIMAL"))
             compose.onNodeWithTag("act_WHERE_ANIMAL").performClick()
@@ -156,6 +157,59 @@ class AllScreensTest {
         }
     }
 
+    /**
+     * The home screen on this device: every part is on screen inside its width, the area cards never overlap,
+     * every card opens, and the bottom bar takes the child to the right places.
+     */
+    @Test fun homeScreenFits() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitTag("setup_name", 30_000)
+            compose.onNodeWithTag("setup_pin").performScrollTo().performTextInput("1234")
+            compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
+            compose.onNodeWithTag("setup_start").performScrollTo().performClick()
+            waitTag("map", 30_000)
+            shot("home_top")
+            val root = compose.onNodeWithTag("map").fetchSemanticsNode().boundsInRoot
+            fun box(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+            fun inside(tag: String) {
+                val b = box(tag)
+                org.junit.Assert.assertTrue("$tag sticks out of the screen: $b (screen $root)", b.left >= root.left - 1 && b.right <= root.right + 1)
+                org.junit.Assert.assertTrue("$tag has no size", b.width > 0 && b.height > 0)
+            }
+            listOf("parent_lock", "maryam_text", "stat_card", "stars", "level", "daily").forEach {
+                compose.onNodeWithTag("map").performScrollToNode(hasTestTag(it)); inside(it)
+            }
+            listOf("bottom_bar", "bar_home", "album_open", "draw_open", "bar_reading", "bar_stories").forEach { inside(it) }
+            // the area cards: inside the screen, big enough, and never on top of each other
+            val cardTag = androidx.compose.ui.test.SemanticsMatcher("an area card") { n ->
+                n.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag).let { it != null && it.startsWith("zone_") && it != "zone_home" }
+            }
+            for (z in ZONES) {
+                compose.onNodeWithTag("map").performScrollToNode(hasTestTag("zone_${z.id}"))
+                compose.waitForIdle()
+                inside("zone_${z.id}")
+                org.junit.Assert.assertTrue("zone_${z.id} is too small", box("zone_${z.id}").height >= 80f)
+                val shown = compose.onAllNodes(cardTag).fetchSemanticsNodes().map { it.boundsInRoot }
+                for (i in shown.indices) for (j in i + 1 until shown.size) {
+                    val r = shown[i].intersect(shown[j])
+                    org.junit.Assert.assertFalse("two area cards overlap: ${shown[i]} / ${shown[j]}", r.width > 2 && r.height > 2)
+                }
+            }
+            shot("home_cards")
+            // every area opens (the parent setting opens locked ones in this test)
+            for (z in ZONES) {
+                compose.onNodeWithTag("map").performScrollToNode(hasTestTag("zone_${z.id}"))
+                compose.onNodeWithTag("zone_${z.id}").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+                compose.waitUntil(8_000) { exists("zone_home") || exists("stories_screen") }
+                back(); waitTag("map")
+            }
+            // the bottom bar
+            compose.onNodeWithTag("bar_reading").performClick(); waitTag("reading_path"); back(); waitTag("map")
+            compose.onNodeWithTag("bar_stories").performClick(); waitTag("stories_screen"); back(); waitTag("map")
+            compose.onNodeWithTag("bar_home").performClick(); compose.waitForIdle(); waitTag("hero")
+        }
+    }
+
     /** The reading path from start to end: syllables, words, sentences, then a little story. */
     @Test fun readingPath() {
         ActivityScenario.launch(MainActivity::class.java).use {
@@ -164,7 +218,7 @@ class AllScreensTest {
             compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
             compose.onNodeWithTag("setup_start").performScrollTo().performClick()
             waitTag("map", 30_000)
-            compose.onNodeWithTag("zone_letters").performScrollTo().performClick()
+            compose.onNodeWithTag("map").performScrollToNode(androidx.compose.ui.test.hasTestTag("zone_letters")); compose.onNodeWithTag("zone_letters").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
             waitTag("zone_home")
             compose.onNodeWithTag("zone_home").performScrollToNode(hasTestTag("act_reading"))
             compose.onNodeWithTag("act_reading").performClick()
@@ -200,7 +254,7 @@ class AllScreensTest {
             compose.onNodeWithTag("setup_start").performScrollTo().performClick()
             waitTag("map", 30_000)
             Thread.sleep(6_000)
-            compose.onNodeWithTag("zone_animals").performScrollTo().performClick()
+            compose.onNodeWithTag("map").performScrollToNode(androidx.compose.ui.test.hasTestTag("zone_animals")); compose.onNodeWithTag("zone_animals").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
             waitTag("break_screen")
             shot("09_break")
             waitTag("break_continue", 45_000)
@@ -220,7 +274,7 @@ class AllScreensTest {
             val child = Child(1, "مريم")
             for (zone in ZONES) {
                 compose.onNodeWithTag("map").performScrollToNode(hasTestTag("zone_${zone.id}"))
-                compose.onNodeWithTag("zone_${zone.id}").performClick()
+                compose.onNodeWithTag("zone_${zone.id}").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
                 if (zone.id == "stories") {
                     waitTag("stories_screen"); shot("z_stories")
                     for (s in Content.stories) {

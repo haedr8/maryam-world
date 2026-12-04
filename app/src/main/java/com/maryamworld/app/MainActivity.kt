@@ -89,7 +89,7 @@ fun AppRoot(vm: AppViewModel, exit: () -> Unit) {
         val back = { vm.back(); Unit }
         when (s) {
             Screen.Setup -> {}
-            Screen.Map -> TopBar("عالم مريم التعليمي", child?.stars, null, openParent)
+            Screen.Map -> {} // the home screen has its own scene with the parents' button
             Screen.Kids, Screen.Rest -> TopBar(if (s == Screen.Rest) "وقت الراحة" else "عالم مريم التعليمي", null, null, openParent)
             Screen.Pin -> TopBar("ولي الأمر", null, back, null)
             Screen.Parent -> TopBar("لوحة ولي الأمر", null, back, null)
@@ -112,7 +112,8 @@ fun AppRoot(vm: AppViewModel, exit: () -> Unit) {
                             onZone = { z -> vm.go(if (z.id == "stories") Screen.Stories else Screen.ZoneHome(z.id)) },
                             onLocked = { z -> notice = "تحتاج ${z.starsNeeded} نجوم لفتح ${z.title}. اجمع النجوم من الألعاب!"; vm.speaker.say("اجمع ${z.starsNeeded} نجوم لنفتح ${z.title}") },
                             onDaily = { vm.go(Screen.Quiz(com.maryamworld.app.games.QuizKind.DAILY)) },
-                            onAlbum = { vm.go(Screen.Album) }, onDraw = { vm.go(Screen.Draw) })
+                            onAlbum = { vm.go(Screen.Album) }, onDraw = { vm.go(Screen.Draw) },
+                            onReading = { vm.go(Screen.Reading) }, onStories = { vm.go(Screen.Stories) }, onParent = openParent)
                         is Screen.ZoneHome -> ZoneHomeScreen(vm, ZONES.first { it.id == st.zoneId }, child!!, onOpen = { vm.go(it) },
                             onLocked = { msg -> notice = msg; vm.speaker.say(msg) })
                         is Screen.BookGrid -> BookScreen(vm, Content.books.getValue(st.bookId)) { c, i -> vm.go(Screen.ItemPage(st.bookId, c, i)) }

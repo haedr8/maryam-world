@@ -170,20 +170,21 @@ fun ZoneHomeScreen(vm: AppViewModel, zone: Zone, child: Child, onOpen: (Screen) 
     // the area's own colour continues inside it, so the child feels where they are
     Column(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to zone.tint, .55f to C.Cream)).verticalScroll(rememberScrollState()).padding(14.dp).testTag("zone_home"), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         MaryamSays(if (child.isGirl) "ماذا تحبين أن نفعل في ${zone.title}؟" else "ماذا تحب أن نفعل في ${zone.title}؟", MaryamEvent.Explaining.mood)
-        // tablets: two cards side by side; phones: one per row
-        val twoCols = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 700
-        list.chunked(if (twoCols) 2 else 1).forEach { pair -> Row(Modifier.widthIn(max = if (twoCols) 1100.dp else 640.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) { pair.forEach { a ->
+        // phones: one card per row; phones on their side and tablets: two; big tablets: three
+        val sw = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
+        val cols = when { sw >= 1000 -> 3; sw >= 600 -> 2; else -> 1 }
+        list.chunked(cols).forEach { pair -> Row(Modifier.widthIn(max = if (cols > 1) 1400.dp else 640.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) { pair.forEach { a ->
             val doneKey = doneSkillOf(a)
             val done = progress.any { it.skill == doneKey || it.skill == "lesson:${a.id}" || (a.screen !is Screen.Quiz && it.skill.startsWith("lesson:${a.id.substringBefore('_')}")) }
             val src = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
             Row(
                 Modifier.weight(1f).widthIn(max = 640.dp).squish(src).soft(RoundedCornerShape(26.dp)).clip(RoundedCornerShape(26.dp))
-                    .background(C.White).alpha(if (a.lockedText != null) .55f else 1f)
+                    .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(C.White, zone.tint))).alpha(if (a.lockedText != null) .55f else 1f)
                     .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current) { if (a.lockedText != null) onLocked(a.lockedText) else onOpen(a.screen) }
                     .testTag("act_${a.id}").padding(10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(Modifier.size(62.dp).clip(RoundedCornerShape(20.dp)).background(zone.tint), contentAlignment = Alignment.Center) { Pic(a.img, 46.dp) }
+                Box(Modifier.size(64.dp).clip(RoundedCornerShape(20.dp)).background(C.White), contentAlignment = Alignment.Center) { Pic(a.img, 50.dp) }
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(a.title, style = MaterialTheme.typography.titleMedium)
@@ -192,6 +193,6 @@ fun ZoneHomeScreen(vm: AppViewModel, zone: Zone, child: Child, onOpen: (Screen) 
                 }
                 Text(if (a.lockedText != null) "🔒" else if (done) "★" else "", fontSize = 22.sp, color = C.Sun)
             }
-        }; if (pair.size == 1 && twoCols) Spacer(Modifier.weight(1f)) } }
+        }; repeat(cols - pair.size) { Spacer(Modifier.weight(1f)) } } }
     }
 }

@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.layout.ContentScale
@@ -104,8 +105,12 @@ fun BigButton(
         modifier
             .squish(src)
             .defaultMinSize(minHeight = 58.dp)
+            .shadow(if (enabled) 6.dp else 0.dp, RoundedCornerShape(24.dp), ambientColor = color, spotColor = color)
             .clip(RoundedCornerShape(24.dp))
-            .background(if (enabled) color else color.copy(alpha = .4f))
+            .background(
+                if (enabled) androidx.compose.ui.graphics.Brush.verticalGradient(listOf(androidx.compose.ui.graphics.lerp(color, C.White, .2f), color))
+                else androidx.compose.ui.graphics.SolidColor(color.copy(alpha = .4f)),
+            )
             .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, enabled = enabled) { com.maryamworld.app.Sfx.play(com.maryamworld.app.Sfx.S.TAP); onClick() }
             .then(if (tag != null) Modifier.testTag(tag) else Modifier)
             .padding(horizontal = 20.dp, vertical = 12.dp),
@@ -196,11 +201,11 @@ fun fieldColors() = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
 )
 
 /**
- * The calm style's card edge: a thin soft outline drawn over the card (instead of a heavy shadow).
+ * The app's card edge: a soft lilac shadow under the card and a thin light outline over it.
  * Put it where the shadow used to be, before clip/background.
  */
 fun Modifier.soft(shape: androidx.compose.ui.graphics.Shape, on: Boolean = true): Modifier = if (!on) this else
-    this.drawWithContent {
+    this.shadow(6.dp, shape, ambientColor = C.Plum.copy(alpha = .35f), spotColor = C.Plum.copy(alpha = .35f)).drawWithContent {
         drawContent()
         drawOutline(shape.createOutline(size, layoutDirection, this), C.Line, style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()))
     }

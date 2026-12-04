@@ -9,8 +9,10 @@ import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ActivityScenario
@@ -80,7 +82,7 @@ class AppFlowTest {
             shot("02_map")
 
             // 3. Animals: open the book, an item, then a quiz with one wrong and one right answer
-            compose.onNodeWithTag("zone_animals").performClick()
+            compose.onNodeWithTag("map").performScrollToNode(androidx.compose.ui.test.hasTestTag("zone_animals")); compose.onNodeWithTag("zone_animals").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
             waitTag("zone_home")
             shot("03_zone")
             compose.onNodeWithTag("act_book").performClick()

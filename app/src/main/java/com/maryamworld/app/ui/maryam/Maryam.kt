@@ -21,6 +21,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -123,7 +124,7 @@ fun rememberMaryam(initial: MaryamEvent): MaryamController {
  * then the new one fades and pops in.
  */
 @Composable
-fun MaryamCharacter(mood: MaryamMood, height: Dp, modifier: Modifier = Modifier) {
+fun MaryamCharacter(mood: MaryamMood, height: Dp, modifier: Modifier = Modifier, sticker: Boolean = false) {
     AnimatedContent(
         targetState = mood,
         transitionSpec = {
@@ -142,6 +143,13 @@ fun MaryamCharacter(mood: MaryamMood, height: Dp, modifier: Modifier = Modifier)
             label = "k",
         )
         Box(contentAlignment = Alignment.BottomCenter) {
+            // on a drawn scene: a soft shadow of her shape under the white sticker edge, so she stands out like a sticker
+            if (sticker) Image(
+                painter = painterResource(m.res), contentDescription = null,
+                colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(Color(0x33452F8F)),
+                modifier = Modifier.height(height).width(height * 340f / 430f)
+                    .graphicsLayer { translationX = -6f * density; translationY = 3f * density; scaleY = k; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(.5f, 1f) },
+            )
             Image(
                 painter = painterResource(m.res),
                 contentDescription = m.label,

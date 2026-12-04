@@ -30,7 +30,7 @@ enum class QuizKind(val title: String) {
     PATTERN("ماذا يأتي بعد؟"),
     ANIMAL_SOUND("من صاحب هذا الصوت؟"),
     LETTER_SOUND("اسمع الصوت واختر الحرف"),
-    HARAKA("فتحة أم كسرة أم ضمة؟"),
+    HARAKA("الحركات"),
     /** A short mixed lesson chosen for the child: new items, reviews and easy wins. */
     DAILY("العب مع مريم"),
 }

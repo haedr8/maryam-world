@@ -421,10 +421,10 @@ fun SpotDifferenceGame(vm: AppViewModel, child: Child, onExit: () -> Unit) {
                                     Modifier.size(if (cells == 9) 84.dp else 100.dp).clip(RoundedCornerShape(16.dp))
                                         .background(if (hit) C.Mint.copy(alpha = .22f) else C.Sky.copy(alpha = .08f))
                                         .border(if (hit) 4.dp else 0.dp, if (hit) C.Mint else Color.Transparent, RoundedCornerShape(16.dp))
-                                        .clickable { tap(i) }
+                                        .clickable(onClickLabel = "اختر هذه الصورة") { tap(i) }
                                         .testTag("${tag}_$i"),
                                     contentAlignment = Alignment.Center,
-                                ) { Pic(img, if (cells == 9) 60.dp else 72.dp) }
+                                ) { Pic(img, if (cells == 9) 60.dp else 72.dp, description = picNameOf(img)) }
                             }
                         }
                     }
@@ -438,3 +438,7 @@ fun SpotDifferenceGame(vm: AppViewModel, child: Child, onExit: () -> Unit) {
         }
     }
 }
+
+/** The Arabic name of a picture, for TalkBack. */
+private val picNamesAll: Map<String, String> by lazy { Content.books.values.flatMap { it.all }.associate { it.img to it.ar } }
+private fun picNameOf(img: String): String = picNamesAll[img] ?: "صورة"

@@ -206,7 +206,7 @@ fun DrawScreen(vm: AppViewModel, child: Child) {
                 val cc = Color(c.color!!)
                 val on = !eraser && cc == color
                 Box(
-                    Modifier.size(if (on) 50.dp else 42.dp).clip(CircleShape).background(cc)
+                    Modifier.size(if (on) 54.dp else 48.dp).clip(CircleShape).background(cc)
                         .border(if (on) 4.dp else 2.dp, if (on) C.Blue else Color(0x33000000), CircleShape)
                         .clickable(onClickLabel = c.ar) { color = cc; eraser = false; vm.speaker.say(c.ar) }
                         .testTag("pick_${c.id}").semantics { contentDescription = c.ar },

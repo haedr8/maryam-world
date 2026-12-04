@@ -70,9 +70,9 @@ class AllScreensTest {
             val text = c.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text)?.joinToString(" ") { it.text }.orEmpty()
             val desc = c.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription)?.joinToString(" ").orEmpty()
             val label = c.getOrNull(androidx.compose.ui.semantics.SemanticsActions.OnClick)?.label.orEmpty()
-            val b = n.touchBoundsInRoot
-            val w = b.width / d; val h = b.height / d
-            if (b.width > 0 && b.height > 0 && (w < 47.5f || h < 47.5f)) lines += "$screen\tsmall\t$tag\t${w.toInt()}x${h.toInt()}dp\t${(text + desc).take(30)}"
+            // the button's real size (a button half-hidden at the screen edge is not "small")
+            val w = n.size.width / d; val h = n.size.height / d
+            if (n.size.width > 0 && n.size.height > 0 && (w < 47.5f || h < 47.5f)) lines += "$screen\tsmall\t$tag\t${w.toInt()}x${h.toInt()}dp\t${(text + desc).take(30)}"
             if (text.isBlank() && desc.isBlank() && label.isBlank()) lines += "$screen\tnoname\t$tag"
         }
         if (lines.isNotEmpty()) File(dir, "a11y.txt").appendText(lines.joinToString("\n", postfix = "\n"))

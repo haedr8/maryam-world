@@ -30,6 +30,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -85,7 +87,7 @@ fun ParentScreen(vm: AppViewModel, children: List<Child>, current: Child?) {
                 Text("ينصح أطباء الأطفال بوقت شاشة قصير للصغار، مع اللعب والحركة بعيداً عن الشاشة.", style = MaterialTheme.typography.bodySmall)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("🤸 استراحة حركة قصيرة كل ربع ساعة", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                    Switch(checked = vm.breaksOn, onCheckedChange = { vm.changeBreaks(it) }, modifier = Modifier.testTag("breaks_switch"))
+                    Switch(checked = vm.breaksOn, onCheckedChange = { vm.changeBreaks(it) }, modifier = Modifier.testTag("breaks_switch").semantics { contentDescription = "استراحة حركة" })
                 }
                 BigButton("إعطاء وقت إضافي لليوم", color = C.Sun, textColor = C.Ink, tag = "more_time") {
                     vm.giveMoreTimeToday(); msg = "بدأ وقت اليوم من جديد"
@@ -96,11 +98,11 @@ fun ParentScreen(vm: AppViewModel, children: List<Child>, current: Child?) {
         Card(w) { Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("🔊 الأصوات", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-                Switch(checked = vm.soundOn, onCheckedChange = { vm.setSound(it) }, modifier = Modifier.testTag("sound_switch"))
+                Switch(checked = vm.soundOn, onCheckedChange = { vm.setSound(it) }, modifier = Modifier.testTag("sound_switch").semantics { contentDescription = "الصوت" })
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("🎵 موسيقى هادئة", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-                Switch(checked = vm.musicOn, onCheckedChange = { vm.setMusic(it) }, modifier = Modifier.testTag("music_switch"))
+                Switch(checked = vm.musicOn, onCheckedChange = { vm.setMusic(it) }, modifier = Modifier.testTag("music_switch").semantics { contentDescription = "الموسيقى" })
             }
         } }
 
@@ -132,7 +134,7 @@ fun ParentScreen(vm: AppViewModel, children: List<Child>, current: Child?) {
                 Text("🗺️ المناطق والقصص", style = MaterialTheme.typography.titleLarge)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("فتح كل المناطق والمستويات بدون نجوم", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                    Switch(checked = vm.unlockAll, onCheckedChange = { vm.changeUnlockAll(it) }, modifier = Modifier.testTag("unlock_all"))
+                    Switch(checked = vm.unlockAll, onCheckedChange = { vm.changeUnlockAll(it) }, modifier = Modifier.testTag("unlock_all").semantics { contentDescription = "فتح كل المناطق" })
                 }
                 Text("إيقاف قصص قبل النوم تلقائياً بعد:", style = MaterialTheme.typography.bodyLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

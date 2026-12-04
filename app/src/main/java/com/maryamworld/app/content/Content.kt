@@ -63,6 +63,7 @@ object Content {
             Item("mom", "ماما", "Mom", "ماما تحبنا وتعتني بنا."), Item("dad", "بابا", "Dad", "بابا يحبنا ويلعب معنا."),
             Item("grandpa", "جدّ", "Grandpa", "نحترم جدّنا ونسمع حكاياته."), Item("grandma", "جدّة", "Grandma", "نزور جدّتنا ونفرحها."),
             Item("brother", "أخ", "Brother"), Item("sister", "أخت", "Sister"),
+            Item("baby", "طفل رضيع", "Baby", "الطفل الرضيع صغير، نكلمه بهدوء ونحبه."),
         )),
         Category("house", "البيت", listOf(
             Item("door", "باب", "Door", "نطرق الباب قبل أن ندخل."), Item("chair", "كرسي", "Chair", "نجلس على الكرسي."),
@@ -73,7 +74,6 @@ object Content {
             Item("table", "طاولة", "Table", "نجلس حول الطاولة لنأكل معاً."), Item("mirror", "مرآة", "Mirror", "نرى أنفسنا في المرآة."),
             Item("carpet", "سجادة", "Carpet"), Item("curtain", "ستارة", "Curtains"),
             Item("fan", "مروحة", "Fan", "المروحة تعطينا هواءً بارداً في الصيف."), Item("washer", "غسالة", "Washing machine", "الغسالة تغسل ملابسنا."),
-            Item("baby", "طفل رضيع", "Baby", "الطفل الرضيع صغير، نكلمه بهدوء ونحبه."),
         )),
         Category("kitchen", "المطبخ", listOf(
             Item("spoon", "ملعقة", "Spoon", "نأكل الحساء بالملعقة."), Item("cup", "كوب", "Cup"),

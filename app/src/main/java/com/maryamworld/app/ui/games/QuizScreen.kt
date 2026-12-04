@@ -87,7 +87,10 @@ fun QuizScreen(vm: AppViewModel, child: Child, kind: QuizKind, level: Int, onExi
     val maryam = rememberMaryam(MaryamEvent.Question)
     val scope = rememberCoroutineScope()
 
-    fun ask() = vm.speaker.say(q.say, q.sayLang) { q.sound?.let { vm.speaker.playSound(it) } }
+    fun ask() = vm.speaker.say(q.say, q.sayLang) {
+        val t = q.then
+        if (t != null) vm.speaker.say(t, "ar") else q.sound?.let { vm.speaker.playSound(it) }
+    }
     LaunchedEffect(q) { maryam.setBase(MaryamEvent.Question); delay(400); ask() }
 
     fun choose(o: Opt) {

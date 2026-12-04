@@ -87,6 +87,8 @@ fun activitiesFor(zone: Zone, child: Child, progress: List<Progress>, unlockAll:
             Activity("ar", "الحروف العربية", "أ ب ت … مع الكتابة بالإصبع", "envelope", Screen.Letters("ar")),
             if (!small) Activity("en", "English Letters", "A B C … Capital & small", "apple", Screen.Letters("en")) else null,
             quiz(QuizKind.PICK_AR_LETTER, "pencil", "اسمع واختر الحرف"),
+            quiz(QuizKind.LETTER_SOUND, "bird", "بَ تَ ثَ … اسمع الصوت"),
+            if (!small) quiz(QuizKind.HARAKA, "star", "بَ بِ بُ … فتحة كسرة ضمة") else null,
             if (!small) quiz(QuizKind.PICK_EN_LETTER, "books") else null,
             if (!small) quiz(QuizKind.MISSING_LETTER, "puzzle", "بأي حرف تبدأ الكلمة؟") else null,
             if (!small) quiz(QuizKind.CAPITAL_SMALL, "box", "A ↔ a") else null,

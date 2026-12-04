@@ -52,6 +52,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
@@ -219,6 +221,7 @@ fun LetterScreen(vm: AppViewModel, child: Child, lang: String, index: Int, onMov
             }
         }
         BigButton("🔊 استمع", color = C.Coral, tag = "say_letter") { vm.speaker.say(say, lang, key = com.maryamworld.app.content.VoiceLines.letterKey(lang, index)) }
+        if (lang == "ar") LetterSounds(vm, index)
         if (canWrite) {
             Text("✍️ اكتب الحرف بإصبعك", style = MaterialTheme.typography.titleLarge)
             Tracer(l.char, result, onResult = { ok ->
@@ -231,6 +234,38 @@ fun LetterScreen(vm: AppViewModel, child: Child, lang: String, index: Int, onMov
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             BigButton("→ السابق", color = C.White, textColor = C.Ink, tag = "prev") { onMove((index - 1 + list.size) % list.size) }
             BigButton("التالي ←", color = C.White, textColor = C.Ink, tag = "next") { onMove((index + 1) % list.size) }
+        }
+    }
+}
+
+/** The letter's sound with fatha, kasra and damma (tap to hear), and its shapes in a word. */
+@Composable
+private fun LetterSounds(vm: AppViewModel, index: Int) {
+    val l = Content.arLetters[index]
+    Text("🎵 صوت الحرف", style = MaterialTheme.typography.titleLarge)
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Content.Haraka.entries.forEach { h ->
+            val syl = Content.syllable(index, h)
+            Column(
+                Modifier.shadow(3.dp, RoundedCornerShape(20.dp)).clip(RoundedCornerShape(20.dp)).background(C.White)
+                    .clickable(onClickLabel = "اسمع ${h.ar}") { vm.speaker.say(syl, "ar") }
+                    .padding(horizontal = 18.dp, vertical = 8.dp).testTag("haraka_${h.code}")
+                    .semantics { contentDescription = "${l.name} ${h.ar}" },
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(syl, fontSize = 52.sp, fontWeight = FontWeight.Bold, color = C.Blue)
+                Text(h.ar, style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+    }
+    Text("شكل الحرف في الكلمة", style = MaterialTheme.typography.titleMedium)
+    val forms = Content.letterForms(l.char)
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        listOf("أول الكلمة", "وسط الكلمة", "آخر الكلمة").forEachIndexed { i, label ->
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(forms[i], fontSize = 40.sp, fontWeight = FontWeight.Bold, color = C.Coral)
+                Text(label, style = MaterialTheme.typography.bodySmall)
+            }
         }
     }
 }

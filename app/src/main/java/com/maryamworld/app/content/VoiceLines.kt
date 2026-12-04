@@ -49,9 +49,12 @@ object VoiceLines {
         P("task_table", "ar", "ترتيب المائدة"), P("task_books", "ar", "وضع الكتب في الحقيبة"),
         P("p_drag_all_to", "ar", "اسحب كل شيء إلى"),
         P("target_box", "ar", "الصندوق"), P("target_basket", "ar", "سلة الملابس"), P("target_plate", "ar", "المائدة"), P("target_bag", "ar", "الحقيبة"),
+        P("p_hear_pick_letter", "ar", "اسمع الصوت واختر الحرف"), P("p_hear_pick_haraka", "ar", "اسمع واختر الحركة الصحيحة"),
+        P("haraka_a", "ar", "فتحة"), P("haraka_i", "ar", "كسرة"), P("haraka_u", "ar", "ضمة"),
         P("p_where_letter_en", "en", "Where is the letter"), P("p_which_one_en", "en", "Which one is"), P("p_tap_letter_en", "en", "Tap the letter"),
     )
 
+    fun syllableKey(index: Int, h: Content.Haraka) = "syl_ar_%02d_%s".format(index, h.code)
     fun letterKey(lang: String, index: Int) = "letter_${lang}_%02d".format(index + 1)
     fun letterSay(lang: String, l: Content.Letter) = if (lang == "ar") "${l.name}. ${l.char}. ${l.word}" else "${l.char}. ${l.char} is for ${l.word}"
 
@@ -79,6 +82,8 @@ object VoiceLines {
             val n = "%02d".format(i + 1)
             put("en", l.char, "lchar_en_$n"); put("en", l.word, "lword_en_$n")
         }
+        // letter sounds with harakat (بَ بِ بُ): looked up by their exact text, harakat included
+        Content.arLetters.indices.forEach { i -> Content.Haraka.entries.forEach { h -> put("ar", Content.syllable(i, h), syllableKey(i, h)) } }
         m
     }
 

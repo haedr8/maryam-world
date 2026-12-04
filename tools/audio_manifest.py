@@ -55,6 +55,13 @@ chunked("letter_names_ar", [(f"lname_ar_{n+1:02d}", "ar", nm) for n, (ch, nm, w)
 chunked("letter_words_ar", [(f"lword_ar_{n+1:02d}", "ar", w) for n, (ch, nm, w) in enumerate(letters_ar)], 28)
 chunked("letter_chars_en", [(f"lchar_en_{n+1:02d}", "en", ch) for n, (ch, nm, w) in enumerate(letters_en)], 26)
 chunked("letter_words_en", [(f"lword_en_{n+1:02d}", "en", w) for n, (ch, nm, w) in enumerate(letters_en)], 26)
+# letter sounds with harakat: syl_ar_<letter 00-27>_<a|i|u> (the order of Content.arLetters)
+F, K, D = "\u064e", "\u0650", "\u064f"
+syl = []
+for n, (ch, nm, w) in enumerate(letters_ar):
+    for code, mark in (("a", F), ("i", K), ("u", D)):
+        syl.append((f"syl_ar_{n:02d}_{code}", "ar", ("إ" if ch == "أ" and code == "i" else ch) + mark))
+chunked("letter_sounds_ar", syl, 15)
 
 # phrases share text with maryam lines ("تصبحون على خير"): first key wins in the app, keep the same here
 seen, out = set(), []

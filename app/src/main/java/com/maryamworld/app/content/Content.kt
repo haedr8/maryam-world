@@ -133,6 +133,21 @@ object Content {
         Letter("ن", "نون", "نحلة", "bee"), Letter("ه", "هاء", "هلال", "crescent"), Letter("و", "واو", "وردة", "rose"),
         Letter("ي", "ياء", "يد", "hand"),
     )
+    /** The three short vowels. [code] names the recording: syl_ar_<letter>_<code>. */
+    enum class Haraka(val mark: String, val ar: String, val code: String) {
+        FATHA("\u064E", "فتحة", "a"), KASRA("\u0650", "كسرة", "i"), DAMMA("\u064F", "ضمة", "u"),
+    }
+    /** The letter's sound with a short vowel: بَ بِ بُ (alif with kasra is written إِ). */
+    fun syllable(index: Int, h: Haraka): String {
+        val c = arLetters[index].char
+        return (if (c == "أ" && h == Haraka.KASRA) "إ" else c) + h.mark
+    }
+    /** Letters that never join the letter after them, so they keep one shape. */
+    private val nonJoining = setOf("أ", "د", "ذ", "ر", "ز", "و")
+    /** How the letter looks at the start, middle and end of a word. */
+    fun letterForms(c: String): List<String> =
+        if (c in nonJoining) listOf(c, "ـ$c", "ـ$c") else listOf("$c\u0640", "\u0640$c\u0640", "\u0640$c")
+
     val enLetters = listOf(
         Letter("A", "A", "Apple", "apple"), Letter("B", "B", "Ball", "ball"), Letter("C", "C", "Cat", "cat"), Letter("D", "D", "Dog", "dog"),
         Letter("E", "E", "Egg", "egg"), Letter("F", "F", "Fish", "fish"), Letter("G", "G", "Grapes", "grapes"), Letter("H", "H", "Horse", "horse"),

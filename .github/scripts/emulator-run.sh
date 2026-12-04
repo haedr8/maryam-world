@@ -46,19 +46,24 @@ adb exec-out screencap -p > "$OUT/shots/97_after_monkey.png" || true
 # --- The same app in other phone settings: big text, landscape, dark mode ---
 shot_fresh() { collapse; adb shell am force-stop $PKG; adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1; sleep 5; collapse; adb shell am start -n $PKG/.MainActivity > /dev/null 2>&1; sleep 2; adb exec-out screencap -p > "$OUT/shots/$1.png" || true; }
 adb shell settings put system font_scale 1.3; shot_fresh 96_big_text; adb shell settings put system font_scale 1.0
-adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1
-adb shell wm set-fix-to-user-rotation enabled > /dev/null 2>&1 || true
-adb shell wm user-rotation lock 1 > /dev/null 2>&1 || true
-adb shell cmd window user-rotation lock 1 > /dev/null 2>&1 || true
-adb shell content insert --uri content://settings/system --bind name:s:user_rotation --bind value:i:1 > /dev/null 2>&1 || true
-sleep 3
-shot_fresh 95_landscape
-# record whether the screen really turned (the picture must be wider than tall)
-python3 - "$OUT/shots/95_landscape.png" > "$OUT/landscape.txt" 2>&1 <<'PY' || true
+# Turn the screen sideways. Tablets are wide at rotation 0 and phones at rotation 1, so try both
+# and keep the first picture that is wider than tall.
+adb shell settings put system accelerometer_rotation 0
+for rot in 1 0 3; do
+  adb shell settings put system user_rotation $rot
+  adb shell wm set-fix-to-user-rotation enabled > /dev/null 2>&1 || true
+  adb shell wm user-rotation lock $rot > /dev/null 2>&1 || true
+  adb shell cmd window user-rotation lock $rot > /dev/null 2>&1 || true
+  sleep 3
+  shot_fresh 95_landscape
+  # record whether the screen really turned (the picture must be wider than tall)
+  python3 - "$OUT/shots/95_landscape.png" "$rot" > "$OUT/landscape.txt" 2>&1 <<'PY' || true
 import struct,sys
 d=open(sys.argv[1],'rb').read(24); w,h=struct.unpack('>II',d[16:24])
-print(f"landscape: {'YES' if w>h else 'NO'} ({w}x{h})")
+print(f"landscape: {'YES' if w>h else 'NO'} ({w}x{h}, rotation {sys.argv[2]})")
 PY
+  grep -q YES "$OUT/landscape.txt" && break
+done
 adb shell wm user-rotation lock 0 > /dev/null 2>&1 || true; adb shell cmd window user-rotation lock 0 > /dev/null 2>&1 || true; adb shell settings put system user_rotation 0
 if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 29 ]; then adb shell cmd uimode night yes > /dev/null 2>&1; shot_fresh 94_dark_mode; adb shell cmd uimode night no > /dev/null 2>&1; fi
 adb logcat -d > "$OUT/logcat.txt" 2>&1 || true

@@ -77,7 +77,12 @@ class LogicTest {
         val missing = sortedSetOf<String>()
         for (age in AgeGroup.entries) for (level in 1..3) for (kind in QuizKind.entries) {
             val e = QuizEngine(age, level, Random(7 * age.ordinal + level))
-            repeat(40) { val q = e.next(kind); if (!ok(q.sayLang, q.say)) missing += "${q.sayLang}: ${q.say}" }
+            repeat(40) {
+                val q = e.next(kind); if (!ok(q.sayLang, q.say)) missing += "${q.sayLang}: ${q.say}"
+                // a letter sound must have its own recording: harakat are lost when a sentence is joined from pieces
+                q.then?.let { if (v.keyFor("ar", it) == null) missing += "ar: $it" }
+                q.after?.let { if (!ok("ar", it)) missing += "ar: $it" }
+            }
         }
         Content.arLetters.forEach { if (!ok("ar", "اضغط على حرف ${it.name}")) missing += it.name; if (!ok("ar", it.char)) missing += it.char }
         Content.enLetters.forEach { if (!ok("en", "Tap the letter ${it.char}")) missing += it.char }
@@ -103,6 +108,16 @@ class LogicTest {
         val known = com.maryamworld.app.content.VoiceLines.all.map { (key, lang, _) -> "$lang/$key.mp3" }.toSet()
         val extra = listOf("ar", "en").flatMap { l -> java.io.File(dir, l).list().orEmpty().map { "$l/$it" } }.filter { it !in known }
         assertTrue("recordings that no sentence uses: $extra", extra.isEmpty())
+    }
+
+    /** بَ بِ بُ are three different recordings, and every letter has all three. */
+    @Test fun letterSoundsAreAllDifferent() {
+        val v = com.maryamworld.app.content.VoiceLines
+        val keys = Content.arLetters.indices.flatMap { i -> Content.Haraka.entries.map { h -> v.keyFor("ar", Content.syllable(i, h)) } }
+        assertTrue("every letter sound has a recording", keys.all { it != null && it.startsWith("syl_ar_") })
+        assertEquals("no two sounds share a recording", keys.size, keys.toSet().size)
+        assertEquals(listOf("بـ", "ـبـ", "ـب").map { it.replace('ـ', '\u0640') }, Content.letterForms("ب"))
+        assertEquals("د", Content.letterForms("د")[0])
     }
 
     @Test fun everyQuestionIsAnswerable() {

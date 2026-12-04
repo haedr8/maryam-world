@@ -29,6 +29,8 @@ enum class QuizKind(val title: String) {
     SHADOW("لمن هذا الظل؟"),
     PATTERN("ماذا يأتي بعد؟"),
     ANIMAL_SOUND("من صاحب هذا الصوت؟"),
+    LETTER_SOUND("اسمع الصوت واختر الحرف"),
+    HARAKA("فتحة أم كسرة أم ضمة؟"),
     /** A short mixed lesson chosen for the child: new items, reviews and easy wins. */
     DAILY("العب مع مريم"),
 }
@@ -73,6 +75,8 @@ data class Question(
     val after: String? = null,
     /** An animal sound (assets/sounds/<id>.mp3) played after the question. */
     val sound: String? = null,
+    /** A sound said right after [say], by its exact text (a letter with its haraka: بَ). */
+    val then: String? = null,
 )
 
 /** Builds questions. Pure Kotlin (no Android), so it is covered by unit tests. */
@@ -115,8 +119,8 @@ class QuizEngine(
     /** Kinds offered in the daily lesson for this age. */
     fun dailyKinds(): List<QuizKind> {
         val small = listOf(QuizKind.WHERE_ANIMAL, QuizKind.COLORS, QuizKind.SHAPES, QuizKind.COUNT, QuizKind.ANIMAL_SOUND, QuizKind.PICK_PICTURE)
-        val mid = small + listOf(QuizKind.PICK_AR_LETTER, QuizKind.LISTEN_AR_WORD, QuizKind.COMPARE, QuizKind.ODD_ONE_OUT, QuizKind.PATTERN, QuizKind.SHADOW, QuizKind.MANNERS)
-        val big = mid + listOf(QuizKind.MISSING_LETTER, QuizKind.ADD, QuizKind.SUB, QuizKind.LISTEN_EN_WORD, QuizKind.PICK_EN_LETTER, QuizKind.MATCH_NAME)
+        val mid = small + listOf(QuizKind.PICK_AR_LETTER, QuizKind.LETTER_SOUND, QuizKind.LISTEN_AR_WORD, QuizKind.COMPARE, QuizKind.ODD_ONE_OUT, QuizKind.PATTERN, QuizKind.SHADOW, QuizKind.MANNERS)
+        val big = mid + listOf(QuizKind.HARAKA, QuizKind.MISSING_LETTER, QuizKind.ADD, QuizKind.SUB, QuizKind.LISTEN_EN_WORD, QuizKind.PICK_EN_LETTER, QuizKind.MATCH_NAME)
         return when (age) {
             AgeGroup.A2_3 -> small
             AgeGroup.A4_5 -> mid
@@ -143,6 +147,8 @@ class QuizEngine(
         QuizKind.LISTEN_EN_WORD -> words.map { "wordEn:${it.id}" }
         QuizKind.PICK_AR_LETTER, QuizKind.MISSING_LETTER -> Content.arLetters.map { "ar:${it.char}" }
         QuizKind.PICK_EN_LETTER -> Content.enLetters.map { "en:${it.char}" }
+        QuizKind.LETTER_SOUND -> Content.arLetters.map { "sound:${it.char}" }
+        QuizKind.HARAKA -> Content.arLetters.map { "haraka:${it.char}" }
         QuizKind.CAPITAL_SMALL -> Content.enLetters.map { "enCase:${it.char}" }
         QuizKind.COLORS -> Content.plants.categories.first { it.id == "colors" }.items.map { "wordAr:${it.id}" }
         QuizKind.SHAPES -> ShapeKind.entries.map { "shape:${it.name}" }
@@ -155,6 +161,8 @@ class QuizEngine(
         QuizKind.LISTEN_EN_WORD, QuizKind.LISTEN_EN_ANIMAL -> "wordEn:"
         QuizKind.PICK_AR_LETTER, QuizKind.MISSING_LETTER -> "ar:"
         QuizKind.PICK_EN_LETTER -> "en:"
+        QuizKind.LETTER_SOUND -> "sound:"
+        QuizKind.HARAKA -> "haraka:"
         QuizKind.CAPITAL_SMALL -> "enCase:"
         QuizKind.SHAPES -> "shape:"
         QuizKind.COUNT, QuizKind.ADD, QuizKind.SUB, QuizKind.COMPARE, QuizKind.MULTIPLY -> "math:"
@@ -185,6 +193,8 @@ class QuizEngine(
         QuizKind.SHADOW -> shadow()
         QuizKind.PATTERN -> pattern()
         QuizKind.ANIMAL_SOUND -> animalSound()
+        QuizKind.LETTER_SOUND -> letterSound()
+        QuizKind.HARAKA -> haraka()
         QuizKind.DAILY -> make(dailyKind())
     }
 
@@ -220,6 +230,28 @@ class QuizEngine(
         val opts = pick(pool, a).map { Opt(it.char, text = it.char, ltr = !ar) }
         return if (ar) Question("أين حرف ${a.name}؟", "أين حرف ${a.name}؟", "ar", Visual.None, opts, a.char, "ar:${a.char}")
         else Question("Where is the letter ${a.char}?", "Where is the letter ${a.char}?", "en", Visual.None, opts, a.char, "en:${a.char}")
+    }
+
+    /** Hear a letter's sound (بَ) and pick it among other letters with the same haraka. */
+    private fun letterSound(): Question {
+        val idx = Content.arLetters.indices.toList()
+        val a = adaptive.pick(idx) { "sound:${Content.arLetters[it].char}" }
+        // young children hear only the fatha; older ones all three
+        val h = if (age <= AgeGroup.A4_5) Content.Haraka.FATHA else Content.Haraka.entries.random(rnd)
+        val opts = pick(idx, a).map { Opt("$it", text = Content.syllable(it, h)) }
+        val s = Content.syllable(a, h)
+        return Question("اسمع الصوت واختر الحرف", "اسمع الصوت واختر الحرف", "ar", Visual.None, opts, "$a",
+            "sound:${Content.arLetters[a].char}", then = s)
+    }
+
+    /** Hear بُ and pick it among بَ بِ بُ. */
+    private fun haraka(): Question {
+        val idx = Content.arLetters.indices.toList()
+        val a = adaptive.pick(idx) { "haraka:${Content.arLetters[it].char}" }
+        val h = Content.Haraka.entries.random(rnd)
+        val opts = Content.Haraka.entries.shuffled(rnd).map { Opt(it.code, text = Content.syllable(a, it)) }
+        return Question("اسمع واختر الحركة الصحيحة", "اسمع واختر الحركة الصحيحة", "ar", Visual.None, opts, h.code,
+            "haraka:${Content.arLetters[a].char}", after = h.ar, then = Content.syllable(a, h))
     }
 
     private fun missingLetter(): Question {

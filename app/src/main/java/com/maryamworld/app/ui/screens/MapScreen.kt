@@ -143,12 +143,12 @@ fun MapScreen(
         ) {
             // the scene goes from edge to edge, wider than the grid's side margins
             item(span = { GridItemSpan(cols) }) { Box(Modifier.requiredWidth(w)) { Hero(heroH, w, greet, event, onParent) } }
-            item(span = { GridItemSpan(cols) }) { StatCard(child, Modifier.offset(y = (-22).dp)) }
+            item(span = { GridItemSpan(cols) }) { Box(contentAlignment = Alignment.Center) { StatCard(child, Modifier.widthIn(max = 900.dp).offset(y = (-22).dp)) } }
             // today's short lesson, chosen for this child (new things, reviews of mistakes, easy wins)
             item(span = { GridItemSpan(cols) }) {
                 val src = remember { MutableInteractionSource() }
-                Row(
-                    Modifier.offset(y = (-14).dp).squish(src).fillMaxWidth().heightIn(min = 60.dp)
+                Box(contentAlignment = Alignment.Center) { Row(
+                    Modifier.widthIn(max = 900.dp).offset(y = (-14).dp).squish(src).fillMaxWidth().heightIn(min = 60.dp)
                         .shadow(8.dp, RoundedCornerShape(30.dp), ambientColor = C.Plum, spotColor = C.Plum)
                         .clip(RoundedCornerShape(30.dp))
                         .background(Brush.horizontalGradient(listOf(Color(0xFF9E8BF0), Color(0xFF7A62D8))))
@@ -160,7 +160,7 @@ fun MapScreen(
                     Text("▶", color = Color.White, fontSize = 22.sp)
                     Spacer(Modifier.width(10.dp))
                     Text("العب مع مريم", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
-                }
+                } }
             }
             itemsIndexed(zones, key = { _, z -> z.id }) { _, z ->
                 val open = vm.zoneOpen(z, child.stars)
@@ -188,22 +188,23 @@ private fun Hero(h: Dp, w: Dp, greet: String, event: MaryamEvent, onParent: () -
             Modifier.align(Alignment.TopStart).padding(start = if (w > 700.dp) 40.dp else 14.dp, top = h * .1f).widthIn(max = w * .56f),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            val big = (w.value * .1f).coerceIn(28f, 60f).sp
+            val big = (w.value * .1f).coerceIn(28f, 76f).sp
             Box {
                 Text(
                     "عالم مريم\nالتعليمي", textAlign = TextAlign.Center, lineHeight = big * 1.12f,
                     style = TextStyle(
                         fontSize = big, fontWeight = FontWeight.ExtraBold,
+                        shadow = androidx.compose.ui.graphics.Shadow(Color.White, Offset(0f, 5f), 3f),
                         brush = Brush.horizontalGradient(listOf(Color(0xFF6B4FD8), Color(0xFF9B5BE8), Color(0xFFFF5FA8))),
                     ),
                 )
-                Pic("star", (big.value * .9f).dp, Modifier.align(Alignment.TopEnd).offset(x = (-6).dp, y = (-10).dp))
+                Pic("star", (big.value * .8f).dp, Modifier.align(Alignment.TopStart).offset(x = -(big.value * .55f).dp, y = -(big.value * .35f).dp))
             }
             Box(Modifier.padding(top = 2.dp).width((big.value * 3.2f).dp).height(6.dp).clip(CircleShape)
                 .background(Brush.horizontalGradient(listOf(C.Sun, C.Peach))))
             Text(
                 greet, maxLines = 3, textAlign = TextAlign.Center, color = C.Ink,
-                fontSize = (w.value * .036f).coerceIn(13f, 20f).sp, lineHeight = (w.value * .05f).coerceIn(18f, 28f).sp,
+                fontSize = (w.value * .036f).coerceIn(13f, 24f).sp, lineHeight = (w.value * .05f).coerceIn(18f, 32f).sp,
                 modifier = Modifier.padding(top = 10.dp).shadow(4.dp, RoundedCornerShape(22.dp), ambientColor = C.Plum, spotColor = C.Plum)
                     .clip(RoundedCornerShape(22.dp)).background(Color.White.copy(alpha = .94f))
                     .padding(horizontal = 14.dp, vertical = 6.dp).testTag("maryam_text"),
@@ -236,15 +237,15 @@ private fun Scenery(modifier: Modifier) {
         }
         cloud(W * .62f, H * .12f, H * .14f); cloud(W * .14f, H * .3f, H * .1f); cloud(W * .9f, H * .42f, H * .09f)
         // castle far away (right side in the picture)
-        val cx = W * .86f; val cb = H * .72f; val cw = W * .1f
+        val cx = W * .53f; val cb = H * .74f; val cw = H * .2f
         val pink = Color(0xFFF7C6DC); val roof = Color(0xFFE58BB8)
-        drawRect(pink, Offset(cx - cw / 2, cb - H * .2f), Size(cw, H * .2f))
+        drawRect(pink, Offset(cx - cw / 2, cb - H * .18f), Size(cw, H * .18f))
         for (t in listOf(-1, 1)) {
             val tx = cx + t * cw * .6f
-            drawRect(pink, Offset(tx - cw * .18f, cb - H * .28f), Size(cw * .36f, H * .28f))
-            drawPath(Path().apply { moveTo(tx - cw * .24f, cb - H * .28f); lineTo(tx, cb - H * .4f); lineTo(tx + cw * .24f, cb - H * .28f); close() }, roof)
+            drawRect(pink, Offset(tx - cw * .18f, cb - H * .25f), Size(cw * .36f, H * .25f))
+            drawPath(Path().apply { moveTo(tx - cw * .24f, cb - H * .25f); lineTo(tx, cb - H * .35f); lineTo(tx + cw * .24f, cb - H * .25f); close() }, roof)
         }
-        drawPath(Path().apply { moveTo(cx - cw * .3f, cb - H * .2f); lineTo(cx, cb - H * .34f); lineTo(cx + cw * .3f, cb - H * .2f); close() }, roof)
+        drawPath(Path().apply { moveTo(cx - cw * .3f, cb - H * .18f); lineTo(cx, cb - H * .3f); lineTo(cx + cw * .3f, cb - H * .18f); close() }, roof)
         drawRect(Color(0xFFB06A98), Offset(cx - cw * .1f, cb - H * .08f), Size(cw * .2f, H * .08f))
         // hills
         drawOval(Color(0xFFB8E69A), Offset(-W * .2f, H * .62f), Size(W * .9f, H * .7f))
@@ -256,7 +257,7 @@ private fun Scenery(modifier: Modifier) {
             drawCircle(Color(0xFF6CC26A), s * .36f, Offset(x, H * .8f - s * .7f)); drawCircle(Color(0xFF7CD17A), s * .28f, Offset(x - s * .22f, H * .8f - s * .55f))
             drawCircle(Color(0xFF5BB45B), s * .26f, Offset(x + s * .24f, H * .8f - s * .56f))
         }
-        tree(W * .7f, H * .3f); tree(W * .04f, H * .34f)
+        tree(W * .97f, H * .3f); tree(W * .04f, H * .34f)
     }
 }
 
@@ -343,7 +344,7 @@ private fun BottomBar(
 ) {
     Box(modifier.fillMaxWidth().height(h + 22.dp)) {
         Row(
-            Modifier.align(Alignment.BottomCenter).fillMaxWidth().widthIn(max = 720.dp).height(h).padding(horizontal = 10.dp)
+            Modifier.align(Alignment.BottomCenter).widthIn(max = 760.dp).fillMaxWidth().height(h).padding(horizontal = 10.dp)
                 .shadow(14.dp, RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp), ambientColor = C.Plum, spotColor = C.Plum)
                 .clip(RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)).background(Color.White).testTag("bottom_bar"),
             verticalAlignment = Alignment.CenterVertically,

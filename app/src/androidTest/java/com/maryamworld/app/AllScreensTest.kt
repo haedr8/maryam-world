@@ -189,7 +189,10 @@ class AllScreensTest {
                 compose.waitForIdle()
                 inside("zone_${z.id}")
                 org.junit.Assert.assertTrue("zone_${z.id} is too small", box("zone_${z.id}").height >= 80f)
-                val shown = compose.onAllNodes(cardTag).fetchSemanticsNodes().map { it.boundsInRoot }
+                // only cards really placed on screen (the grid keeps a few hidden ones ready for scrolling)
+                val shown = compose.onAllNodes(cardTag).fetchSemanticsNodes()
+                    .filter { it.layoutInfo.isPlaced && it.layoutInfo.isAttached && it.boundsInRoot.left >= root.left + 4 }
+                    .distinctBy { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag) }.map { it.boundsInRoot }
                 for (i in shown.indices) for (j in i + 1 until shown.size) {
                     val r = shown[i].intersect(shown[j])
                     org.junit.Assert.assertFalse("two area cards overlap: ${shown[i]} / ${shown[j]}", r.width > 2 && r.height > 2)

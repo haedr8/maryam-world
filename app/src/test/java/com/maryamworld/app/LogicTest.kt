@@ -13,6 +13,14 @@ import org.junit.Test
 import kotlin.random.Random
 
 class LogicTest {
+    @Test fun everyAnimalSoundFileIsThere() {
+        val dir = listOf(java.io.File("src/main/assets/sounds"), java.io.File("app/src/main/assets/sounds")).first { it.isDirectory }
+        val missing = Content.animalSounds.filter { !java.io.File(dir, "$it.mp3").isFile }
+        assertTrue("animal sounds missing: $missing", missing.isEmpty())
+        val unknown = Content.animalSounds.filter { id -> Content.animals.all.none { it.id == id } }
+        assertTrue("not animals: $unknown", unknown.isEmpty())
+    }
+
     /** Every question and instruction the games say can be built from recorded pieces (no phone voice needed). */
     @Test fun everySpokenSentenceIsRecorded() {
         val v = com.maryamworld.app.content.VoiceLines

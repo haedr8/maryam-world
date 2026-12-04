@@ -22,7 +22,7 @@ object VoiceLines {
         "bigger_q" to "أيهما أكبر؟", "smaller_q" to "أيهما أصغر؟",
         "order_numbers" to "رتّب الأرقام من الأصغر إلى الأكبر",
         "good_night" to "تصبحون على خير",
-        "odd_q" to "أيهم مختلف؟", "shadow_q" to "لمن هذا الظل؟", "pattern_q" to "ماذا يأتي بعد؟",
+        "odd_q" to "أيهم مختلف؟", "shadow_q" to "لمن هذا الظل؟", "pattern_q" to "ماذا يأتي بعد؟", "sound_q" to "من صاحب هذا الصوت؟",
     )
 
     /** A piece of a longer sentence. The app joins pieces to say sentences that change (questions, sums...). */

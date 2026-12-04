@@ -117,6 +117,9 @@ object Content {
     val books = listOf(animals, home, plants, phrases).associateBy { it.id }
 
     /** Arabic letters: letter, name, example word, picture. */
+    /** Animals with a real sound in assets/sounds/<id>.mp3 (a test checks every file is there). */
+    val animalSounds = setOf("lion", "cat", "dog", "horse", "cow", "elephant", "bird", "sheep", "camel", "chicken", "duck", "monkey", "bear", "tiger", "bee", "frog")
+
     data class Letter(val char: String, val name: String, val word: String, val img: String)
     val arLetters = listOf(
         Letter("أ", "ألف", "أرنب", "rabbit"), Letter("ب", "باء", "بطة", "duck"), Letter("ت", "تاء", "تفاحة", "apple"),

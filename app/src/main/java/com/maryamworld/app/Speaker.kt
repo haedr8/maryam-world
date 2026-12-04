@@ -94,6 +94,19 @@ class Speaker(context: Context) {
         }.onFailure { val d = onDone; onDone = null; d?.invoke() }
     }
 
+    /** True when assets/sounds/<id>.mp3 exists (real animal sound). */
+    fun hasSound(id: String): Boolean {
+        val set = assetCache.getOrPut("sounds") { runCatching { app.assets.list("sounds")?.toSet() }.getOrNull() ?: emptySet() }
+        return "$id.mp3" in set
+    }
+
+    /** Plays the animal's own sound (stops anything else). */
+    fun playSound(id: String, done: (() -> Unit)? = null) {
+        stop()
+        if (!enabled || !hasSound(id)) { done?.invoke(); return }
+        playAsset("sounds/$id.mp3", done)
+    }
+
     private var chain = 0
 
     /** Plays the pieces one after another; a newer sound (or stop) breaks the chain. */

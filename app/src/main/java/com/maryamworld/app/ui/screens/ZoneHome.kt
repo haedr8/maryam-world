@@ -80,6 +80,7 @@ fun activitiesFor(zone: Zone, child: Child, progress: List<Progress>, unlockAll:
             quiz(QuizKind.WHERE_ANIMAL, "monkey", "اسمع واختر الحيوان"),
             if (!small) quiz(QuizKind.LISTEN_EN_ANIMAL, "elephant", "Listen and choose") else null,
             quiz(QuizKind.SHADOW, "giraffe", "لمن هذا الظل؟"),
+            quiz(QuizKind.ANIMAL_SOUND, "lion", "اسمع الصوت واختر الحيوان"),
             Activity("memory", "لعبة الذاكرة", "ابحث عن الحيوانين المتشابهين", "rabbit", Screen.Memory),
         )
         "letters" -> listOfNotNull(
@@ -139,6 +140,7 @@ fun activitiesFor(zone: Zone, child: Child, progress: List<Progress>, unlockAll:
             quiz(QuizKind.MANNERS, "soap"),
             Activity("moving", "الحروف المتحركة", "", "balloon", Screen.MovingLetters),
             quiz(QuizKind.SHADOW, "elephant"),
+            quiz(QuizKind.ANIMAL_SOUND, "cow"),
             quiz(QuizKind.ODD_ONE_OUT, "banana"),
             quiz(QuizKind.PATTERN, "crayon"),
         )

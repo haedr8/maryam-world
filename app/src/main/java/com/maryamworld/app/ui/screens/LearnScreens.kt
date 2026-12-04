@@ -128,7 +128,9 @@ fun ItemScreen(vm: AppViewModel, child: Child, book: Book, catIndex: Int, index:
     LaunchedEffect(it.id) {
         vm.seen(itemSkill(it))
         if (firstTime) maryam.react(MaryamEvent.Discovery)
-        delay(300); vm.speaker.say(it.ar, "ar", key = it.id)
+        delay(300)
+        // name first, then the animal's real sound (lion → roar)
+        vm.speaker.say(it.ar, "ar", key = it.id) { if (vm.speaker.hasSound(it.id)) vm.speaker.playSound(it.id) }
     }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp).testTag("item_screen"),
@@ -148,6 +150,7 @@ fun ItemScreen(vm: AppViewModel, child: Child, book: Book, catIndex: Int, index:
             BigButton("🔊 عربي", color = C.Coral, tag = "say_ar") { vm.speaker.say(it.ar, "ar", key = it.id) }
             BigButton("🔊 English", color = C.Sky, tag = "say_en") { vm.speaker.say(it.en, "en", key = it.id) }
         }
+        if (vm.speaker.hasSound(it.id)) BigButton("🐾 اسمع صوته", color = C.Mint, tag = "animal_sound") { vm.speaker.playSound(it.id) }
         if (it.fact != null) Text(
             "💡 ${it.fact}", style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(C.Sun.copy(alpha = .25f)).padding(14.dp),

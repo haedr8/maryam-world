@@ -82,7 +82,8 @@ fun QuizScreen(vm: AppViewModel, child: Child, kind: QuizKind, level: Int, onExi
     val maryam = rememberMaryam(MaryamEvent.Question)
     val scope = rememberCoroutineScope()
 
-    LaunchedEffect(q) { maryam.setBase(MaryamEvent.Question); delay(400); vm.speaker.say(q.say, q.sayLang) }
+    fun ask() = vm.speaker.say(q.say, q.sayLang) { q.sound?.let { vm.speaker.playSound(it) } }
+    LaunchedEffect(q) { maryam.setBase(MaryamEvent.Question); delay(400); ask() }
 
     fun choose(o: Opt) {
         if (solved != null || finished || o.id in wrong) return
@@ -129,7 +130,7 @@ fun QuizScreen(vm: AppViewModel, child: Child, kind: QuizKind, level: Int, onExi
         }
         MaryamSays(if (kind in numberKinds) arDigits(q.prompt) else q.prompt, maryam.mood)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            BigButton("🔊 اسمع", color = C.Sky, tag = "quiz_listen") { vm.speaker.say(q.say, q.sayLang) }
+            BigButton("🔊 اسمع", color = C.Sky, tag = "quiz_listen") { ask() }
             Text("${arDigits("${round + 1}")} / ${arDigits("${engine.rounds}")}", style = MaterialTheme.typography.titleMedium)
         }
         VisualView(q.visual)

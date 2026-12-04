@@ -28,6 +28,7 @@ enum class QuizKind(val title: String) {
     ODD_ONE_OUT("أيهم مختلف؟"),
     SHADOW("لمن هذا الظل؟"),
     PATTERN("ماذا يأتي بعد؟"),
+    ANIMAL_SOUND("من صاحب هذا الصوت؟"),
 }
 
 enum class ShapeKind(val ar: String) { CIRCLE("دائرة"), SQUARE("مربع"), TRIANGLE("مثلث"), STAR("نجمة"), HEART("قلب"), RECT("مستطيل") }
@@ -68,6 +69,8 @@ data class Question(
     val skill: String,
     /** Optional sentence Maryam says after the right answer (e.g. the manners rule). */
     val after: String? = null,
+    /** An animal sound (assets/sounds/<id>.mp3) played after the question. */
+    val sound: String? = null,
 )
 
 /** Builds questions. Pure Kotlin (no Android), so it is covered by unit tests. */
@@ -105,6 +108,7 @@ class QuizEngine(private val age: AgeGroup, private val level: Int = 1, private 
         QuizKind.ODD_ONE_OUT -> oddOneOut()
         QuizKind.SHADOW -> shadow()
         QuizKind.PATTERN -> pattern()
+        QuizKind.ANIMAL_SOUND -> animalSound()
     }
 
     private fun itemOpt(i: Item) = Opt(i.id, img = i.img)
@@ -276,6 +280,12 @@ class QuizEngine(private val age: AgeGroup, private val level: Int = 1, private 
         val optsPool = (used + tokens.filter { it !in used }).distinctBy { it.id }
         val opts = (listOf(answer) + optsPool.filter { it.id != answer.id }.take(nOpts.coerceAtLeast(3) - 1)).shuffled(rnd)
         return Question("ماذا يأتي بعد؟", "ماذا يأتي بعد؟", "ar", Visual.Pattern(seq), opts, answer.id, "logic:pattern")
+    }
+
+    private fun animalSound(): Question {
+        val pool = animals.filter { it.id in Content.animalSounds }
+        val a = pool.random(rnd)
+        return Question("من صاحب هذا الصوت؟", "من صاحب هذا الصوت؟", "ar", Visual.None, pick(pool, a).map(::itemOpt), a.id, "item:${a.id}", sound = a.id)
     }
 
     private fun manners(): Question {

@@ -72,6 +72,8 @@ class MaryamMoodsTest {
             compose.runOnIdle { maryam.react(e) }
             showsOnly(e.mood)
             shot("m_${e.name}")
+            // newer Compose test clocks do not run timers by themselves: move time on, like a few seconds passing
+            compose.mainClock.advanceTimeBy(8_000)
             showsOnly(MaryamMood.EXPLAIN) // returns by itself
         }
 
@@ -79,6 +81,7 @@ class MaryamMoodsTest {
         compose.runOnIdle { maryam.react(MaryamEvent.Wrong) }
         showsOnly(MaryamMood.SAD)
         shot("m_Wrong")
+        compose.mainClock.advanceTimeBy(8_000)
         showsOnly(MaryamMood.THINKING)
         shot("m_Wrong_after")
         compose.runOnIdle { assertEquals(MaryamMood.THINKING, maryam.mood) }

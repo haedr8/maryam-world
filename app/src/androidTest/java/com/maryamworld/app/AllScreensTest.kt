@@ -101,13 +101,15 @@ class AllScreensTest {
             while (!exists("quiz_done") && guard++ < 15) {
                 waitTag("opt_ok", 10_000)
                 compose.onNodeWithTag("opt_ok").performScrollTo().performClick()
-                compose.waitUntil(6_000) { exists("quiz_done") || compose.onAllNodes(hasTestTag("opt_ok")).fetchSemanticsNodes().isNotEmpty() }
-                Thread.sleep(2_200)
+                // the test clock does not move by itself: let the praise and the pause pass
+                compose.mainClock.advanceTimeBy(4_000); compose.waitForIdle()
             }
             waitTag("quiz_done", 10_000)
+            compose.mainClock.advanceTimeBy(3_000); compose.waitForIdle()
             waitTag("quiz_auto_next", 10_000)
             shot("young_done")
-            // within a few seconds a new game is on screen, without pressing anything
+            // a few seconds later a new game is on screen, without pressing anything
+            repeat(8) { compose.mainClock.advanceTimeBy(1_000); compose.waitForIdle() }
             compose.waitUntil(20_000) { !exists("quiz_done") && exists("quiz_screen") }
             waitTag("opt_ok", 10_000)
             shot("young_next_game")

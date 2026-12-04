@@ -106,7 +106,8 @@ fun AppRoot(vm: AppViewModel, exit: () -> Unit) {
                         Screen.Kids -> KidsScreen(children) { vm.chooseChild(it.id) }
                         Screen.Map -> MapScreen(vm, child!!, wide, vm.needsWelcome(child.id),
                             onZone = { z -> vm.go(if (z.id == "stories") Screen.Stories else Screen.ZoneHome(z.id)) },
-                            onLocked = { z -> notice = "تحتاج ${z.starsNeeded} نجوم لفتح ${z.title}. اجمع النجوم من الألعاب!"; vm.speaker.say("اجمع ${z.starsNeeded} نجوم لنفتح ${z.title}") })
+                            onLocked = { z -> notice = "تحتاج ${z.starsNeeded} نجوم لفتح ${z.title}. اجمع النجوم من الألعاب!"; vm.speaker.say("اجمع ${z.starsNeeded} نجوم لنفتح ${z.title}") },
+                            onDaily = { vm.go(Screen.Quiz(com.maryamworld.app.games.QuizKind.DAILY)) })
                         is Screen.ZoneHome -> ZoneHomeScreen(vm, ZONES.first { it.id == st.zoneId }, child!!, onOpen = { vm.go(it) },
                             onLocked = { msg -> notice = msg; vm.speaker.say(msg) })
                         is Screen.BookGrid -> BookScreen(vm, Content.books.getValue(st.bookId)) { c, i -> vm.go(Screen.ItemPage(st.bookId, c, i)) }

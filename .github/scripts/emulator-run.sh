@@ -49,8 +49,17 @@ adb shell settings put system font_scale 1.3; shot_fresh 96_big_text; adb shell 
 adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1
 adb shell wm set-fix-to-user-rotation enabled > /dev/null 2>&1 || true
 adb shell wm user-rotation lock 1 > /dev/null 2>&1 || true
+adb shell cmd window user-rotation lock 1 > /dev/null 2>&1 || true
+adb shell content insert --uri content://settings/system --bind name:s:user_rotation --bind value:i:1 > /dev/null 2>&1 || true
+sleep 3
 shot_fresh 95_landscape
-adb shell wm user-rotation lock 0 > /dev/null 2>&1 || true; adb shell settings put system user_rotation 0
+# record whether the screen really turned (the picture must be wider than tall)
+python3 - "$OUT/shots/95_landscape.png" > "$OUT/landscape.txt" 2>&1 <<'PY' || true
+import struct,sys
+d=open(sys.argv[1],'rb').read(24); w,h=struct.unpack('>II',d[16:24])
+print(f"landscape: {'YES' if w>h else 'NO'} ({w}x{h})")
+PY
+adb shell wm user-rotation lock 0 > /dev/null 2>&1 || true; adb shell cmd window user-rotation lock 0 > /dev/null 2>&1 || true; adb shell settings put system user_rotation 0
 if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 29 ]; then adb shell cmd uimode night yes > /dev/null 2>&1; shot_fresh 94_dark_mode; adb shell cmd uimode night no > /dev/null 2>&1; fi
 adb logcat -d > "$OUT/logcat.txt" 2>&1 || true
 grep -E "FATAL EXCEPTION|ANR in" -A 25 "$OUT/logcat.txt" > "$OUT/crashes.txt" || true

@@ -29,6 +29,8 @@ enum class QuizKind(val title: String) {
     SHADOW("لمن هذا الظل؟"),
     PATTERN("ماذا يأتي بعد؟"),
     ANIMAL_SOUND("من صاحب هذا الصوت؟"),
+    /** A short mixed lesson chosen for the child: new items, reviews and easy wins. */
+    DAILY("العب مع مريم"),
 }
 
 enum class ShapeKind(val ar: String) { CIRCLE("دائرة"), SQUARE("مربع"), TRIANGLE("مثلث"), STAR("نجمة"), HEART("قلب"), RECT("مستطيل") }
@@ -74,9 +76,19 @@ data class Question(
 )
 
 /** Builds questions. Pure Kotlin (no Android), so it is covered by unit tests. */
-class QuizEngine(private val age: AgeGroup, private val level: Int = 1, private val rnd: Random = Random.Default) {
+class QuizEngine(
+    private val age: AgeGroup,
+    private val level: Int = 1,
+    private val rnd: Random = Random.Default,
+    stats: Map<String, SkillStat> = emptyMap(),
+    now: Long = 0L,
+) {
+    /** Chooses which item to ask (review / learning / mastered) from the child's own history. */
+    private val adaptive = Adaptive(stats, now, rnd)
+    /** -1/0/+1 choices for the kind being asked, from how well the child does in it. */
+    private var shift = 0
     val rounds = 5
-    private val nOpts get() = if (age == AgeGroup.A2_3) 2 else if (age == AgeGroup.A9_10) 4 else 3
+    private val nOpts get() = ((if (age == AgeGroup.A2_3) 2 else if (age == AgeGroup.A9_10) 4 else 3) + shift).coerceIn(2, 4)
     private var mannerIndex = rnd.nextInt(Content.manners.size)
 
     private fun <T> pick(pool: List<T>, answer: T, n: Int = nOpts): List<T> =
@@ -90,12 +102,64 @@ class QuizEngine(private val age: AgeGroup, private val level: Int = 1, private 
     private val recent = ArrayDeque<String>()
 
     fun next(kind: QuizKind): Question {
-        var q = make(kind)
+        val k = if (kind == QuizKind.DAILY) dailyKind() else kind
+        shift = adaptive.optionShift(prefixOf(k))
+        var q = make(k)
         var tries = 0
-        while ((q.say + "|" + q.answer) in recent && tries++ < 12) q = make(kind)
+        while ((q.say + "|" + q.answer) in recent && tries++ < 12) q = make(k)
         recent.addLast(q.say + "|" + q.answer)
         while (recent.size > 3) recent.removeFirst()
         return q
+    }
+
+    /** Kinds offered in the daily lesson for this age. */
+    fun dailyKinds(): List<QuizKind> {
+        val small = listOf(QuizKind.WHERE_ANIMAL, QuizKind.COLORS, QuizKind.SHAPES, QuizKind.COUNT, QuizKind.ANIMAL_SOUND, QuizKind.PICK_PICTURE)
+        val mid = small + listOf(QuizKind.PICK_AR_LETTER, QuizKind.LISTEN_AR_WORD, QuizKind.COMPARE, QuizKind.ODD_ONE_OUT, QuizKind.PATTERN, QuizKind.SHADOW, QuizKind.MANNERS)
+        val big = mid + listOf(QuizKind.MISSING_LETTER, QuizKind.ADD, QuizKind.SUB, QuizKind.LISTEN_EN_WORD, QuizKind.PICK_EN_LETTER, QuizKind.MATCH_NAME)
+        return when (age) {
+            AgeGroup.A2_3 -> small
+            AgeGroup.A4_5 -> mid
+            AgeGroup.A6_8 -> big
+            AgeGroup.A9_10 -> big + listOf(QuizKind.MULTIPLY, QuizKind.CAPITAL_SMALL)
+        }
+    }
+
+    private var lastDaily: QuizKind? = null
+
+    /** The daily lesson moves between kinds, and prefers a kind with items waiting for review. */
+    private fun dailyKind(): QuizKind {
+        val kinds = dailyKinds().filter { it != lastDaily }
+        val withReview = kinds.filter { k -> adaptive.dueReviews(reviewSkills(k)) > 0 }
+        val k = if (withReview.isNotEmpty() && rnd.nextInt(100) < 60) withReview.random(rnd) else kinds.random(rnd)
+        lastDaily = k
+        return k
+    }
+
+    private fun reviewSkills(k: QuizKind): List<String> = when (k) {
+        QuizKind.WHERE_ANIMAL, QuizKind.ANIMAL_SOUND -> animals.map { "item:${it.id}" }
+        QuizKind.PICK_PICTURE -> Content.home.all.map { "item:${it.id}" }
+        QuizKind.LISTEN_AR_WORD, QuizKind.MATCH_NAME -> words.map { "wordAr:${it.id}" }
+        QuizKind.LISTEN_EN_WORD -> words.map { "wordEn:${it.id}" }
+        QuizKind.PICK_AR_LETTER, QuizKind.MISSING_LETTER -> Content.arLetters.map { "ar:${it.char}" }
+        QuizKind.PICK_EN_LETTER -> Content.enLetters.map { "en:${it.char}" }
+        QuizKind.CAPITAL_SMALL -> Content.enLetters.map { "enCase:${it.char}" }
+        QuizKind.COLORS -> Content.plants.categories.first { it.id == "colors" }.items.map { "wordAr:${it.id}" }
+        QuizKind.SHAPES -> ShapeKind.entries.map { "shape:${it.name}" }
+        else -> emptyList()
+    }
+
+    private fun prefixOf(k: QuizKind): String = when (k) {
+        QuizKind.WHERE_ANIMAL, QuizKind.PICK_PICTURE, QuizKind.ANIMAL_SOUND -> "item:"
+        QuizKind.LISTEN_AR_WORD, QuizKind.COLORS, QuizKind.MATCH_NAME -> "wordAr:"
+        QuizKind.LISTEN_EN_WORD, QuizKind.LISTEN_EN_ANIMAL -> "wordEn:"
+        QuizKind.PICK_AR_LETTER, QuizKind.MISSING_LETTER -> "ar:"
+        QuizKind.PICK_EN_LETTER -> "en:"
+        QuizKind.CAPITAL_SMALL -> "enCase:"
+        QuizKind.SHAPES -> "shape:"
+        QuizKind.COUNT, QuizKind.ADD, QuizKind.SUB, QuizKind.COMPARE, QuizKind.MULTIPLY -> "math:"
+        QuizKind.MANNERS -> "manner:"
+        else -> "logic:"
     }
 
     private fun make(kind: QuizKind): Question = when (kind) {
@@ -121,12 +185,13 @@ class QuizEngine(private val age: AgeGroup, private val level: Int = 1, private 
         QuizKind.SHADOW -> shadow()
         QuizKind.PATTERN -> pattern()
         QuizKind.ANIMAL_SOUND -> animalSound()
+        QuizKind.DAILY -> make(dailyKind())
     }
 
     private fun itemOpt(i: Item) = Opt(i.id, img = i.img)
 
     private fun pictureQuestion(pool: List<Item>, prefix: String, definite: Boolean, skillPrefix: String, listenOnly: Boolean = false): Question {
-        val a = pool.random(rnd)
+        val a = adaptive.pick(pool) { "$skillPrefix:${it.id}" }
         val prompt = when {
             listenOnly -> "اسمع واختر الصورة الصحيحة"
             definite -> "أين ${a.ar}؟"
@@ -137,13 +202,13 @@ class QuizEngine(private val age: AgeGroup, private val level: Int = 1, private 
     }
 
     private fun listenEn(pool: List<Item>): Question {
-        val a = pool.random(rnd)
+        val a = adaptive.pick(pool) { "wordEn:${it.id}" }
         return Question("اسمع الكلمة بالإنجليزية واختر صورتها", a.en, "en", Visual.None, pick(pool, a).map(::itemOpt), a.id, "wordEn:${a.id}")
     }
 
     private fun matchName(): Question {
         val pool = animals + Content.plants.categories.first { it.id == "fruits" }.items
-        val a = pool.random(rnd)
+        val a = adaptive.pick(pool) { "wordAr:${it.id}" }
         val en = age >= AgeGroup.A6_8 && rnd.nextBoolean()
         val opts = pick(pool, a).map { Opt(it.id, text = if (en) it.en else it.ar, ltr = en) }
         return Question("ما اسم هذه الصورة؟", "ما اسم هذه الصورة؟", "ar", Visual.Pic(a.img), opts, a.id, if (en) "wordEn:${a.id}" else "wordAr:${a.id}")
@@ -151,7 +216,7 @@ class QuizEngine(private val age: AgeGroup, private val level: Int = 1, private 
 
     private fun pickLetter(ar: Boolean): Question {
         val pool = if (ar) Content.arLetters else Content.enLetters
-        val a = pool.random(rnd)
+        val a = adaptive.pick(pool) { (if (ar) "ar:" else "en:") + it.char }
         val opts = pick(pool, a).map { Opt(it.char, text = it.char, ltr = !ar) }
         return if (ar) Question("أين حرف ${a.name}؟", "أين حرف ${a.name}؟", "ar", Visual.None, opts, a.char, "ar:${a.char}")
         else Question("Where is the letter ${a.char}?", "Where is the letter ${a.char}?", "en", Visual.None, opts, a.char, "en:${a.char}")
@@ -160,7 +225,7 @@ class QuizEngine(private val age: AgeGroup, private val level: Int = 1, private 
     private fun missingLetter(): Question {
         val ar = age < AgeGroup.A9_10 || rnd.nextBoolean()
         val pool = if (ar) Content.arLetters else Content.enLetters
-        val a = pool.random(rnd)
+        val a = adaptive.pick(pool) { (if (ar) "ar:" else "en:") + it.char }
         val rest = if (ar) a.word.drop(1) else a.word.drop(1).lowercase()
         val shown = if (ar) "ـ$rest" else "_$rest"
         val opts = pick(pool, a).map { Opt(it.char, text = it.char, ltr = !ar) }
@@ -171,14 +236,14 @@ class QuizEngine(private val age: AgeGroup, private val level: Int = 1, private 
     }
 
     private fun capitalSmall(): Question {
-        val a = Content.enLetters.random(rnd)
+        val a = adaptive.pick(Content.enLetters) { "enCase:${it.char}" }
         val opts = pick(Content.enLetters, a).map { Opt(it.char, text = it.char.lowercase(), ltr = true) }
         return Question("ما الحرف الصغير للحرف ${a.char}؟", "${a.char}", "en", Visual.Big(a.char, ltr = true), opts, a.char, "enCase:${a.char}")
     }
 
     private fun colors(): Question {
         val pool = Content.plants.categories.first { it.id == "colors" }.items
-        val a = pool.random(rnd)
+        val a = adaptive.pick(pool) { "wordAr:${it.id}" }
         val en = age >= AgeGroup.A6_8 && rnd.nextBoolean()
         val opts = pick(pool, a).map { Opt(it.id, color = it.color) }
         val prompt = if (en) "Which one is ${a.en}?" else "أين اللون ال${a.ar}؟"
@@ -187,7 +252,7 @@ class QuizEngine(private val age: AgeGroup, private val level: Int = 1, private 
 
     private fun shapes(): Question {
         val pool = ShapeKind.entries.toList().let { if (age == AgeGroup.A2_3) it.take(4) else it }
-        val a = pool.random(rnd)
+        val a = adaptive.pick(pool) { "shape:${it.name}" }
         val opts = pick(pool, a).map { Opt(it.name, shape = it) }
         return Question("أين ال${a.ar}؟", "أين ال${a.ar}؟", "ar", Visual.None, opts, a.name, "shape:${a.name}")
     }
@@ -270,7 +335,7 @@ class QuizEngine(private val age: AgeGroup, private val level: Int = 1, private 
     private fun shadow(): Question {
         val pool = (animals + Content.plants.categories.first { it.id == "fruits" }.items + Content.home.categories.first { it.id == "street" }.items)
             .distinctBy { it.img }
-        val a = pool.random(rnd)
+        val a = adaptive.pick(pool) { "logic:shadow" }
         return Question("لمن هذا الظل؟", "لمن هذا الظل؟", "ar", Visual.Shadow(a.img), pick(pool, a).map(::itemOpt), a.id, "logic:shadow")
     }
 
@@ -296,7 +361,7 @@ class QuizEngine(private val age: AgeGroup, private val level: Int = 1, private 
 
     private fun animalSound(): Question {
         val pool = animals.filter { it.id in Content.animalSounds }
-        val a = pool.random(rnd)
+        val a = adaptive.pick(pool) { "item:${it.id}" }
         return Question("من صاحب هذا الصوت؟", "من صاحب هذا الصوت؟", "ar", Visual.None, pick(pool, a).map(::itemOpt), a.id, "item:${a.id}", sound = a.id)
     }
 

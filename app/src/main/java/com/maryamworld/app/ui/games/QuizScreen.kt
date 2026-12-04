@@ -47,6 +47,7 @@ import com.maryamworld.app.data.Child
 import com.maryamworld.app.games.Opt
 import com.maryamworld.app.games.QuizEngine
 import com.maryamworld.app.games.QuizKind
+import com.maryamworld.app.games.SkillStat
 import com.maryamworld.app.games.Visual
 import com.maryamworld.app.ui.common.ColorDot
 import com.maryamworld.app.ui.common.Pic
@@ -71,7 +72,11 @@ private val numberKinds = setOf(QuizKind.COUNT, QuizKind.ADD, QuizKind.SUB, Quiz
 @Composable
 fun QuizScreen(vm: AppViewModel, child: Child, kind: QuizKind, level: Int, onExit: () -> Unit) {
     var game by remember { mutableIntStateOf(0) }
-    val engine = remember(kind, level, child.age, game) { QuizEngine(child.age, level) }
+    // the child's own history decides which items come (reviews, new, easy wins) – read once per game
+    val engine = remember(kind, level, child.age, game) {
+        val stats = vm.progress.value.associate { it.skill to SkillStat(it.seen, it.correct, it.wrong, it.updatedAt) }
+        QuizEngine(child.age, level, kotlin.random.Random.Default, stats, System.currentTimeMillis())
+    }
     var round by remember(game) { mutableIntStateOf(0) }
     var q by remember(game) { mutableStateOf(engine.next(kind)) }
     var tries by remember(game) { mutableIntStateOf(0) }

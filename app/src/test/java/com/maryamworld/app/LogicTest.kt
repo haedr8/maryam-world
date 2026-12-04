@@ -13,6 +13,43 @@ import org.junit.Test
 import kotlin.random.Random
 
 class LogicTest {
+    /** A pretend child plays for 3 weeks: mistakes come back for review, then stop once they are fixed. */
+    @Test fun adaptiveReviewsMistakesThenMovesOn() {
+        val day = com.maryamworld.app.games.Adaptive.DAY
+        val items = (1..20).map { "item:a$it" }
+        val start = 1_000_000_000_000L
+        // the child keeps confusing a3 and a7
+        var stats = items.associateWith { com.maryamworld.app.games.SkillStat(3, 3, 0, start) }.toMutableMap()
+        stats["item:a3"] = com.maryamworld.app.games.SkillStat(3, 0, 3, start)
+        stats["item:a7"] = com.maryamworld.app.games.SkillStat(3, 1, 3, start)
+        val a = com.maryamworld.app.games.Adaptive(stats, start + day, Random(1))
+        val picks = (1..300).map { a.pick(items) { it } }
+        val reviewShare = picks.count { it == "item:a3" || it == "item:a7" } / 300.0
+        assertTrue("mistakes should come back often (got $reviewShare)", reviewShare > 0.25)
+        // after they are fixed (many right answers), they are asked like everything else
+        stats["item:a3"] = com.maryamworld.app.games.SkillStat(12, 10, 3, start)
+        stats["item:a7"] = com.maryamworld.app.games.SkillStat(12, 10, 3, start)
+        val b = com.maryamworld.app.games.Adaptive(stats, start + day, Random(1))
+        val later = (1..300).map { b.pick(items) { it } }.count { it == "item:a3" || it == "item:a7" } / 300.0
+        assertTrue("fixed items should not dominate (got $later)", later < 0.2)
+    }
+
+    @Test fun adaptiveChoicesFollowTheChild() {
+        val good = (1..10).associate { "item:x$it" to com.maryamworld.app.games.SkillStat(3, 3, 0, 0L) }
+        val weak = (1..10).associate { "item:x$it" to com.maryamworld.app.games.SkillStat(3, 1, 2, 0L) }
+        assertEquals(1, com.maryamworld.app.games.Adaptive(good, 0L, Random(1)).optionShift("item:"))
+        assertEquals(-1, com.maryamworld.app.games.Adaptive(weak, 0L, Random(1)).optionShift("item:"))
+        assertEquals(0, com.maryamworld.app.games.Adaptive(emptyMap(), 0L, Random(1)).optionShift("item:"))
+    }
+
+    @Test fun dailyLessonFitsTheAge() {
+        for (age in AgeGroup.entries) {
+            val e = QuizEngine(age, 1, Random(3))
+            repeat(40) { val q = e.next(QuizKind.DAILY); assertTrue(q.answer in q.options.map { it.id }) }
+        }
+        assertTrue(QuizKind.ADD !in QuizEngine(AgeGroup.A2_3).dailyKinds())
+    }
+
     /** The same question never comes twice in a row (and not within 3 questions when the pool allows it). */
     @Test fun questionsDoNotRepeatRightAway() {
         for (kind in listOf(QuizKind.WHERE_ANIMAL, QuizKind.PICK_AR_LETTER, QuizKind.COLORS, QuizKind.ADD, QuizKind.SHADOW)) {

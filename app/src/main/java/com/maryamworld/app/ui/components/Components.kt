@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.runtime.getValue
@@ -80,7 +81,7 @@ fun MaryamSays(text: String, mood: MaryamMood, modifier: Modifier = Modifier) {
 }
 
 /** A soft "squish" while pressed, so a small child feels the tap landed. Put it first in the chain. */
-fun Modifier.squish(src: androidx.compose.foundation.interaction.MutableInteractionSource): Modifier = androidx.compose.ui.composed {
+fun Modifier.squish(src: androidx.compose.foundation.interaction.MutableInteractionSource): Modifier = composed {
     val pressed by src.collectIsPressedAsState()
     val k by androidx.compose.animation.core.animateFloatAsState(if (pressed) .93f else 1f, label = "squish")
     graphicsLayer { scaleX = k; scaleY = k }

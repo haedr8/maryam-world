@@ -195,8 +195,8 @@ private fun ChildEditor(c: Child, count: Int, vm: AppViewModel, modifier: Modifi
             Text("✏️ ملف ${c.name}", style = MaterialTheme.typography.titleLarge)
             val focus = LocalFocusManager.current
             OutlinedTextField(
-                    shape = com.maryamworld.app.ui.components.FieldShape, colors = com.maryamworld.app.ui.components.fieldColors(),
-                name, { name = it.take(20) }, label = { Text("الاسم") }, singleLine = true,
+                value = name, onValueChange = { name = it.take(20) }, shape = com.maryamworld.app.ui.components.FieldShape, colors = com.maryamworld.app.ui.components.fieldColors(),
+                label = { Text("الاسم") }, singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
                 modifier = Modifier.fillMaxWidth().testTag("child_name"),

@@ -70,6 +70,8 @@ class AllScreensTest {
             val text = c.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text)?.joinToString(" ") { it.text }.orEmpty()
             val desc = c.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription)?.joinToString(" ").orEmpty()
             val label = c.getOrNull(androidx.compose.ui.semantics.SemanticsActions.OnClick)?.label.orEmpty()
+            // a switch draws small but Android already gives it a 48dp touch area
+            if (c.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Role) == androidx.compose.ui.semantics.Role.Switch) return@forEach
             // the button's real size (a button half-hidden at the screen edge is not "small")
             val w = n.size.width / d; val h = n.size.height / d
             if (n.size.width > 0 && n.size.height > 0 && (w < 47.5f || h < 47.5f)) lines += "$screen\tsmall\t$tag\t${w.toInt()}x${h.toInt()}dp\t${(text + desc).take(30)}"

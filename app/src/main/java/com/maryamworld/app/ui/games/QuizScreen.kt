@@ -179,7 +179,7 @@ private fun OptionCard(o: Opt, state: Int, hint: Boolean, wide: Boolean, number:
             .clip(RoundedCornerShape(24.dp))
             .background(bg)
             .then(if (hint) Modifier.border(4.dp, C.Mint, RoundedCornerShape(24.dp)) else Modifier)
-            .clickable(onClick = onClick)
+            .clickable(onClickLabel = optName(o).ifBlank { null }, onClick = onClick)
             .testTag(tag)
             .padding(10.dp),
         contentAlignment = Alignment.Center,
@@ -263,3 +263,6 @@ private fun ItemsRow(n: Int, img: String, fadeLast: Int, size: Int = 40) {
 /** The Arabic name of a picture, read aloud by TalkBack for children who use it. */
 private val picNames: Map<String, String> by lazy { com.maryamworld.app.content.Content.books.values.flatMap { it.all }.associate { it.img to it.ar } }
 private fun picName(img: String): String? = picNames[img]
+/** What TalkBack says for a choice: its text, picture name, colour or shape. */
+private fun optName(o: com.maryamworld.app.games.Opt): String =
+    o.text ?: o.img?.let(::picName) ?: picNames[o.id] ?: o.shape?.ar ?: com.maryamworld.app.content.Content.books.values.flatMap { it.all }.firstOrNull { it.id == o.id }?.ar ?: ""

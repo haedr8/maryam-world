@@ -216,7 +216,7 @@ fun DrawScreen(vm: AppViewModel, child: Child) {
         if (mode == 0) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             sizes.forEachIndexed { i, w ->
                 Box(
-                    Modifier.size(46.dp).clip(CircleShape).background(if (pen == i && !eraser) C.Mint else C.White).border(2.dp, Color(0x22000000), CircleShape)
+                    Modifier.size(48.dp).clip(CircleShape).background(if (pen == i && !eraser) C.Mint else C.White).border(2.dp, Color(0x22000000), CircleShape)
                         .clickable(onClickLabel = "حجم القلم ${i + 1}") { pen = i; eraser = false }.testTag("size_$i"),
                     contentAlignment = Alignment.Center,
                 ) { Box(Modifier.size((6 + i * 8).dp).clip(CircleShape).background(color)) }

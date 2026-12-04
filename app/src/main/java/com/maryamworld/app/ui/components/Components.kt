@@ -156,7 +156,7 @@ fun Card(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
 fun Chip(text: String, selected: Boolean, tag: String, onClick: () -> Unit) {
     Box(
         Modifier
-            .defaultMinSize(minHeight = 46.dp)
+            .defaultMinSize(minHeight = 48.dp)
             .clip(RoundedCornerShape(18.dp))
             .background(if (selected) C.Ink else C.White)
             .border(2.dp, if (selected) C.Ink else Color(0xFFEEE3D2), RoundedCornerShape(18.dp))

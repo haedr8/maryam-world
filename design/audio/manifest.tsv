@@ -432,6 +432,46 @@ story_iq_cat	story_iq_cat_3	ar	شربت البزونة الحليب ونامت �
 story_iq_cat	storyq_iq_cat_0	ar	منو لگت مريم يم الباب؟
 story_iq_cat	storyq_iq_cat_1	ar	شنو نطوا للبزونة؟
 story_iq_cat	story_end_iq_cat	ar	خلصت الحكاية! تعلّمنا الرحمة بالحيوانات
+reading_1	read_p_1	ar	اسمع المقطع واختر ما تسمع
+reading_1	read_p_2	ar	اقرأ الكلمة واختر صورتها
+reading_1	read_p_3	ar	اقرأ الجملة واختر صورتها
+reading_1	read_p_4	ar	اقرأ القصة مع مريم
+reading_1	read_s_01	ar	هٰذا أَسَدٌ كَبِيرٌ.
+reading_1	read_s_02	ar	القِطَّةُ تَشْرَبُ الحَلِيبَ.
+reading_1	read_s_03	ar	الشَّمْسُ ساطِعَةٌ.
+reading_1	read_s_04	ar	أَكَلَ عَلِيٌّ مَوْزَةً.
+reading_1	read_s_05	ar	الوَرْدَةُ حَمْراءُ.
+reading_1	read_s_06	ar	أَنا أَرْكَبُ الدَّرّاجَةَ.
+reading_1	read_s_07	ar	السَّمَكَةُ تَسْبَحُ في الماءِ.
+reading_1	read_s_08	ar	لَعِبْتُ بِالكُرَةِ.
+reading_1	read_s_09	ar	البَطَّةُ صَفْراءُ.
+reading_1	read_s_10	ar	فَتَحَ أَبي البابَ.
+reading_1	read_s_11	ar	الطّائِرَةُ في السَّماءِ.
+reading_1	read_s_12	ar	أُحِبُّ أُمّي.
+reading_1	read_s_13	ar	التُّفّاحَةُ لَذِيذَةٌ.
+reading_1	read_s_14	ar	القَمَرُ يَلْمَعُ في اللَّيْلِ.
+reading_1	read_s_15	ar	نامَ الطِّفْلُ في السَّرِيرِ.
+reading_1	read_s_16	ar	أَكْتُبُ بِالقَلَمِ.
+reading_2	read_t_cat_0	ar	هٰذِهِ مَرْيَمُ.
+reading_2	read_t_cat_1	ar	عِنْدَ مَرْيَمَ قِطَّةٌ صَغِيرَةٌ.
+reading_2	read_t_cat_2	ar	القِطَّةُ تُحِبُّ الحَلِيبَ.
+reading_2	read_t_cat_3	ar	مَرْيَمُ تُحِبُّ قِطَّتَها.
+reading_2	read_t_rain_0	ar	طَلَعَتِ الشَّمْسُ.
+reading_2	read_t_rain_1	ar	جاءَتْ غَيْمَةٌ.
+reading_2	read_t_rain_2	ar	نَزَلَ المَطَرُ.
+reading_2	read_t_rain_3	ar	فَرِحَتِ الوَرْدَةُ.
+reading_2	read_t_ball_0	ar	عِنْدي كُرَةٌ حَمْراءُ.
+reading_2	read_t_ball_1	ar	رَمَيْتُ الكُرَةَ عالِياً.
+reading_2	read_t_ball_2	ar	رَكَضَ الكَلْبُ إِلى الكُرَةِ.
+reading_2	read_t_ball_3	ar	لَعِبْنا مَعاً.
+reading_2	read_t_garden_0	ar	ذَهَبْنا إِلى الحَدِيقَةِ.
+reading_2	read_t_garden_1	ar	رَأَيْنا فَراشَةً جَمِيلَةً.
+reading_2	read_t_garden_2	ar	شَمَمْنا الوَرْدَ.
+reading_2	read_t_garden_3	ar	أَكَلْنا تُفّاحاً.
+reading_2	read_t_morning_0	ar	اسْتَيْقَظَ عَلِيٌّ.
+reading_2	read_t_morning_1	ar	غَسَلَ يَدَيْهِ.
+reading_2	read_t_morning_2	ar	أَكَلَ خُبْزاً وَبَيْضاً.
+reading_2	read_t_morning_3	ar	شَرِبَ الحَلِيبَ.
 pieces_ar_1	p_where	ar	أين
 pieces_ar_1	p_pick_picture	ar	اختر صورة
 pieces_ar_1	p_where_letter	ar	أين حرف

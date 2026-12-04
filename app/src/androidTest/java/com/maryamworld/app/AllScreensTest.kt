@@ -156,6 +156,39 @@ class AllScreensTest {
         }
     }
 
+    /** The reading path from start to end: syllables, words, sentences, then a little story. */
+    @Test fun readingPath() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitTag("setup_name", 30_000)
+            compose.onNodeWithTag("setup_pin").performScrollTo().performTextInput("1234")
+            compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
+            compose.onNodeWithTag("setup_start").performScrollTo().performClick()
+            waitTag("map", 30_000)
+            compose.onNodeWithTag("zone_letters").performScrollTo().performClick()
+            waitTag("zone_home")
+            compose.onNodeWithTag("zone_home").performScrollToNode(hasTestTag("act_reading"))
+            compose.onNodeWithTag("act_reading").performClick()
+            waitTag("reading_path"); shot("read_path")
+            compose.onNodeWithTag("read_level_0").performScrollTo().performClick()
+            for (level in 0..2) {
+                var guard = 0
+                while (!exists("read_next_level") && guard++ < 12) {
+                    waitTag("read_right", 10_000)
+                    if (guard == 1) shot("read_level_$level")
+                    compose.onNodeWithTag("read_right").performScrollTo().performClick()
+                    compose.mainClock.advanceTimeBy(2_000); compose.waitForIdle()
+                }
+                waitTag("read_next_level", 10_000)
+                compose.onNodeWithTag("read_next_level").performScrollTo().performClick()
+            }
+            waitTag("tale_cat"); shot("read_tales")
+            compose.onNodeWithTag("tale_cat").performScrollTo().performClick()
+            waitTag("tale_text"); shot("read_tale_page")
+            repeat(4) { compose.onNodeWithTag("tale_next").performScrollTo().performClick(); compose.waitForIdle() }
+            waitTag("tale_more"); shot("read_tale_done")
+        }
+    }
+
     /** After some play Maryam asks for a movement break, then the child goes where they wanted. */
     @Test fun movementBreak() {
         Settings(ctx).breaksOn = true

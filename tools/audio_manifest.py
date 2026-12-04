@@ -48,6 +48,10 @@ for sid, title, pages, qs, lesson, iraqi in stories:
     if sid not in ("moon", "star"): ent.append((f"story_end_{sid}", "ar", f"{'خلصت الحكاية' if iraqi else 'انتهت القصة'}! تعلّمنا {lesson}"))
     chunked(f"story_{sid}", ent, 20)
 
+# the reading path (content/Reading.kt): prompts, sentences and little stories, all with harakat
+reading = re.findall(r'Line\("(read_\w+)", "\w*", "([^"]+)"\)', open(SRC + "Reading.kt", encoding="utf-8").read())
+chunked("reading", [(k, "ar", t) for k, t in reading], 20)
+
 # sentence pieces the app joins (questions, sums, letter names...). Added last: existing recordings win.
 chunked("pieces_ar", [(k, l, t) for k, l, t in parts if l == "ar"], 25)
 chunked("pieces_en", [(k, l, t) for k, l, t in parts if l == "en"], 25)

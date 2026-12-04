@@ -53,6 +53,7 @@ fun doneSkillOf(a: Activity): String = when (val s = a.screen) {
     Screen.SpotDiff -> "lesson:SPOTDIFF"
     Screen.MovingLetters -> "lesson:MOVING_LETTERS"
     Screen.Draw -> "lesson:DRAW"
+    Screen.Reading -> "lesson:READ_4"
     is Screen.TapOrder -> if (s.numbers) "lesson:ORDER_NUMBERS" else "lesson:SPELL"
     is Screen.Drag -> "help:${s.taskId}"
     else -> "lesson:${a.id}"
@@ -88,6 +89,7 @@ fun activitiesFor(zone: Zone, child: Child, progress: List<Progress>, unlockAll:
         )
         "letters" -> listOfNotNull(
             Activity("ar", "الحروف العربية", "أ ب ت … مع الكتابة بالإصبع", "envelope", Screen.Letters("ar")),
+            if (!small) Activity("reading", "طريق القراءة", "مقاطع ← كلمات ← جمل ← قصص أقرأها", "books", Screen.Reading) else null,
             if (!small) Activity("en", "English Letters", "A B C … Capital & small", "apple", Screen.Letters("en")) else null,
             quiz(QuizKind.PICK_AR_LETTER, "pencil", "اسمع واختر الحرف"),
             quiz(QuizKind.LETTER_SOUND, "bird", "بَ تَ ثَ … اسمع الصوت"),

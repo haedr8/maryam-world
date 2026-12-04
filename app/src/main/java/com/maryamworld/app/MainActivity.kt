@@ -123,6 +123,7 @@ fun AppRoot(vm: AppViewModel, exit: () -> Unit) {
                         is Screen.Quiz -> QuizScreen(vm, child!!, st.kind, st.level) { vm.back() }
                         Screen.Memory -> MemoryGame(vm, child!!) { vm.back() }
                         Screen.Draw -> com.maryamworld.app.ui.games.DrawScreen(vm, child!!)
+                        Screen.Reading -> com.maryamworld.app.ui.games.ReadingScreen(vm, child!!)
                         Screen.Album -> com.maryamworld.app.ui.screens.AlbumScreen(vm, child!!)
                         Screen.SpotDiff -> SpotDifferenceGame(vm, child!!) { vm.back() }
                         is Screen.TapOrder -> TapOrderGame(vm, child!!, st.numbers) { vm.back() }
@@ -156,6 +157,7 @@ fun titleOf(s: Screen): String = when (s) {
     is Screen.Quiz -> s.kind.title
     Screen.Memory -> "لعبة الذاكرة"
     Screen.Draw -> "ارسم ولوّن"
+    Screen.Reading -> "طريق القراءة"
     Screen.Album -> "ألبوم الملصقات"
     Screen.SpotDiff -> "اكتشف الاختلاف"
     is Screen.TapOrder -> if (s.numbers) "رتّب الأرقام" else "رتّب الحروف"

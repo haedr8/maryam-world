@@ -43,6 +43,7 @@ sealed interface Screen {
     data class Quiz(val kind: QuizKind, val level: Int = 1) : Screen
     data object Memory : Screen
     data object Draw : Screen
+    data object Reading : Screen
     data object Album : Screen
     data object SpotDiff : Screen
     data class TapOrder(val numbers: Boolean) : Screen

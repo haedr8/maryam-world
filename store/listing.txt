@@ -12,16 +12,18 @@
 الوصف الكامل:
 عالم مريم التعليمي تطبيق ممتع وآمن للأطفال من سنتين إلى 10 سنوات، تقوده مريم: بنت صغيرة لطيفة ترافق طفلك، تشجّعه وتفرح معه في كل خطوة.
 
-🦁 حديقة الحيوانات: 22 حيواناً بالصور والأصوات، أين الحيوان؟، اسمع بالإنجليزية، ولعبة الذاكرة.
+🦁 حديقة الحيوانات: 31 حيواناً بالصور والأصوات، أين الحيوان؟، اسمع بالإنجليزية، ولعبة الذاكرة.
 🔤 مدينة الحروف: 28 حرفاً عربياً و26 حرفاً إنجليزياً، مع الكتابة بالإصبع، وأصوات الحروف بالحركات (بَ بِ بُ)، والحرف الناقص، ورتّب الحروف.
 🔢 مدينة الأرقام: الأرقام من 1 إلى 20، العدّ، الجمع والطرح بثلاثة مستويات، أكبر وأصغر.
-🏠 بيت العائلة: 50 شيئاً من البيت والمطبخ والمدرسة والشارع وجسم الإنسان.
-🌻 حديقة النباتات: الفواكه والخضروات والزهور والألوان والأشكال.
+🏠 بيت العائلة: 78 شيئاً من البيت والمطبخ وغرفة النوم والحمام والمدرسة والشارع والحديقة وجسم الإنسان.
+🌻 حديقة النباتات: الفواكه والخضروات والزهور و16 لوناً والأشكال.
 💬 مدينة الكلمات: اسمع واختر بالعربي والإنجليزي، وطابق الصورة مع اسمها.
 🤲 بيت الأخلاق: الكلمات الجميلة (بسم الله، الحمد لله، شكراً، من فضلك…) و13 موقفاً يومياً يختار فيها الطفل التصرف الصحيح.
 🎮 عالم الألعاب: 16 لعبة تعليمية، منها «اكتشف الاختلاف».
 🧸 بيت ماما وبابا: مهام ترتيب بسيطة بالسحب، يساعد فيها الطفل ماما.
 📚 مكتبة الحكايات: قصص مصوّرة بصوت جميل، تعلّم الصدق والنظافة والتعاون ومساعدة الأهل، وحكايات بلهجتنا العراقية، وحكايات هادئة قبل النوم تُسمع والشاشة مطفأة.
+📖 طريق القراءة: من المقاطع إلى الكلمات ثم الجمل ثم قصص قصيرة مشكّلة، بصوت واضح.
+🎨 الرسم والتلوين: رسم حر بأقلام كثيرة (رصاص، ماركر، شمع، بخاخ، قوس قزح) ودرجات للألوان وحجم القلم، و10 صور للتلوين.
 ▶ العب مع مريم: درس يومي ذكي يختار ما يناسب عمر طفلك ويراجع معه ما أخطأ فيه.
 
 👨‍👩‍👧 لوحة ولي الأمر (محمية برمز سري):
@@ -50,14 +52,16 @@ Learn letters, numbers, manners & stories with Maryam – Arabic/English, offlin
 Full description:
 Maryam World is a fun, safe learning app for children aged 2 to 10, guided by Maryam – a sweet little girl who cheers your child on at every step.
 
-🦁 Animal Garden: 22 animals with pictures and voices, "Where is the animal?", listen in English, and a memory game.
+🦁 Animal Garden: 31 animals with pictures and voices, "Where is the animal?", listen in English, and a memory game.
 🔤 Letters Town: 28 Arabic letters and 26 English letters, finger tracing, missing letter and spelling games.
 🔢 Numbers Town: numbers 1–20, counting, addition and subtraction in three levels, bigger and smaller.
-🏠 Family House: 50 everyday things from the home, kitchen, school, street and body.
-🌻 Plant Garden: fruits, vegetables, flowers, colours and shapes.
+🏠 Family House: 78 everyday things from the home, kitchen, bedroom, bathroom, school, street, park and body.
+🌻 Plant Garden: fruits, vegetables, flowers, 16 colours and shapes.
 💬 Words Town: listen and choose in Arabic and English, match the picture to its name.
 🤲 Manners House: kind words (Bismillah, Alhamdulillah, thank you, please…) and 13 everyday situations where the child picks the right thing to do.
 🎮 Games World: 16 learning games, including Spot the Difference.
+📖 Reading Path: syllables, then words, sentences and short fully-voweled stories, read aloud clearly.
+🎨 Draw & Colour: free drawing with many pens (pencil, marker, crayon, spray, rainbow), shades and pen size, and 10 pictures to colour.
 🧸 Mum & Dad's House: simple, safe tidy-up tasks by drag and drop.
 📚 Story Library: illustrated, narrated stories about honesty, cleanliness, teamwork and helping family, plus calm bedtime stories.
 

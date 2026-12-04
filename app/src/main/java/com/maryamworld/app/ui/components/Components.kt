@@ -25,9 +25,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -54,7 +55,7 @@ fun MaryamFace(size: Dp, modifier: Modifier = Modifier) {
         contentScale = ContentScale.Crop,
         modifier = modifier
             .size(size)
-            .shadow(6.dp, CircleShape)
+            .soft(CircleShape)
             .clip(CircleShape)
             .border(4.dp, C.White, CircleShape),
     )
@@ -72,7 +73,7 @@ fun MaryamSays(text: String, mood: MaryamMood, modifier: Modifier = Modifier) {
             modifier = Modifier
                 .weight(1f)
                 .padding(bottom = 18.dp)
-                .shadow(3.dp, RoundedCornerShape(22.dp))
+                .soft(RoundedCornerShape(22.dp))
                 .background(C.White, RoundedCornerShape(22.dp))
                 .padding(horizontal = 16.dp, vertical = 12.dp)
                 .testTag("maryam_text"),
@@ -103,7 +104,6 @@ fun BigButton(
         modifier
             .squish(src)
             .defaultMinSize(minHeight = 58.dp)
-            .shadow(if (enabled) 5.dp else 0.dp, RoundedCornerShape(24.dp))
             .clip(RoundedCornerShape(24.dp))
             .background(if (enabled) color else color.copy(alpha = .4f))
             .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, enabled = enabled) { com.maryamworld.app.Sfx.play(com.maryamworld.app.Sfx.S.TAP); onClick() }
@@ -123,7 +123,7 @@ fun RoundIcon(symbol: String, label: String, tag: String, onClick: () -> Unit) {
         Modifier
             .squish(src)
             .size(50.dp)
-            .shadow(3.dp, RoundedCornerShape(18.dp))
+            .soft(RoundedCornerShape(18.dp))
             .clip(RoundedCornerShape(18.dp))
             .background(C.White)
             .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, onClick = onClick)
@@ -151,7 +151,7 @@ fun TopBar(title: String, stars: Int?, onBack: (() -> Unit)?, onParent: (() -> U
         if (onBack != null) RoundIcon("➜", "رجوع", "back", onBack) else Spacer(Modifier.width(50.dp))
         if (onHome != null) RoundIcon("🏠", "الخريطة", "home", onHome)
         Text(
-            title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center, color = if (dark) C.White else C.Ink,
+            title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center, color = if (dark) C.White else C.Head,
             maxLines = 1, modifier = Modifier.weight(1f),
         )
         if (stars != null) StarBadge(stars)
@@ -163,7 +163,7 @@ fun TopBar(title: String, stars: Int?, onBack: (() -> Unit)?, onParent: (() -> U
 @Composable
 fun Card(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Box(
-        modifier.shadow(4.dp, RoundedCornerShape(26.dp)).background(C.White, RoundedCornerShape(26.dp)).padding(16.dp),
+        modifier.soft(RoundedCornerShape(26.dp)).background(C.White, RoundedCornerShape(26.dp)).padding(16.dp),
     ) { content() }
 }
 
@@ -175,10 +175,10 @@ fun Chip(text: String, selected: Boolean, tag: String, onClick: () -> Unit) {
         Modifier
             .squish(src)
             .defaultMinSize(minHeight = 48.dp)
-            .then(if (selected) Modifier.shadow(3.dp, RoundedCornerShape(18.dp)) else Modifier)
+            .then(if (selected) Modifier.soft(RoundedCornerShape(18.dp)) else Modifier)
             .clip(RoundedCornerShape(18.dp))
-            .background(if (selected) C.Blue else C.White)
-            .border(2.dp, if (selected) C.Blue else Color(0xFFEEE3D2), RoundedCornerShape(18.dp))
+            .background(if (selected) C.Plum else C.White)
+            .border(2.dp, if (selected) C.Plum else C.Line, RoundedCornerShape(18.dp))
             .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, onClick = onClick)
             .testTag(tag)
             .padding(horizontal = 14.dp, vertical = 8.dp),
@@ -190,7 +190,17 @@ fun Chip(text: String, selected: Boolean, tag: String, onClick: () -> Unit) {
 val FieldShape = RoundedCornerShape(18.dp)
 @Composable
 fun fieldColors() = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
-    focusedBorderColor = C.Blue, unfocusedBorderColor = Color(0xFFD9D2E6),
+    focusedBorderColor = C.Plum, unfocusedBorderColor = C.Line,
     focusedContainerColor = C.White, unfocusedContainerColor = C.White,
-    cursorColor = C.Blue, focusedLabelColor = C.Blue,
+    cursorColor = C.Plum, focusedLabelColor = C.Plum,
 )
+
+/**
+ * The calm style's card edge: a thin soft outline drawn over the card (instead of a heavy shadow).
+ * Put it where the shadow used to be, before clip/background.
+ */
+fun Modifier.soft(shape: androidx.compose.ui.graphics.Shape, on: Boolean = true): Modifier = if (!on) this else
+    this.drawWithContent {
+        drawContent()
+        drawOutline(shape.createOutline(size, layoutDirection, this), C.Line, style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()))
+    }

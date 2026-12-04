@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import com.maryamworld.app.R
 
-/** Colours taken from Maryam: blue bow, denim dress, warm skin, star yellow. */
+/** Colours taken from Maryam (blue bow, star yellow), in the calm and soft style: pastel, thin outlines, no heavy shadows. */
 object C {
     val Blue = Color(0xFF3F7FE0)      // Maryam's bow – main colour
     val Denim = Color(0xFF4C78C9)
@@ -26,9 +26,11 @@ object C {
     val Mint = Color(0xFF3CC6A8)      // correct answers
     val Plum = Color(0xFF8E7CDB)      // stories & bedtime
     val Peach = Color(0xFFFFB074)     // gentle "try again" (never red)
-    val Cream = Color(0xFFFFF8EC)
-    val Ink = Color(0xFF3D3B5C)
-    val Soft = Color(0xFF7A7896)
+    val Cream = Color(0xFFF6F4FB)     // calm lavender-white background
+    val Ink = Color(0xFF4A4867)
+    val Soft = Color(0xFF9896B0)
+    val Line = Color(0xFFE7E3F3)      // thin soft outline instead of heavy shadows
+    val Head = Color(0xFF6B5BC4)      // titles
     val White = Color.White
 }
 

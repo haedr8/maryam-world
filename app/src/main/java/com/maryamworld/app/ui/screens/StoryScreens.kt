@@ -1,6 +1,7 @@
 package com.maryamworld.app.ui.screens
 
 import androidx.compose.foundation.background
+import com.maryamworld.app.ui.components.soft
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,7 +29,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
@@ -85,7 +85,7 @@ fun StoriesScreen(vm: AppViewModel, onStory: (String) -> Unit) {
 @Composable
 private fun StoryTile(s: Content.Story, done: Boolean, night: Boolean, onClick: () -> Unit) {
     Column(
-        Modifier.width(150.dp).shadow(4.dp, RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp)).background(if (night) NightCard else C.White)
+        Modifier.width(150.dp).soft(RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp)).background(if (night) NightCard else C.White)
             .clickable(onClick = onClick).testTag("story_${s.id}").padding(10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

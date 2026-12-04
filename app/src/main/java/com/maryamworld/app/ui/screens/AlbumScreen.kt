@@ -1,6 +1,7 @@
 package com.maryamworld.app.ui.screens
 
 import androidx.compose.foundation.background
+import com.maryamworld.app.ui.components.soft
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,7 +22,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.testTag
@@ -72,7 +72,7 @@ fun AlbumScreen(vm: AppViewModel, child: Child) {
                 val open = i < got
                 val name = names[id] ?: ""
                 Column(
-                    Modifier.width(96.dp).shadow(if (open) 4.dp else 0.dp, RoundedCornerShape(18.dp)).clip(RoundedCornerShape(18.dp))
+                    Modifier.width(96.dp).soft(RoundedCornerShape(18.dp), open).clip(RoundedCornerShape(18.dp))
                         .background(if (open) C.White else Color(0xFFEDE9F5))
                         .clickable(onClickLabel = if (open) name else "مقفل") { if (open) vm.speaker.say(name) }
                         .padding(8.dp).testTag("sticker_$id"),

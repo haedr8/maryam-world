@@ -1,6 +1,7 @@
 package com.maryamworld.app.ui.screens
 
 import android.graphics.Bitmap
+import com.maryamworld.app.ui.components.soft
 import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.Rect
@@ -40,7 +41,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -86,7 +86,7 @@ fun itemSkill(i: Item) = "item:${i.id}"
 @Composable
 private fun ItemTile(i: Item, done: Boolean, tag: String, onClick: () -> Unit) {
     Column(
-        Modifier.width(104.dp).shadow(4.dp, RoundedCornerShape(24.dp)).clip(RoundedCornerShape(24.dp)).background(C.White)
+        Modifier.width(104.dp).soft(RoundedCornerShape(24.dp)).clip(RoundedCornerShape(24.dp)).background(C.White)
             .clickable(onClick = onClick).testTag(tag).padding(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -139,7 +139,7 @@ fun ItemScreen(vm: AppViewModel, child: Child, book: Book, catIndex: Int, index:
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         MaryamSays(if (firstTime) "شيء جديد! هذا ${it.ar}" else "هذا ${it.ar}، هل تتذكره؟", maryam.mood)
-        Box(Modifier.shadow(6.dp, RoundedCornerShape(30.dp)).clip(RoundedCornerShape(30.dp)).background(C.White).padding(20.dp)) {
+        Box(Modifier.soft(RoundedCornerShape(30.dp)).clip(RoundedCornerShape(30.dp)).background(C.White).padding(20.dp)) {
             if (it.color != null) ColorDot(it.color, 160.dp) else Pic(it.img, 180.dp, description = it.ar)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -181,7 +181,7 @@ fun LettersScreen(vm: AppViewModel, lang: String, onLetter: (Int) -> Unit) {
                 list.forEachIndexed { i, l ->
                     val p = progress.firstOrNull { it.skill == letterSkill(lang, l.char) }
                     Box(
-                        Modifier.size(78.dp).shadow(4.dp, RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp))
+                        Modifier.size(78.dp).soft(RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp))
                             .background(if (Mastery.mastered(p)) C.Mint.copy(alpha = .25f) else C.White)
                             .clickable { onLetter(i) }.testTag("letter_$i"),
                         contentAlignment = Alignment.Center,
@@ -247,7 +247,7 @@ private fun LetterSounds(vm: AppViewModel, index: Int) {
         Content.Haraka.entries.forEach { h ->
             val syl = Content.syllable(index, h)
             Column(
-                Modifier.shadow(3.dp, RoundedCornerShape(20.dp)).clip(RoundedCornerShape(20.dp)).background(C.White)
+                Modifier.soft(RoundedCornerShape(20.dp)).clip(RoundedCornerShape(20.dp)).background(C.White)
                     .clickable(onClickLabel = "اسمع ${h.ar}") { vm.speaker.say(syl, "ar") }
                     .padding(horizontal = 18.dp, vertical = 8.dp).testTag("haraka_${h.code}")
                     .semantics { contentDescription = "${l.name} ${h.ar}" },
@@ -284,7 +284,7 @@ private fun Tracer(ch: String, result: Boolean?, onResult: (Boolean) -> Unit, on
 
     Box(Modifier.widthIn(max = 360.dp).fillMaxWidth().aspectRatio(1f)) {
         Canvas(
-            Modifier.fillMaxSize().shadow(5.dp, RoundedCornerShape(28.dp)).clip(RoundedCornerShape(28.dp)).background(C.White)
+            Modifier.fillMaxSize().soft(RoundedCornerShape(28.dp)).clip(RoundedCornerShape(28.dp)).background(C.White)
                 .testTag("trace_pad")
                 .pointerInput(ch) {
                     detectDragGestures(
@@ -379,7 +379,7 @@ fun NumbersScreen(vm: AppViewModel, child: Child) {
     ) {
         MaryamSays("اضغط على رقم لتسمعه وتعدّه!", MaryamEvent.Explaining.mood)
         Column(
-            Modifier.fillMaxWidth().shadow(5.dp, RoundedCornerShape(28.dp)).clip(RoundedCornerShape(28.dp)).background(C.White).padding(14.dp),
+            Modifier.fillMaxWidth().soft(RoundedCornerShape(28.dp)).clip(RoundedCornerShape(28.dp)).background(C.White).padding(14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text("${arDigits("$sel")}  =  $sel", fontSize = 56.sp, fontWeight = FontWeight.Bold, color = C.Blue, modifier = Modifier.testTag("num_big"))
@@ -396,7 +396,7 @@ fun NumbersScreen(vm: AppViewModel, child: Child) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             (1..max).forEach { n ->
                 Column(
-                    Modifier.size(72.dp).shadow(3.dp, RoundedCornerShape(20.dp)).clip(RoundedCornerShape(20.dp))
+                    Modifier.size(72.dp).soft(RoundedCornerShape(20.dp)).clip(RoundedCornerShape(20.dp))
                         .background(if (n == sel) C.Sun else C.White).clickable { sel = n }.testTag("num_$n"),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
                 ) {

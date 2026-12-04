@@ -1,6 +1,7 @@
 package com.maryamworld.app.ui.screens
 
 import androidx.compose.foundation.Image
+import com.maryamworld.app.ui.components.soft
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -26,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.maryamworld.app.ui.components.squish
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
@@ -67,13 +67,13 @@ fun MapScreen(vm: AppViewModel, child: Child, wide: Boolean, welcome: Boolean, o
         // today's short lesson, chosen for this child (new things, reviews of mistakes, easy wins)
         item(span = { GridItemSpan(cols) }) {
             com.maryamworld.app.ui.components.BigButton(
-                "▶  العب مع مريم", Modifier.fillMaxWidth().padding(bottom = 6.dp), color = C.Coral, tag = "daily",
+                "▶  العب مع مريم", Modifier.fillMaxWidth().padding(bottom = 6.dp), color = C.Plum, tag = "daily",
             ) { onDaily() }
         }
         // the sticker album (bought with stars) and the drawing board, always open
         item(span = { GridItemSpan(cols) }) {
             androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
-                com.maryamworld.app.ui.components.BigButton("📒 ملصقاتي", Modifier.weight(1f), color = C.Sun, tag = "album_open") { onAlbum() }
+                com.maryamworld.app.ui.components.BigButton("📒 ملصقاتي", Modifier.weight(1f), color = C.Peach, tag = "album_open") { onAlbum() }
                 com.maryamworld.app.ui.components.BigButton("🎨 ارسم", Modifier.weight(1f), color = C.Mint, tag = "draw_open") { onDraw() }
             }
         }
@@ -96,9 +96,9 @@ private fun ZoneCard(z: Zone, open: Boolean, modifier: Modifier, onClick: () -> 
         modifier
             .squish(src)
             .widthIn(max = 520.dp)
-            .shadow(6.dp, RoundedCornerShape(28.dp))
+            .soft(RoundedCornerShape(28.dp))
             .clip(RoundedCornerShape(28.dp))
-            .background(if (open) C.White else Color(0xFFF2EEE8))
+            .background(if (open) z.tint else Color(0xFFF2EEE8))
             .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, onClick = onClick)
             .testTag("zone_${z.id}")
             .padding(10.dp),

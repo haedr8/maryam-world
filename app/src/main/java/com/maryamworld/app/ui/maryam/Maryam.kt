@@ -20,6 +20,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
@@ -132,11 +133,20 @@ fun MaryamCharacter(mood: MaryamMood, height: Dp, modifier: Modifier = Modifier)
         label = "maryam",
         modifier = modifier,
     ) { m ->
+        // Maryam breathes gently while she waits, so she feels alive (her drawing itself never changes)
+        val t = androidx.compose.animation.core.rememberInfiniteTransition(label = "breath")
+        val k by t.animateFloat(
+            1f, 1.022f,
+            androidx.compose.animation.core.infiniteRepeatable(tween(1700, easing = androidx.compose.animation.core.FastOutSlowInEasing), androidx.compose.animation.core.RepeatMode.Reverse),
+            label = "k",
+        )
         Box(contentAlignment = Alignment.BottomCenter) {
             Image(
                 painter = painterResource(m.res),
                 contentDescription = m.label,
-                modifier = Modifier.height(height).width(height * 340f / 430f).testTag("maryam_img"),
+                modifier = Modifier.height(height).width(height * 340f / 430f)
+                    .graphicsLayer { scaleY = k; scaleX = 2f - k * .5f - .5f; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(.5f, 1f) }
+                    .testTag("maryam_img"),
             )
         }
     }

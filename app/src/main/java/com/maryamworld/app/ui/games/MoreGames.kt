@@ -1,6 +1,7 @@
 package com.maryamworld.app.ui.games
 
 import androidx.compose.animation.core.RepeatMode
+import com.maryamworld.app.ui.components.soft
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
@@ -45,7 +46,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -120,7 +120,7 @@ fun MemoryGame(vm: AppViewModel, child: Child, onExit: () -> Unit) {
             cards.forEachIndexed { i, a ->
                 val up = i in open || a.id in found
                 Box(
-                    Modifier.width(96.dp).aspectRatio(.8f).shadow(4.dp, RoundedCornerShape(20.dp)).clip(RoundedCornerShape(20.dp))
+                    Modifier.width(96.dp).aspectRatio(.8f).soft(RoundedCornerShape(20.dp)).clip(RoundedCornerShape(20.dp))
                         .background(if (a.id in found) C.Mint.copy(alpha = .25f) else if (up) C.White else C.Plum)
                         .clickable(enabled = !up && !busy) {
                             open.add(i); com.maryamworld.app.Sfx.play(com.maryamworld.app.Sfx.S.FLIP); vm.speaker.say(a.ar, key = a.id)
@@ -192,7 +192,7 @@ fun TapOrderGame(vm: AppViewModel, child: Child, numbers: Boolean, onExit: () ->
                     val used = idx in placed
                     Box(
                         Modifier.size(72.dp).graphicsLayer { translationX = if (shake == idx) 12f else 0f }
-                            .shadow(if (used) 0.dp else 4.dp, RoundedCornerShape(20.dp)).clip(RoundedCornerShape(20.dp))
+                            .soft(RoundedCornerShape(20.dp), used).clip(RoundedCornerShape(20.dp))
                             .background(if (used) C.White.copy(alpha = .3f) else C.Sun)
                             .clickable(enabled = !used) {
                                 val need = placed.size
@@ -255,7 +255,7 @@ fun MovingLettersGame(vm: AppViewModel, child: Child, onExit: () -> Unit) {
                 val spread = listOf(.05f, .55f, .3f, .8f, .15f)[i % 5]
                 val y = h * (.06f + .66f * ((wave * .5f + spread) % 1f))
                 Box(
-                    Modifier.offset(x = w * col - 38.dp, y = y).size(76.dp).shadow(4.dp, CircleShape).clip(CircleShape)
+                    Modifier.offset(x = w * col - 38.dp, y = y).size(76.dp).soft(CircleShape).clip(CircleShape)
                         .background(listOf(C.Coral, C.Sun, C.Mint, C.Plum, C.Blue)[i % 5])
                         .clickable(enabled = !locked) {
                             if (b == target) {
@@ -409,7 +409,7 @@ fun SpotDifferenceGame(vm: AppViewModel, child: Child, onExit: () -> Unit) {
             val wide = maxWidth > 600.dp
             val panel: @Composable (List<String>, String) -> Unit = { pics, tag ->
                 Column(
-                    Modifier.shadow(4.dp, RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp)).background(C.White).padding(10.dp).testTag(tag),
+                    Modifier.soft(RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp)).background(C.White).padding(10.dp).testTag(tag),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     pics.chunked(cols).forEachIndexed { row, line ->

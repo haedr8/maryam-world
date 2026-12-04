@@ -1,6 +1,7 @@
 package com.maryamworld.app.ui.games
 
 import androidx.compose.foundation.background
+import com.maryamworld.app.ui.components.soft
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.semantics.contentDescription
@@ -36,7 +37,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -202,7 +202,7 @@ private fun OptionCard(o: Opt, state: Int, hint: Boolean, wide: Boolean, number:
             .squish(src)
             .then(if (wide) Modifier.fillMaxWidth() else Modifier.width(104.dp * k))
             .defaultMinSize(minHeight = 96.dp * k)
-            .shadow(5.dp, RoundedCornerShape(24.dp))
+            .soft(RoundedCornerShape(24.dp))
             .clip(RoundedCornerShape(24.dp))
             .background(bg)
             .then(if (hint) Modifier.border(4.dp, C.Mint, RoundedCornerShape(24.dp)) else Modifier)
@@ -302,7 +302,7 @@ const val AUTO_NEXT_SECONDS = 6
 private fun PictureButton(symbol: String, label: String, color: androidx.compose.ui.graphics.Color, tag: String, big: Boolean = false, onClick: () -> Unit) {
     val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     Box(
-        Modifier.squish(src).size(if (big) 120.dp else 88.dp).shadow(6.dp, androidx.compose.foundation.shape.CircleShape)
+        Modifier.squish(src).size(if (big) 120.dp else 88.dp).soft(androidx.compose.foundation.shape.CircleShape)
             .clip(androidx.compose.foundation.shape.CircleShape).background(color)
             .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, onClickLabel = label) {
                 com.maryamworld.app.Sfx.play(com.maryamworld.app.Sfx.S.TAP); onClick()

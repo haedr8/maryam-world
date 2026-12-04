@@ -1,6 +1,7 @@
 package com.maryamworld.app.ui.screens
 
 import androidx.compose.foundation.background
+import com.maryamworld.app.ui.components.soft
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -175,7 +175,7 @@ fun ZoneHomeScreen(vm: AppViewModel, zone: Zone, child: Child, onOpen: (Screen) 
             val done = progress.any { it.skill == doneKey || it.skill == "lesson:${a.id}" || (a.screen !is Screen.Quiz && it.skill.startsWith("lesson:${a.id.substringBefore('_')}")) }
             val src = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
             Row(
-                Modifier.weight(1f).widthIn(max = 640.dp).squish(src).shadow(5.dp, RoundedCornerShape(26.dp)).clip(RoundedCornerShape(26.dp))
+                Modifier.weight(1f).widthIn(max = 640.dp).squish(src).soft(RoundedCornerShape(26.dp)).clip(RoundedCornerShape(26.dp))
                     .background(C.White).alpha(if (a.lockedText != null) .55f else 1f)
                     .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current) { if (a.lockedText != null) onLocked(a.lockedText) else onOpen(a.screen) }
                     .testTag("act_${a.id}").padding(10.dp),

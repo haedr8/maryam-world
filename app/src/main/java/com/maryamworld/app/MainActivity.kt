@@ -99,7 +99,11 @@ fun AppRoot(vm: AppViewModel, exit: () -> Unit) {
         Box(Modifier.fillMaxSize()) {
             BoxWithConstraints(Modifier.fillMaxSize()) {
                 val wide = maxWidth > 600.dp
-                AnimatedContent(s, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "screen") { st ->
+                // soft movement between screens: the new one fades in while growing slightly
+                AnimatedContent(s, transitionSpec = {
+                    (fadeIn(androidx.compose.animation.core.tween(240)) + androidx.compose.animation.scaleIn(androidx.compose.animation.core.tween(240), initialScale = .96f))
+                        .togetherWith(fadeOut(androidx.compose.animation.core.tween(140)))
+                }, label = "screen") { st ->
                     if (child == null && st != Screen.Setup && st != Screen.Pin && st != Screen.Parent) { Loading(); return@AnimatedContent }
                     when (st) {
                         Screen.Setup -> SetupScreen { n, g, a, p -> vm.completeSetup(n, g, a, p) }

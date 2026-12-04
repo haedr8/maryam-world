@@ -1,6 +1,7 @@
 package com.maryamworld.app.ui.screens
 
 import androidx.compose.foundation.Image
+import com.maryamworld.app.ui.components.soft
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -31,7 +32,6 @@ import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -60,7 +60,7 @@ fun KidsScreen(children: List<Child>, onPick: (Child) -> Unit) {
         ) {
             children.forEach { c ->
                 Column(
-                    Modifier.width(150.dp).shadow(5.dp, RoundedCornerShape(26.dp)).clip(RoundedCornerShape(26.dp)).background(C.White)
+                    Modifier.width(150.dp).soft(RoundedCornerShape(26.dp)).clip(RoundedCornerShape(26.dp)).background(C.White)
                         .clickable { onPick(c) }.testTag("kid_${c.id}").padding(14.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {

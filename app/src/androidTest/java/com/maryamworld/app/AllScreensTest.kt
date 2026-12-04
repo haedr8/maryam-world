@@ -11,6 +11,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.geometry.Offset
@@ -129,12 +130,25 @@ class AllScreensTest {
             compose.onNodeWithTag("canvas").performScrollTo().performTouchInput { swipe(center - Offset(150f, 100f), center + Offset(150f, 120f), 400) }
             compose.onNodeWithTag("pick_color_blue").performScrollTo().performClick()
             compose.onNodeWithTag("canvas").performScrollTo().performTouchInput { swipe(centerLeft + Offset(40f, 0f), centerRight - Offset(40f, 0f), 400) }
+            // every pen, a shade and a bigger size
+            compose.onNodeWithTag("pen_size").performScrollTo().performTouchInput { swipeRight() }
+            listOf("marker", "crayon", "spray", "rainbow").forEachIndexed { i, b ->
+                compose.onNodeWithTag("brush_$b").performScrollTo().performClick()
+                compose.onNodeWithTag("shade_${i % 5}").performScrollTo().performClick()
+                compose.onNodeWithTag("canvas").performScrollTo().performTouchInput {
+                    swipe(Offset(width * .15f, height * (.2f + i * .18f)), Offset(width * .85f, height * (.25f + i * .18f)), 300)
+                }
+            }
             shot("draw_free")
             compose.onNodeWithTag("draw_color").performScrollTo().performClick()
             compose.onNodeWithTag("canvas").performScrollTo().performTouchInput { click(Offset(width * .46f, height * .6f)); click(Offset(width * .1f, height * .2f)) }
             compose.onNodeWithTag("pick_color_red").performScrollTo().performClick()
             compose.onNodeWithTag("canvas").performScrollTo().performTouchInput { click(Offset(width * .46f, height * .3f)) }
             compose.waitForIdle(); shot("draw_coloring")
+            // "colour it for me" on a new picture
+            compose.onNodeWithTag("page_butterfly").performScrollTo().performClick()
+            compose.onNodeWithTag("magic_fill").performScrollTo().performClick()
+            compose.mainClock.advanceTimeBy(3_000); compose.waitForIdle(); shot("draw_magic")
             back(); waitTag("map")
             compose.onNodeWithTag("album_open").performClick()
             waitTag("album"); shot("album")

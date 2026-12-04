@@ -85,12 +85,16 @@ fun ParentScreen(vm: AppViewModel, children: List<Child>, current: Child?) {
             }
         }
 
-        Card(w) {
+        Card(w) { Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("🔊 الأصوات", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                 Switch(checked = vm.soundOn, onCheckedChange = { vm.setSound(it) }, modifier = Modifier.testTag("sound_switch"))
             }
-        }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("🎵 موسيقى هادئة", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                Switch(checked = vm.musicOn, onCheckedChange = { vm.setMusic(it) }, modifier = Modifier.testTag("music_switch"))
+            }
+        } }
 
         Card(w) {
             var p1 by remember { mutableStateOf("") }

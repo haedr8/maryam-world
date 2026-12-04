@@ -76,7 +76,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** When the first bedtime story of this session started (for the parent's story timer). */
     var bedtimeStartedAt = 0L
 
-    override fun onCleared() { speaker.shutdown(); super.onCleared() }
+    override fun onCleared() { speaker.shutdown(); Music.release(); super.onCleared() }
 
     // ---------- learning records ----------
     private fun cid() = currentChildId
@@ -106,6 +106,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var soundOn by mutableStateOf(settings.soundOn)
         private set
+    var musicOn by mutableStateOf(settings.musicOn)
+        private set
 
     // PIN protection
     var pinFails by mutableIntStateOf(0)
@@ -122,6 +124,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             while (true) {
                 delay(1000)
                 if (!resumed) speaker.stop()
+                Music.want(getApplication(), musicTrack())
                 if (resumed && isKidScreen(screen)) {
                     settings.addUsedSecond()
                     if (limitReached()) {
@@ -234,6 +237,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setLimit(min: Int) { limitMinutes = min; settings.dailyLimitMinutes = min }
     fun giveMoreTimeToday() = settings.resetUsageToday()
+    fun setMusic(on: Boolean) { musicOn = on; settings.musicOn = on; Music.want(getApplication(), musicTrack()) }
+
+    /** Which background track fits the screen now (null = quiet, e.g. while a story is read aloud). */
+    fun musicTrack(): String? {
+        if (!resumed || !musicOn || !soundOn) return null
+        return when (val s = screen) {
+            Screen.Setup, Screen.Pin, Screen.Parent -> null
+            Screen.Rest -> "night"
+            is Screen.StoryPage -> if (com.maryamworld.app.content.Content.stories.firstOrNull { it.id == s.storyId }?.bedtime == true) "night" else null
+            else -> "day"
+        }
+    }
+
+
     fun setSound(on: Boolean) { soundOn = on; settings.soundOn = on; speaker.enabled = on; Sfx.enabled = on; if (!on) speaker.stop() }
     fun changeUnlockAll(on: Boolean) { unlockAll = on; settings.unlockAll = on }
     fun changeStoryMinutes(m: Int) { storyMinutes = m; settings.storyMinutes = m; bedtimeStartedAt = 0L }

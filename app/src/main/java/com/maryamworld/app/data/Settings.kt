@@ -28,6 +28,10 @@ class Settings(context: Context) {
         get() = p.getBoolean("sound", true)
         set(v) { p.edit().putBoolean("sound", v).apply() }
 
+    var musicOn: Boolean
+        get() = p.getBoolean("music", true)
+        set(v) { p.edit().putBoolean("music", v).apply() }
+
     /** Parent override: open every area without collecting stars. */
     var unlockAll: Boolean
         get() = p.getBoolean("unlock_all", false)

@@ -69,7 +69,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onResume() { super.onResume(); vm.resumed = true }
-    override fun onPause() { vm.resumed = false; super.onPause() }
+    override fun onPause() { vm.resumed = false; Music.pause(); super.onPause() }
 }
 
 @Composable

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -242,7 +243,8 @@ private fun contains(p: Path, o: Offset): Boolean {
 @Composable
 private fun Tab(text: String, on: Boolean, tag: String, onClick: () -> Unit) {
     Box(
-        Modifier.clip(RoundedCornerShape(16.dp)).background(if (on) C.Blue else C.White).border(2.dp, Color(0x22000000), RoundedCornerShape(16.dp))
+        Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp).clip(RoundedCornerShape(16.dp)).background(if (on) C.Blue else C.White).border(2.dp, Color(0x22000000), RoundedCornerShape(16.dp))
             .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp).testTag(tag),
+        contentAlignment = Alignment.Center,
     ) { Text(text, color = if (on) Color.White else Color(0xFF3A3550), fontSize = 18.sp) }
 }

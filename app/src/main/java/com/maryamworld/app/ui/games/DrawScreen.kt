@@ -117,7 +117,7 @@ private val sizes = listOf(8f, 18f, 34f)
 fun DrawScreen(vm: AppViewModel, child: Child) {
     val colors = remember { Content.plants.categories.first { it.id == "colors" }.items }
     var color by remember { mutableStateOf(Color(colors.first().color!!)) }
-    var size by remember { mutableIntStateOf(1) }
+    var pen by remember { mutableIntStateOf(1) }
     var eraser by remember { mutableStateOf(false) }
     var mode by remember { mutableIntStateOf(0) } // 0 = free, 1 = colouring
     var pageIdx by remember { mutableIntStateOf(0) }
@@ -149,18 +149,18 @@ fun DrawScreen(vm: AppViewModel, child: Child) {
             ) {
                 if (mode == 0) {
                     Canvas(
-                        Modifier.fillMaxSize().pointerInput(color, size, eraser) {
+                        Modifier.fillMaxSize().pointerInput(color, pen, eraser) {
                             detectDragGestures(
                                 onDragStart = { current = listOf(it) },
                                 onDrag = { ch, _ -> current = current + ch.position },
                                 onDragEnd = {
-                                    if (current.isNotEmpty()) strokes.add(Stroke2(current, if (eraser) Color.White else color, sizes[size] * (if (eraser) 2f else 1f)))
+                                    if (current.isNotEmpty()) strokes.add(Stroke2(current, if (eraser) Color.White else color, sizes[pen] * (if (eraser) 2f else 1f)))
                                     current = emptyList()
                                     if (strokes.size == 6 && "free" !in praised) { praised = praised + "free"; vm.lessonDone("lesson:DRAW"); maryam.react(MaryamEvent.Correct); vm.speaker.say("رسمة جميلة!") }
                                 },
                             )
-                        }.pointerInput(color, size, eraser) {
-                            detectTapGestures { strokes.add(Stroke2(listOf(it, it + Offset(.5f, .5f)), if (eraser) Color.White else color, sizes[size] * (if (eraser) 2f else 1f))) }
+                        }.pointerInput(color, pen, eraser) {
+                            detectTapGestures { strokes.add(Stroke2(listOf(it, it + Offset(.5f, .5f)), if (eraser) Color.White else color, sizes[pen] * (if (eraser) 2f else 1f))) }
                         },
                     ) {
                         fun draw(pts: List<Offset>, c: Color, w: Float) {
@@ -169,7 +169,7 @@ fun DrawScreen(vm: AppViewModel, child: Child) {
                             drawPath(path, c, style = Stroke(w, cap = StrokeCap.Round, join = StrokeJoin.Round))
                         }
                         strokes.forEach { draw(it.points, it.color, it.width) }
-                        draw(current, if (eraser) Color.White else color, sizes[size] * (if (eraser) 2f else 1f))
+                        draw(current, if (eraser) Color.White else color, sizes[pen] * (if (eraser) 2f else 1f))
                     }
                 } else {
                     val page = pages[pageIdx]
@@ -191,7 +191,7 @@ fun DrawScreen(vm: AppViewModel, child: Child) {
                         },
                     ) {
                         page.regions.forEach { r ->
-                            val p = Path().also { r.build(it, size) }
+                            val p = Path().also { r.build(it, this.size) }
                             drawPath(p, fills["${page.id}/${r.id}"] ?: Color.White)
                             drawPath(p, Color(0xFF3A3550), style = Stroke(4f, join = StrokeJoin.Round))
                         }
@@ -216,8 +216,8 @@ fun DrawScreen(vm: AppViewModel, child: Child) {
         if (mode == 0) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             sizes.forEachIndexed { i, w ->
                 Box(
-                    Modifier.size(46.dp).clip(CircleShape).background(if (size == i && !eraser) C.Mint else C.White).border(2.dp, Color(0x22000000), CircleShape)
-                        .clickable(onClickLabel = "حجم القلم ${i + 1}") { size = i; eraser = false }.testTag("size_$i"),
+                    Modifier.size(46.dp).clip(CircleShape).background(if (pen == i && !eraser) C.Mint else C.White).border(2.dp, Color(0x22000000), CircleShape)
+                        .clickable(onClickLabel = "حجم القلم ${i + 1}") { pen = i; eraser = false }.testTag("size_$i"),
                     contentAlignment = Alignment.Center,
                 ) { Box(Modifier.size((6 + i * 8).dp).clip(CircleShape).background(color)) }
             }

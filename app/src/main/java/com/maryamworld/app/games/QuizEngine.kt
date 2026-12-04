@@ -31,6 +31,10 @@ enum class QuizKind(val title: String) {
     ANIMAL_SOUND("من صاحب هذا الصوت؟"),
     LETTER_SOUND("اسمع الصوت واختر الحرف"),
     HARAKA("الحركات"),
+    NUMBER_PATTERN("أكمل الأرقام"),
+    DIVIDE("القسمة"),
+    HABITAT("أين يعيش؟"),
+    SENSES("الحواس الخمس"),
     /** A short mixed lesson chosen for the child: new items, reviews and easy wins. */
     DAILY("العب مع مريم"),
 }
@@ -118,14 +122,14 @@ class QuizEngine(
 
     /** Kinds offered in the daily lesson for this age. */
     fun dailyKinds(): List<QuizKind> {
-        val small = listOf(QuizKind.WHERE_ANIMAL, QuizKind.COLORS, QuizKind.SHAPES, QuizKind.COUNT, QuizKind.ANIMAL_SOUND, QuizKind.PICK_PICTURE)
-        val mid = small + listOf(QuizKind.PICK_AR_LETTER, QuizKind.LETTER_SOUND, QuizKind.LISTEN_AR_WORD, QuizKind.COMPARE, QuizKind.ODD_ONE_OUT, QuizKind.PATTERN, QuizKind.SHADOW, QuizKind.MANNERS)
+        val small = listOf(QuizKind.WHERE_ANIMAL, QuizKind.COLORS, QuizKind.SHAPES, QuizKind.COUNT, QuizKind.ANIMAL_SOUND, QuizKind.PICK_PICTURE, QuizKind.SENSES)
+        val mid = small + listOf(QuizKind.PICK_AR_LETTER, QuizKind.LETTER_SOUND, QuizKind.LISTEN_AR_WORD, QuizKind.COMPARE, QuizKind.ODD_ONE_OUT, QuizKind.PATTERN, QuizKind.SHADOW, QuizKind.MANNERS, QuizKind.HABITAT, QuizKind.NUMBER_PATTERN)
         val big = mid + listOf(QuizKind.HARAKA, QuizKind.MISSING_LETTER, QuizKind.ADD, QuizKind.SUB, QuizKind.LISTEN_EN_WORD, QuizKind.PICK_EN_LETTER, QuizKind.MATCH_NAME)
         return when (age) {
             AgeGroup.A2_3 -> small
             AgeGroup.A4_5 -> mid
             AgeGroup.A6_8 -> big
-            AgeGroup.A9_10 -> big + listOf(QuizKind.MULTIPLY, QuizKind.CAPITAL_SMALL)
+            AgeGroup.A9_10 -> big + listOf(QuizKind.MULTIPLY, QuizKind.DIVIDE, QuizKind.CAPITAL_SMALL)
         }
     }
 
@@ -152,6 +156,8 @@ class QuizEngine(
         QuizKind.CAPITAL_SMALL -> Content.enLetters.map { "enCase:${it.char}" }
         QuizKind.COLORS -> Content.plants.categories.first { it.id == "colors" }.items.map { "wordAr:${it.id}" }
         QuizKind.SHAPES -> ShapeKind.entries.map { "shape:${it.name}" }
+        QuizKind.HABITAT -> Content.habitats.keys.map { "habitat:$it" }
+        QuizKind.SENSES -> Content.senses.map { "sense:${it.img}" }
         else -> emptyList()
     }
 
@@ -165,6 +171,9 @@ class QuizEngine(
         QuizKind.HARAKA -> "haraka:"
         QuizKind.CAPITAL_SMALL -> "enCase:"
         QuizKind.SHAPES -> "shape:"
+        QuizKind.HABITAT -> "habitat:"
+        QuizKind.SENSES -> "sense:"
+        QuizKind.DIVIDE, QuizKind.NUMBER_PATTERN -> "math:"
         QuizKind.COUNT, QuizKind.ADD, QuizKind.SUB, QuizKind.COMPARE, QuizKind.MULTIPLY -> "math:"
         QuizKind.MANNERS -> "manner:"
         else -> "logic:"
@@ -195,6 +204,10 @@ class QuizEngine(
         QuizKind.ANIMAL_SOUND -> animalSound()
         QuizKind.LETTER_SOUND -> letterSound()
         QuizKind.HARAKA -> haraka()
+        QuizKind.NUMBER_PATTERN -> numberPattern()
+        QuizKind.DIVIDE -> divide()
+        QuizKind.HABITAT -> habitat()
+        QuizKind.SENSES -> senses()
         QuizKind.DAILY -> make(dailyKind())
     }
 
@@ -340,10 +353,49 @@ class QuizEngine(
     }
 
     private fun multiply(): Question {
-        val top = if (level <= 1) 5 else 10
+        val top = when { level <= 1 -> 5; level == 2 -> 10; else -> 12 }
         val a = rnd.nextInt(1, top + 1); val b = rnd.nextInt(1, top + 1)
         val vis = if (a * b <= 25) Visual.Groups(a, b) else Visual.Big("$a × $b", ltr = true)
-        return Question("$a × $b = ؟", "$a ضرب $b", "ar", vis, numberOpts(a * b, 0, 100), "${a * b}", "math:mul")
+        return Question("$a × $b = ؟", "$a ضرب $b", "ar", vis, numberOpts(a * b, 0, 150), "${a * b}", "math:mul")
+    }
+
+    /** 12 ÷ 3 = ? – the answer is always a whole number. */
+    private fun divide(): Question {
+        val top = if (level <= 1) 5 else 10
+        val b = rnd.nextInt(2, top + 1); val ans = rnd.nextInt(1, top + 1)
+        val a = b * ans
+        return Question("$a ÷ $b = ؟", "كم الناتج؟", "ar", Visual.Big("$a ÷ $b", ltr = true), numberOpts(ans, 1, 12), "$ans", "math:div")
+    }
+
+    /** 2, 4, 6, ? – counting on in steps (and back, for the oldest). */
+    private fun numberPattern(): Question {
+        val step = when (age) { AgeGroup.A2_3, AgeGroup.A4_5 -> 1; AgeGroup.A6_8 -> listOf(1, 2, 5, 10).random(rnd); AgeGroup.A9_10 -> listOf(2, 3, 4, 5, 10, -2, -5).random(rnd) }
+        val n = 4
+        val start = if (step > 0) rnd.nextInt(0, 6) * (if (kotlin.math.abs(step) >= 5) step else 1) else rnd.nextInt(30, 60)
+        val seq = List(n) { start + it * step }
+        val ans = start + n * step
+        val shown = (seq.joinToString("، ") + "، ؟").map { if (it in '0'..'9') '٠' + (it - '0') else it }.joinToString("")
+        return Question(shown, "ماذا يأتي بعد؟", "ar", Visual.Big(shown), numberOpts(ans, 0, 200), "$ans", "math:numpattern")
+    }
+
+    /** Where does this animal live? */
+    private fun habitat(): Question {
+        val pool = animals.filter { it.id in Content.habitats.values.flatten() }
+        val a = adaptive.pick(pool) { "habitat:${Content.habitatOf(it.id)}" }
+        val home = Content.habitatOf(a.id)!!
+        val keys = Content.habitats.keys.toList()
+        val opts = (listOf(home) + keys.filter { it != home }.shuffled(rnd).take((nOpts - 1).coerceAtLeast(2))).shuffled(rnd)
+            .map { Opt(it, text = Content.habitatNames.getValue(it)) }
+        return Question("أين يعيش هذا الحيوان؟", "أين يعيش هذا الحيوان؟", "ar", Visual.Pic(a.img), opts, home,
+            "habitat:$home", after = Content.habitatSay.getValue(home))
+    }
+
+    /** With what do we see / hear / smell…? */
+    private fun senses(): Question {
+        val s = adaptive.pick(Content.senses) { "sense:${it.img}" }
+        val opts = (listOf(s) + Content.senses.filter { it != s }.shuffled(rnd).take((nOpts - 1).coerceAtLeast(1))).shuffled(rnd)
+            .map { Opt(it.img, img = it.img) }
+        return Question(s.question, s.question, "ar", Visual.None, opts, s.img, "sense:${s.img}")
     }
 
     /** Groups that small children can tell apart easily. */

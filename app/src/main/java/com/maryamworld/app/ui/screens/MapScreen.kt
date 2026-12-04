@@ -42,7 +42,7 @@ import com.maryamworld.app.ui.theme.C
 
 /** The world map: Maryam greets the child, then the ten areas along a sky-to-grass path. */
 @Composable
-fun MapScreen(vm: AppViewModel, child: Child, wide: Boolean, welcome: Boolean, onZone: (Zone) -> Unit, onLocked: (Zone) -> Unit, onDaily: () -> Unit = {}) {
+fun MapScreen(vm: AppViewModel, child: Child, wide: Boolean, welcome: Boolean, onZone: (Zone) -> Unit, onLocked: (Zone) -> Unit, onDaily: () -> Unit = {}, onAlbum: () -> Unit = {}, onDraw: () -> Unit = {}) {
     // Welcome wave when the app opens (or a child is chosen); afterwards Maryam guides with her finger.
     val event = if (welcome) MaryamEvent.AppOpened else MaryamEvent.Explaining
     val greet = when {
@@ -68,6 +68,13 @@ fun MapScreen(vm: AppViewModel, child: Child, wide: Boolean, welcome: Boolean, o
             com.maryamworld.app.ui.components.BigButton(
                 "▶  العب مع مريم", Modifier.fillMaxWidth().padding(bottom = 6.dp), color = C.Coral, tag = "daily",
             ) { onDaily() }
+        }
+        // the sticker album (bought with stars) and the drawing board, always open
+        item(span = { GridItemSpan(cols) }) {
+            androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+                com.maryamworld.app.ui.components.BigButton("📒 ملصقاتي", Modifier.weight(1f), color = C.Sun, tag = "album_open") { onAlbum() }
+                com.maryamworld.app.ui.components.BigButton("🎨 ارسم", Modifier.weight(1f), color = C.Mint, tag = "draw_open") { onDraw() }
+            }
         }
         itemsIndexed(ZONES, key = { _, z -> z.id }) { i, z ->
             Box(

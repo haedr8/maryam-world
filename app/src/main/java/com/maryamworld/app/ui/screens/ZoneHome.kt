@@ -51,6 +51,7 @@ fun doneSkillOf(a: Activity): String = when (val s = a.screen) {
     Screen.Memory -> "lesson:MEMORY"
     Screen.SpotDiff -> "lesson:SPOTDIFF"
     Screen.MovingLetters -> "lesson:MOVING_LETTERS"
+    Screen.Draw -> "lesson:DRAW"
     is Screen.TapOrder -> if (s.numbers) "lesson:ORDER_NUMBERS" else "lesson:SPELL"
     is Screen.Drag -> "help:${s.taskId}"
     else -> "lesson:${a.id}"
@@ -81,6 +82,7 @@ fun activitiesFor(zone: Zone, child: Child, progress: List<Progress>, unlockAll:
             if (!small) quiz(QuizKind.LISTEN_EN_ANIMAL, "elephant", "Listen and choose") else null,
             quiz(QuizKind.SHADOW, "giraffe", "لمن هذا الظل؟"),
             quiz(QuizKind.ANIMAL_SOUND, "lion", "اسمع الصوت واختر الحيوان"),
+            if (!small) quiz(QuizKind.HABITAT, "fish", "البحر، المزرعة، الغابة، الصحراء") else null,
             Activity("memory", "لعبة الذاكرة", "ابحث عن الحيوانين المتشابهين", "rabbit", Screen.Memory),
         )
         "letters" -> listOfNotNull(
@@ -100,13 +102,16 @@ fun activitiesFor(zone: Zone, child: Child, progress: List<Progress>, unlockAll:
             add(quiz(QuizKind.COUNT, "apple", "كم تفاحة؟"))
             add(Activity("order", "رتّب الأرقام", "من الأصغر إلى الأكبر", "yoyo", Screen.TapOrder(true)))
             add(quiz(QuizKind.COMPARE, "orange", "أيهما أكبر؟"))
+            if (!small) add(quiz(QuizKind.NUMBER_PATTERN, "yoyo", "٢، ٤، ٦، … ماذا بعد؟"))
             addAll(levels(QuizKind.ADD, "apple", if (small) 1 else 3))
             if (!small) addAll(levels(QuizKind.SUB, "banana", 3))
-            if (age >= AgeGroup.A6_8) addAll(levels(QuizKind.MULTIPLY, "star", 2))
+            if (age >= AgeGroup.A6_8) addAll(levels(QuizKind.MULTIPLY, "star", if (age == AgeGroup.A9_10) 3 else 2))
+            if (age == AgeGroup.A9_10) addAll(levels(QuizKind.DIVIDE, "orange", 2))
         }
         "home" -> listOf(
             Activity("book", "أشياء حولنا", "البيت، المطبخ، المدرسة، الشارع، جسمي…", "door", Screen.BookGrid("home")),
             quiz(QuizKind.PICK_PICTURE, "key", "اختر الصورة الصحيحة"),
+            quiz(QuizKind.SENSES, "eye", "نرى، نسمع، نشمّ، نتذوّق، نلمس"),
         )
         "plants" -> listOfNotNull(
             Activity("book", "حديقة النباتات", "فواكه، خضروات، زهور وألوان", "sunflower", Screen.BookGrid("plants")),
@@ -125,6 +130,7 @@ fun activitiesFor(zone: Zone, child: Child, progress: List<Progress>, unlockAll:
             Activity("stories", "قصص الأخلاق", "الصدق، التعاون، النظافة", "books", Screen.Stories),
         )
         "games" -> listOfNotNull(
+            Activity("draw", "ارسم ولوّن", "لوحة رسم وصور للتلوين", "crayon", Screen.Draw),
             Activity("memory", "لعبة الذاكرة", "", "rabbit", Screen.Memory),
             Activity("spot", "اكتشف الاختلاف", "", "giraffe", Screen.SpotDiff),
             quiz(QuizKind.WHERE_ANIMAL, "monkey"),
@@ -145,6 +151,9 @@ fun activitiesFor(zone: Zone, child: Child, progress: List<Progress>, unlockAll:
             quiz(QuizKind.ANIMAL_SOUND, "cow"),
             quiz(QuizKind.ODD_ONE_OUT, "banana"),
             quiz(QuizKind.PATTERN, "crayon"),
+            if (!small) quiz(QuizKind.NUMBER_PATTERN, "yoyo") else null,
+            if (!small) quiz(QuizKind.HABITAT, "fish") else null,
+            quiz(QuizKind.SENSES, "ear"),
         )
         "helpmama" -> Content.tasks.map { Activity(it.id, it.title, "اسحب الأشياء إلى ${it.targetName}", it.items.first(), Screen.Drag(it.id)) }
         else -> emptyList()

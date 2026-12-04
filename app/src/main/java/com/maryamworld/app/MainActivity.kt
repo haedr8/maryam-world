@@ -107,7 +107,8 @@ fun AppRoot(vm: AppViewModel, exit: () -> Unit) {
                         Screen.Map -> MapScreen(vm, child!!, wide, vm.needsWelcome(child.id),
                             onZone = { z -> vm.go(if (z.id == "stories") Screen.Stories else Screen.ZoneHome(z.id)) },
                             onLocked = { z -> notice = "تحتاج ${z.starsNeeded} نجوم لفتح ${z.title}. اجمع النجوم من الألعاب!"; vm.speaker.say("اجمع ${z.starsNeeded} نجوم لنفتح ${z.title}") },
-                            onDaily = { vm.go(Screen.Quiz(com.maryamworld.app.games.QuizKind.DAILY)) })
+                            onDaily = { vm.go(Screen.Quiz(com.maryamworld.app.games.QuizKind.DAILY)) },
+                            onAlbum = { vm.go(Screen.Album) }, onDraw = { vm.go(Screen.Draw) })
                         is Screen.ZoneHome -> ZoneHomeScreen(vm, ZONES.first { it.id == st.zoneId }, child!!, onOpen = { vm.go(it) },
                             onLocked = { msg -> notice = msg; vm.speaker.say(msg) })
                         is Screen.BookGrid -> BookScreen(vm, Content.books.getValue(st.bookId)) { c, i -> vm.go(Screen.ItemPage(st.bookId, c, i)) }
@@ -117,6 +118,8 @@ fun AppRoot(vm: AppViewModel, exit: () -> Unit) {
                         Screen.Numbers -> NumbersScreen(vm, child!!)
                         is Screen.Quiz -> QuizScreen(vm, child!!, st.kind, st.level) { vm.back() }
                         Screen.Memory -> MemoryGame(vm, child!!) { vm.back() }
+                        Screen.Draw -> com.maryamworld.app.ui.games.DrawScreen(vm, child!!)
+                        Screen.Album -> com.maryamworld.app.ui.screens.AlbumScreen(vm, child!!)
                         Screen.SpotDiff -> SpotDifferenceGame(vm, child!!) { vm.back() }
                         is Screen.TapOrder -> TapOrderGame(vm, child!!, st.numbers) { vm.back() }
                         Screen.MovingLetters -> MovingLettersGame(vm, child!!) { vm.back() }
@@ -148,6 +151,8 @@ fun titleOf(s: Screen): String = when (s) {
     Screen.Numbers -> "الأرقام"
     is Screen.Quiz -> s.kind.title
     Screen.Memory -> "لعبة الذاكرة"
+    Screen.Draw -> "ارسم ولوّن"
+    Screen.Album -> "ألبوم الملصقات"
     Screen.SpotDiff -> "اكتشف الاختلاف"
     is Screen.TapOrder -> if (s.numbers) "رتّب الأرقام" else "رتّب الحروف"
     Screen.MovingLetters -> "الحروف المتحركة"

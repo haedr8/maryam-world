@@ -110,6 +110,31 @@ class LogicTest {
         assertTrue("recordings that no sentence uses: $extra", extra.isEmpty())
     }
 
+    /** Drawing, the sticker album and the science questions say only recorded lines; every sticker has a name and a picture. */
+    @Test fun newCornersAreRecorded() {
+        val v = com.maryamworld.app.content.VoiceLines
+        listOf("هيا نرسم!", "اختر لوناً واضغط على الصورة لتلوّنها", "رسمة جميلة!", "لوّنتِ الصورة كلها! رائعة",
+            "لوّنتَ الصورة كلها! رائع", "اجمع النجوم لتفتح ملصقات جديدة!")
+            .forEach { assertTrue("no recording: $it", v.keyFor("ar", it) != null) }
+        val names = Content.books.values.flatMap { it.all }.associate { it.img to it.ar }
+        com.maryamworld.app.ui.screens.Stickers.ids.forEach { assertTrue("sticker without a name: $it", names[it] != null && v.keyFor("ar", names.getValue(it)) != null) }
+        Content.plants.categories.first { it.id == "colors" }.items.forEach { assertTrue("colour not recorded: ${it.ar}", v.keyFor("ar", it.ar) != null) }
+        assertEquals(0, com.maryamworld.app.ui.screens.Stickers.unlocked(2))
+        assertEquals(2, com.maryamworld.app.ui.screens.Stickers.unlocked(7))
+        // every habitat animal is in the zoo book, and every habitat has its sentence
+        Content.habitats.forEach { (h, ids) -> assertTrue(Content.habitatSay.containsKey(h)); ids.forEach { assertTrue(it, Content.animals.all.any { a -> a.id == it }) } }
+    }
+
+    /** Number patterns and division always have their answer among the choices. */
+    @Test fun newMathIsAnswerable() {
+        AgeGroup.entries.forEach { age ->
+            val e = QuizEngine(age, 2, kotlin.random.Random(3))
+            listOf(QuizKind.NUMBER_PATTERN, QuizKind.DIVIDE, QuizKind.HABITAT, QuizKind.SENSES).forEach { k ->
+                repeat(30) { val q = e.next(k); assertTrue("$k ${q.prompt}", q.options.any { it.id == q.answer }) }
+            }
+        }
+    }
+
     /** The day's limit follows the child's age unless the parent chose one; every break line is recorded. */
     @Test fun healthyScreenTime() {
         val w = com.maryamworld.app.data.Wellbeing

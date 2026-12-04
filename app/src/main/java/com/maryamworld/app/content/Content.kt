@@ -133,6 +133,25 @@ object Content {
         Letter("ن", "نون", "نحلة", "bee"), Letter("ه", "هاء", "هلال", "crescent"), Letter("و", "واو", "وردة", "rose"),
         Letter("ي", "ياء", "يد", "hand"),
     )
+    /** Where animals live (science). */
+    val habitats: Map<String, List<String>> = linkedMapOf(
+        "sea" to listOf("fish", "turtle"),
+        "farm" to listOf("cow", "sheep", "chicken", "horse", "duck", "rabbit"),
+        "forest" to listOf("lion", "tiger", "monkey", "elephant", "giraffe", "zebra", "bear"),
+        "desert" to listOf("camel"),
+    )
+    val habitatNames = mapOf("sea" to "🌊 البحر", "farm" to "🐄 المزرعة", "forest" to "🌳 الغابة", "desert" to "🏜️ الصحراء")
+    /** Said after the right answer (each has its own recording). */
+    val habitatSay = mapOf("sea" to "يعيش في البحر", "farm" to "يعيش في المزرعة", "forest" to "يعيش في الغابة", "desert" to "يعيش في الصحراء")
+    fun habitatOf(id: String): String? = habitats.entries.firstOrNull { id in it.value }?.key
+
+    /** The five senses: the question and the body part that answers it. */
+    data class Sense(val img: String, val question: String)
+    val senses = listOf(
+        Sense("eye", "بماذا نرى؟"), Sense("ear", "بماذا نسمع؟"), Sense("nose", "بماذا نشمّ؟"),
+        Sense("mouth", "بماذا نتذوّق؟"), Sense("hand", "بماذا نلمس؟"),
+    )
+
     /** The three short vowels. [code] names the recording: syl_ar_<letter>_<code>. */
     enum class Haraka(val mark: String, val ar: String, val code: String) {
         FATHA("\u064E", "فتحة", "a"), KASRA("\u0650", "كسرة", "i"), DAMMA("\u064F", "ضمة", "u"),

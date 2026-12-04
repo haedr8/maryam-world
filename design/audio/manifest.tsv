@@ -481,7 +481,24 @@ pieces_ar_2	target_plate	ar	المائدة
 pieces_ar_2	target_bag	ar	الحقيبة
 pieces_ar_2	p_hear_pick_letter	ar	اسمع الصوت واختر الحرف
 pieces_ar_2	p_hear_pick_haraka	ar	اسمع واختر الحركة الصحيحة
-pieces_ar_2	break_title	ar	استراحة قصيرة!
+pieces_ar_2	q_result	ar	كم الناتج؟
+pieces_ar_3	q_habitat	ar	أين يعيش هذا الحيوان؟
+pieces_ar_3	habitat_sea	ar	يعيش في البحر
+pieces_ar_3	habitat_farm	ar	يعيش في المزرعة
+pieces_ar_3	habitat_forest	ar	يعيش في الغابة
+pieces_ar_3	habitat_desert	ar	يعيش في الصحراء
+pieces_ar_3	sense_eye	ar	بماذا نرى؟
+pieces_ar_3	sense_ear	ar	بماذا نسمع؟
+pieces_ar_3	sense_nose	ar	بماذا نشمّ؟
+pieces_ar_3	sense_mouth	ar	بماذا نتذوّق؟
+pieces_ar_3	sense_hand	ar	بماذا نلمس؟
+pieces_ar_3	draw_start	ar	هيا نرسم!
+pieces_ar_3	draw_color	ar	اختر لوناً واضغط على الصورة لتلوّنها
+pieces_ar_3	draw_nice	ar	رسمة جميلة!
+pieces_ar_3	draw_done_g	ar	لوّنتِ الصورة كلها! رائعة
+pieces_ar_3	draw_done_b	ar	لوّنتَ الصورة كلها! رائع
+pieces_ar_3	album_hint	ar	اجمع النجوم لتفتح ملصقات جديدة!
+pieces_ar_3	break_title	ar	استراحة قصيرة!
 pieces_ar_3	break_0	ar	هيا نتمطّط مثل القطة!
 pieces_ar_3	break_1	ar	هيا نشرب ماءً!
 pieces_ar_3	break_2	ar	هيا ننظر من النافذة إلى شيء بعيد
@@ -490,7 +507,7 @@ pieces_ar_3	break_4	ar	هيا نغمض عيوننا ونعدّ إلى خمسة
 pieces_ar_3	break_5	ar	هيا نرسم دائرة كبيرة بأيدينا في الهواء
 pieces_ar_3	haraka_a	ar	فتحة
 pieces_ar_3	haraka_i	ar	كسرة
-pieces_ar_3	haraka_u	ar	ضمة
+pieces_ar_4	haraka_u	ar	ضمة
 pieces_en	p_where_letter_en	en	Where is the letter
 pieces_en	p_which_one_en	en	Which one is
 pieces_en	p_tap_letter_en	en	Tap the letter

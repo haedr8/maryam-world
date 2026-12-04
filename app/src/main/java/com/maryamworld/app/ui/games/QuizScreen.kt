@@ -208,7 +208,7 @@ fun VisualView(v: Visual) {
         Visual.None -> {}
         is Visual.Pic -> Pic(v.img, 160.dp)
         is Visual.Scene -> ScenePic(v.img)
-        is Visual.Big -> Text(v.text, fontSize = 72.sp, fontWeight = FontWeight.Bold, color = C.Blue)
+        is Visual.Big -> Text(v.text, fontSize = if (v.text.length > 8) 44.sp else 72.sp, fontWeight = FontWeight.Bold, color = C.Blue, textAlign = TextAlign.Center)
         is Visual.PicText -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Pic(v.img, 110.dp)
             Text(v.text, fontSize = 52.sp, fontWeight = FontWeight.Bold, color = C.Blue)

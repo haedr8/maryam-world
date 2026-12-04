@@ -9,6 +9,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.swipe
+import androidx.compose.ui.geometry.Offset
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -53,6 +57,32 @@ class AllScreensTest {
     private fun waitTag(tag: String, ms: Long = 8_000) = compose.waitUntil(ms) { compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty() }
     private fun exists(tag: String) = compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
     private fun back() { compose.onNodeWithTag("back").performClick(); compose.waitForIdle() }
+
+    /** Draw a line, colour a picture, and open the sticker album. */
+    @Test fun drawingAndStickers() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitTag("setup_name", 30_000)
+            compose.onNodeWithTag("setup_pin").performScrollTo().performTextInput("1234")
+            compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
+            compose.onNodeWithTag("setup_start").performScrollTo().performClick()
+            waitTag("map", 30_000)
+            compose.onNodeWithTag("draw_open").performClick()
+            waitTag("draw_screen")
+            compose.onNodeWithTag("canvas").performScrollTo().performTouchInput { swipe(center - Offset(150f, 100f), center + Offset(150f, 120f), 400) }
+            compose.onNodeWithTag("pick_color_blue").performScrollTo().performClick()
+            compose.onNodeWithTag("canvas").performScrollTo().performTouchInput { swipe(centerLeft + Offset(40f, 0f), centerRight - Offset(40f, 0f), 400) }
+            shot("draw_free")
+            compose.onNodeWithTag("draw_color").performScrollTo().performClick()
+            compose.onNodeWithTag("canvas").performScrollTo().performTouchInput { click(Offset(width * .46f, height * .6f)); click(Offset(width * .1f, height * .2f)) }
+            compose.onNodeWithTag("pick_color_red").performScrollTo().performClick()
+            compose.onNodeWithTag("canvas").performScrollTo().performTouchInput { click(Offset(width * .46f, height * .3f)) }
+            compose.waitForIdle(); shot("draw_coloring")
+            back(); waitTag("map")
+            compose.onNodeWithTag("album_open").performClick()
+            waitTag("album"); shot("album")
+            back(); waitTag("map")
+        }
+    }
 
     /** After some play Maryam asks for a movement break, then the child goes where they wanted. */
     @Test fun movementBreak() {

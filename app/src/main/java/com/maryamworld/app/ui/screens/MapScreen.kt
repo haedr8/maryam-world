@@ -185,10 +185,11 @@ private fun Hero(h: Dp, w: Dp, greet: String, event: MaryamEvent, onParent: () -
         MaryamCharacter(event.mood, h * .96f, Modifier.align(Alignment.BottomEnd).padding(end = w * .02f), sticker = true)
         Pic("books", (h * .26f).coerceAtMost(86.dp), Modifier.align(Alignment.BottomEnd).padding(bottom = 4.dp))
         Column(
-            Modifier.align(Alignment.TopStart).padding(start = if (w > 700.dp) 40.dp else 14.dp, top = h * .1f).widthIn(max = w * .56f),
+            Modifier.align(Alignment.TopStart).padding(start = if (w > 700.dp) 40.dp else 14.dp, top = h * .08f).widthIn(max = w * .56f),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            val big = (w.value * .1f).coerceIn(28f, 76f).sp
+            // the title fits the scene both ways: by its width and by its height (a short, wide scene on tablets and folds)
+            val big = minOf(w.value * .1f, h.value * .16f).coerceIn(26f, 76f).sp
             Box {
                 Text(
                     "عالم مريم\nالتعليمي", textAlign = TextAlign.Center, lineHeight = big * 1.12f,
@@ -204,7 +205,7 @@ private fun Hero(h: Dp, w: Dp, greet: String, event: MaryamEvent, onParent: () -
                 .background(Brush.horizontalGradient(listOf(C.Sun, C.Peach))))
             Text(
                 greet, maxLines = 3, textAlign = TextAlign.Center, color = C.Ink,
-                fontSize = (w.value * .036f).coerceIn(13f, 24f).sp, lineHeight = (w.value * .05f).coerceIn(18f, 32f).sp,
+                fontSize = minOf(w.value * .036f, h.value * .065f).coerceIn(13f, 22f).sp, lineHeight = minOf(w.value * .05f, h.value * .09f).coerceIn(18f, 30f).sp,
                 modifier = Modifier.padding(top = 10.dp).shadow(4.dp, RoundedCornerShape(22.dp), ambientColor = C.Plum, spotColor = C.Plum)
                     .clip(RoundedCornerShape(22.dp)).background(Color.White.copy(alpha = .94f))
                     .padding(horizontal = 14.dp, vertical = 6.dp).testTag("maryam_text"),

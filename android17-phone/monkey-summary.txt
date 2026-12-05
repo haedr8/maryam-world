@@ -1,0 +1,2 @@
+monkey: PASS
+Events injected: 6000

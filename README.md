@@ -20,10 +20,10 @@
 لوحة ولي الأمر (رمز PIN): ملفات عدة أطفال، العمر، وقت اللعب اليومي، الصوت، فتح المناطق، تقرير تطوّر مفصّل مع مقارنة أسبوعية واقتراحات.
 
 ## للمطوّر
-- Kotlin + Jetpack Compose، Room، minSdk 23 (Android 6)، targetSdk 36.
+- Kotlin + Jetpack Compose، Room، minSdk 24 (Android 7)، targetSdk 36.
 - المحتوى في `app/src/main/java/com/maryamworld/app/content/Content.kt`.
 - الصور: `tools/images.tsv` + `tools/render_images.py`. صور مخصّصة في `design/content-images/` تحلّ محل الإيموجي.
 - الأصوات المسجلة (اختياري): `app/src/main/assets/audio/ar/<id>.mp3` و `audio/en/<id>.mp3` تُستخدم بدل نطق الهاتف.
-- كل دفع إلى `main`: بناء + اختبارات وحدة + اختبارات على محاكيات Android 6 و14 (هاتف وتابلت)، والنتائج في فرع `ci-results`، والنسخة التجريبية في Release «dev».
+- كل دفع إلى `main`: بناء + اختبارات وحدة + اختبارات على محاكيات Android 7 و14 (هاتف وتابلت)، والنتائج في فرع `ci-results`، والنسخة التجريبية في Release «dev».
 - نسخة النشر: Actions ← «Release build» (تحتاج أسرار التوقيع).
 - سياسة الخصوصية: `docs/privacy.html`.

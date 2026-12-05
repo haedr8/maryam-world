@@ -58,7 +58,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: android6-phone,   api: 23, profile: pixel_2 }
+          - { name: android7-phone,   api: 24, profile: pixel_2 }
           # a cheap phone: small screen and only 2 GB of memory
           - { name: android11-small,  api: 30, profile: small_phone, ram: 2048M }
           - { name: android14-phone,  api: 34, profile: pixel_6 }

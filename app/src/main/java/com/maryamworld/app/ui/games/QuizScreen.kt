@@ -155,7 +155,7 @@ fun QuizScreen(vm: AppViewModel, child: Child, kind: QuizKind, level: Int, onExi
                     PictureButton("🔁", "العب مرة أخرى", C.Sun, "quiz_again") { auto = false; game++ }
                     PictureButton("▶", "لعبة جديدة", C.Coral, "quiz_next", big = true) { auto = false; nextGame() }
                 }
-                if (auto) Text("⏳ ${arDigits("$left")}", fontSize = 28.sp, color = C.Soft, modifier = Modifier.testTag("quiz_auto_next"))
+                if (auto) Text("⏳ $left", fontSize = 28.sp, color = C.Soft, modifier = Modifier.testTag("quiz_auto_next"))
             } else {
                 BigButton("العب مرة أخرى 🔁", Modifier.widthIn(min = 240.dp), tag = "quiz_again") { game++ }
                 BigButton("رجوع", Modifier.widthIn(min = 240.dp), color = C.White, textColor = C.Ink, tag = "quiz_exit", onClick = onExit)
@@ -165,7 +165,7 @@ fun QuizScreen(vm: AppViewModel, child: Child, kind: QuizKind, level: Int, onExi
         MaryamSays(if (kind in numberKinds) arDigits(q.prompt) else q.prompt, maryam.mood)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             BigButton("🔊 اسمع", color = C.Sky, tag = "quiz_listen") { ask() }
-            Text("${arDigits("${round + 1}")} / ${arDigits("${engine.rounds}")}", style = MaterialTheme.typography.titleMedium)
+            Text("${round + 1} / ${engine.rounds}", style = MaterialTheme.typography.titleMedium)
         }
         VisualView(q.visual)
         val textOnly = q.options.all { it.text != null && it.img == null && it.color == null && it.shape == null }

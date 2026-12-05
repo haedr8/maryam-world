@@ -46,7 +46,6 @@ import com.maryamworld.app.content.Content
 import com.maryamworld.app.data.Child
 import com.maryamworld.app.ui.common.Pic
 import com.maryamworld.app.ui.common.ScenePic
-import com.maryamworld.app.ui.common.arDigits
 import com.maryamworld.app.ui.common.praise
 import com.maryamworld.app.ui.components.BigButton
 import com.maryamworld.app.ui.components.MaryamSays
@@ -91,7 +90,7 @@ private fun StoryTile(s: Content.Story, done: Boolean, night: Boolean, onClick: 
     ) {
         Pic(s.cover, 70.dp)
         Text(s.title, style = MaterialTheme.typography.titleMedium, color = if (night) Color.White else C.Ink, textAlign = TextAlign.Center)
-        Text((if (done) "★ " else "") + "${arDigits("${s.pages.size}")} صفحات", style = MaterialTheme.typography.bodySmall, color = if (night) Color(0xFFC9C1F2) else C.Soft)
+        Text((if (done) "★ " else "") + "${s.pages.size} صفحات", style = MaterialTheme.typography.bodySmall, color = if (night) Color(0xFFC9C1F2) else C.Soft)
     }
 }
 
@@ -221,7 +220,7 @@ fun StoryScreen(vm: AppViewModel, child: Child, storyId: String, onExit: () -> U
                 if (s.bedtime) BigButton("🌙 اسمع والشاشة مطفأة", color = NightCard, textColor = Color.White, tag = "story_dark") {
                     dark = true; if (!playing) playing = true
                 }
-                Text("صفحة ${arDigits("${page + 1}")} من ${arDigits("${s.pages.size}")}", style = MaterialTheme.typography.bodySmall, color = if (s.bedtime) Color(0xFFC9C1F2) else C.Soft)
+                Text("صفحة ${page + 1} من ${s.pages.size}", style = MaterialTheme.typography.bodySmall, color = if (s.bedtime) Color(0xFFC9C1F2) else C.Soft)
             }
         }
     }

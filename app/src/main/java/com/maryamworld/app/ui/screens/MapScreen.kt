@@ -64,7 +64,6 @@ import com.maryamworld.app.Zone
 import com.maryamworld.app.data.AgeGroup
 import com.maryamworld.app.data.Child
 import com.maryamworld.app.ui.common.Pic
-import com.maryamworld.app.ui.common.arDigits
 import com.maryamworld.app.ui.components.squish
 import com.maryamworld.app.ui.maryam.MaryamCharacter
 import com.maryamworld.app.ui.maryam.MaryamEvent
@@ -292,7 +291,7 @@ private fun StatCard(child: Child, modifier: Modifier) {
             Spacer(Modifier.width(6.dp))
             Column {
                 Text("نجومي", color = C.Soft, fontSize = 13.sp)
-                Text(arDigits(child.stars.toString()), color = C.Ink, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.testTag("stars"))
+                Text(child.stars.toString(), color = C.Ink, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.testTag("stars"))
             }
         }
         Box(Modifier.width(2.dp).height(46.dp).background(C.Line))
@@ -332,7 +331,7 @@ private fun ZoneCard(z: Zone, open: Boolean, cardW: Dp, onClick: () -> Unit) {
             Spacer(Modifier.width(8.dp))
             Column(Modifier.weight(1f)) {
                 Text(z.title, color = C.Ink, fontSize = (cardW.value / 11.5f).coerceIn(15f, 22f).sp, fontFamily = Display, lineHeight = 26.sp)
-                Text(if (open) z.subtitle else "🔒 تُفتح عند ${arDigits(z.starsNeeded.toString())} نجوم", color = Color(0xFF5E5A82),
+                Text(if (open) z.subtitle else "🔒 تُفتح عند ${z.starsNeeded} نجوم", color = Color(0xFF5E5A82),
                     fontSize = (cardW.value / 15f).coerceIn(12f, 16f).sp, lineHeight = 18.sp)
             }
             if (roomy) Box(Modifier.padding(start = 6.dp).size(32.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) {

@@ -31,7 +31,6 @@ import com.maryamworld.app.AppViewModel
 import com.maryamworld.app.content.Content
 import com.maryamworld.app.data.Child
 import com.maryamworld.app.ui.common.Pic
-import com.maryamworld.app.ui.common.arDigits
 import com.maryamworld.app.ui.theme.C
 import kotlinx.coroutines.delay
 
@@ -58,14 +57,14 @@ fun AlbumScreen(vm: AppViewModel, child: Child) {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp).testTag("album"),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("⭐ ${arDigits("${child.stars}")}   ·   ملصقاتي ${arDigits("$got")} من ${arDigits("${Stickers.ids.size}")}", style = MaterialTheme.typography.titleLarge)
+        Text("⭐ ${child.stars}   ·   ملصقاتي $got من ${Stickers.ids.size}", style = MaterialTheme.typography.titleLarge)
         if (got < Stickers.ids.size) {
             val need = Stickers.starsFor(got) - child.stars
             LinearProgressIndicator(
                 progress = { 1f - need.toFloat() / Stickers.STARS_PER_STICKER },
                 modifier = Modifier.fillMaxWidth(.7f), color = C.Sun,
             )
-            Text("باقي ${arDigits("$need")} ${if (need == 1) "نجمة" else "نجوم"} للملصق الجديد", style = MaterialTheme.typography.bodyMedium)
+            Text("باقي $need ${if (need == 1) "نجمة" else "نجوم"} للملصق الجديد", style = MaterialTheme.typography.bodyMedium)
         } else Text("جمعت كل الملصقات! 🏆", style = MaterialTheme.typography.titleMedium)
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Stickers.ids.forEachIndexed { i, id ->
@@ -80,7 +79,7 @@ fun AlbumScreen(vm: AppViewModel, child: Child) {
                 ) {
                     Pic(id, 64.dp, description = if (open) name else null,
                         colorFilter = if (open) null else ColorFilter.tint(Color(0x33000000)))
-                    Text(if (open) name else "⭐ ${arDigits("${Stickers.starsFor(i)}")}", style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                    Text(if (open) name else "⭐ ${Stickers.starsFor(i)}", style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
                 }
             }
         }

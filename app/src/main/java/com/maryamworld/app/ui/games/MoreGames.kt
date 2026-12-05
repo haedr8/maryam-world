@@ -219,7 +219,7 @@ fun TapOrderGame(vm: AppViewModel, child: Child, numbers: Boolean, onExit: () ->
                 }
             }
         }
-        Text("${arDigits("${round + 1}")} / ${arDigits("$rounds")}", style = MaterialTheme.typography.titleMedium)
+        Text("${round + 1} / $rounds", style = MaterialTheme.typography.titleMedium)
     }
 }
 
@@ -332,7 +332,7 @@ fun DragGame(vm: AppViewModel, child: Child, taskId: String, onExit: () -> Unit)
                 ) { Pic(id, 62.dp) }
             }
         }
-        Text("بقي ${arDigits("${task.items.size - placed.size}")}", style = MaterialTheme.typography.titleMedium)
+        Text("بقي ${task.items.size - placed.size}", style = MaterialTheme.typography.titleMedium)
         Text("مهام آمنة فقط: لا نار ولا سكاكين ولا كهرباء ولا منظفات.", style = MaterialTheme.typography.bodySmall)
     }
 }
@@ -402,8 +402,8 @@ fun SpotDifferenceGame(vm: AppViewModel, child: Child, onExit: () -> Unit) {
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp).testTag("spot_screen"), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (finished) { FinishCard(child, "اكتشف الاختلاف", maryam, { game++ }, onExit); return@Column }
-        MaryamSays("$intro! (${arDigits("${found.size}")} من ${arDigits("${r.diffs.size}")})", maryam.mood)
-        Text("الجولة ${arDigits("${round + 1}")} من ${arDigits("${rounds}")}", style = MaterialTheme.typography.bodyLarge, color = C.Ink)
+        MaryamSays("$intro! (${found.size} من ${r.diffs.size})", maryam.mood)
+        Text("الجولة ${round + 1} من ${rounds}", style = MaterialTheme.typography.bodyLarge, color = C.Ink)
         val cols = if (cells == 6) 3 else if (cells == 4) 2 else 3
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val wide = maxWidth > 600.dp

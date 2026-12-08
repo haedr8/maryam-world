@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.maryamworld.app/.MainActivity }
+Status: ok
+Activity: com.maryamworld.app/.MainActivity
+ThisTime: 1032
+TotalTime: 1032
+WaitTime: 1036
+Complete

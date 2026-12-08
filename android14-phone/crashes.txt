@@ -1,0 +1,26 @@
+12-08 15:26:56.385   521  2749 E ActivityManager: ANR in com.google.android.apps.nexuslauncher (com.google.android.apps.nexuslauncher/.NexusLauncherActivity)
+12-08 15:26:56.385   521  2749 E ActivityManager: PID: 1071
+12-08 15:26:56.385   521  2749 E ActivityManager: Reason: Input dispatching timed out (Application does not have a focused window)
+12-08 15:26:56.385   521  2749 E ActivityManager: Parent: com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+12-08 15:26:56.385   521  2749 E ActivityManager: ErrorId: 2caf5af6-c912-49f3-9253-f4c99d820a95
+12-08 15:26:56.385   521  2749 E ActivityManager: Frozen: false
+12-08 15:26:56.385   521  2749 E ActivityManager: Load: 7.73 / 1.75 / 0.58
+12-08 15:26:56.385   521  2749 E ActivityManager: ----- Output from /proc/pressure/memory -----
+12-08 15:26:56.385   521  2749 E ActivityManager: some avg10=19.86 avg60=4.74 avg300=1.04 total=3578392
+12-08 15:26:56.385   521  2749 E ActivityManager: full avg10=2.35 avg60=0.54 avg300=0.12 total=593161
+12-08 15:26:56.385   521  2749 E ActivityManager: ----- End output from /proc/pressure/memory -----
+12-08 15:26:56.385   521  2749 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+12-08 15:26:56.385   521  2749 E ActivityManager: some avg10=75.76 avg60=27.88 avg300=6.88 total=22197154
+12-08 15:26:56.385   521  2749 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+12-08 15:26:56.385   521  2749 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+12-08 15:26:56.385   521  2749 E ActivityManager: ----- Output from /proc/pressure/io -----
+12-08 15:26:56.385   521  2749 E ActivityManager: some avg10=15.71 avg60=5.94 avg300=1.51 total=4996826
+12-08 15:26:56.385   521  2749 E ActivityManager: full avg10=0.39 avg60=0.44 avg300=0.13 total=546150
+12-08 15:26:56.385   521  2749 E ActivityManager: ----- End output from /proc/pressure/io -----
+12-08 15:26:56.385   521  2749 E ActivityManager: 
+12-08 15:26:56.385   521  2749 E ActivityManager: CPU usage from 3383ms to -14220ms ago (2026-12-08 15:26:35.385 to 2026-12-08 15:26:52.988):
+12-08 15:26:56.385   521  2749 E ActivityManager:   30% 521/system_server: 22% user + 8.1% kernel / faults: 65449 minor 728 major
+12-08 15:26:56.385   521  2749 E ActivityManager:   12% 1071/com.google.android.apps.nexuslauncher: 6.7% user + 6.1% kernel / faults: 53272 minor 660 major
+12-08 15:26:56.385   521  2749 E ActivityManager:   12% 1426/com.google.android.gms.persistent: 9.3% user + 2.8% kernel / faults: 37307 minor 1530 major
+12-08 15:26:56.385   521  2749 E ActivityManager:   9.6% 1735/com.google.android.googlequicksearchbox:search: 6.9% user + 2.6% kernel / faults: 43187 minor 2447 major
+12-08 15:26:56.385   521  2749 E ActivityManager:   8.5% 1556/com.google.android.inputmethod.latin: 7.1% user + 1.4% kernel / faults: 11836 minor 22 major

@@ -1,0 +1,85 @@
+
+------------------------------------------------------------
+: Project Dependency Updates (report to plain text file)
+------------------------------------------------------------
+
+The following dependencies are using the latest release version:
+ - androidx.room:room-compiler:2.8.5
+ - androidx.room:room-ktx:2.8.5
+ - androidx.room:room-runtime:2.8.5
+ - androidx.test:core:1.7.0
+ - androidx.test:runner:1.7.0
+ - androidx.test.espresso:espresso-core:3.7.0
+ - androidx.test.ext:junit:1.3.0
+ - com.android.tools:desugar_jdk_libs:2.1.5
+ - com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:2.3.15
+ - com.google.devtools.ksp:symbol-processing-api:2.3.15
+ - junit:junit:4.13.2
+ - org.jetbrains.kotlin:compose-group-mapping:2.4.20
+ - org.jetbrains.kotlin:kotlin-klib-commonizer-embeddable:2.4.20
+
+The following dependencies have later release versions:
+ - androidx.activity:activity-compose [1.9.3 -> 1.13.0]
+     https://developer.android.com/jetpack/androidx/releases/activity#1.13.0
+ - androidx.compose:compose-bom [2025.10.01 -> 2026.12.00]
+     https://developer.android.com/jetpack
+ - androidx.compose.foundation:foundation [1.9.4 -> 1.13.1]
+     https://developer.android.com/jetpack/androidx/releases/compose-foundation#1.13.1
+ - androidx.compose.material3:material3 [1.4.0 -> 1.5.0]
+     https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0
+ - androidx.compose.ui:ui [1.9.4 -> 1.13.1]
+     https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.1
+ - androidx.compose.ui:ui-test-junit4 [1.9.4 -> 1.13.1]
+     https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.1
+ - androidx.compose.ui:ui-test-manifest [1.9.4 -> 1.13.1]
+     https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.1
+ - androidx.compose.ui:ui-tooling [1.9.4 -> 1.13.1]
+     https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.1
+ - androidx.compose.ui:ui-tooling-preview [1.9.4 -> 1.13.1]
+     https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.1
+ - androidx.core:core-ktx [1.15.0 -> 1.19.1]
+     https://developer.android.com/jetpack/androidx/releases/core#1.19.1
+ - androidx.lifecycle:lifecycle-runtime-ktx [2.8.7 -> 2.11.1]
+     https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1
+ - androidx.lifecycle:lifecycle-viewmodel-compose [2.8.7 -> 2.11.1]
+     https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1
+ - com.android.application:com.android.application.gradle.plugin [8.13.0 -> 9.5.3]
+     https://developer.android.com/studio/build
+ - com.android.tools.utp:android-device-provider-ddmlib [31.13.0 -> 32.3.3]
+     https://developer.android.com/studio/build
+ - com.android.tools.utp:android-test-plugin-host-additional-test-output [31.13.0 -> 32.3.3]
+     https://developer.android.com/studio/build
+ - com.android.tools.utp:android-test-plugin-host-apk-installer [31.13.0 -> 32.3.3]
+     https://developer.android.com/studio/build
+ - com.android.tools.utp:android-test-plugin-host-coverage [31.13.0 -> 32.3.3]
+     https://developer.android.com/studio/build
+ - com.android.tools.utp:android-test-plugin-host-device-info [31.13.0 -> 32.3.3]
+     https://developer.android.com/studio/build
+ - com.android.tools.utp:android-test-plugin-host-emulator-control [31.13.0 -> 32.3.3]
+     https://developer.android.com/studio/build
+ - com.android.tools.utp:android-test-plugin-host-logcat [31.13.0 -> 32.3.3]
+     https://developer.android.com/studio/build
+ - com.android.tools.utp:android-test-plugin-result-listener-gradle [31.13.0 -> 32.3.3]
+     https://developer.android.com/studio/build
+ - com.github.ben-manes.versions:com.github.ben-manes.versions.gradle.plugin [0.53.0 -> 0.67.0]
+ - org.jetbrains.kotlin:kotlin-build-tools-compat [2.4.20 -> 2.5.0]
+     https://kotlinlang.org/
+ - org.jetbrains.kotlin:kotlin-build-tools-impl [2.4.20 -> 2.5.0]
+     https://kotlinlang.org/
+ - org.jetbrains.kotlin:kotlin-compose-compiler-plugin-embeddable [2.4.20 -> 2.5.0]
+     https://kotlinlang.org/
+ - org.jetbrains.kotlin:kotlin-stdlib [2.4.20 -> 2.5.0]
+     https://kotlinlang.org/
+ - org.jetbrains.kotlin.android:org.jetbrains.kotlin.android.gradle.plugin [2.4.20 -> 2.5.0]
+     https://kotlinlang.org/
+ - org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin [2.4.20 -> 2.5.0]
+     https://kotlinlang.org/
+
+Failed to determine the latest version for the following dependencies (use --info for details):
+ - com.google.testing.platform:android-driver-instrumentation
+ - com.google.testing.platform:android-test-plugin
+ - com.google.testing.platform:core
+ - com.google.testing.platform:launcher
+
+Gradle release-candidate updates:
+ - Gradle: [8.14.3 -> 9.9.3]

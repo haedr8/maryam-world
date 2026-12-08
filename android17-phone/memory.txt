@@ -1,0 +1,40 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 446275 Realtime: 446275
+
+** MEMINFO in pid 4984 [com.maryamworld.app] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    11464    11400        0        0    15212    25052    19054     2135
+  Dalvik Heap     6745     6572        0        0    14768    11168     5616     5552
+ Dalvik Other     9866     5440        0        0    14936                           
+        Stack     1648     1648        0        0     1660                           
+       Ashmem      346      336        0        0      500                           
+    Other dev       13        0       12        0      352                           
+     .so mmap     4074      900       12        0    55164                           
+    .jar mmap     2080        0       36        0    48304                           
+    .apk mmap      792        0        0        0     3512                           
+    .ttf mmap     1161        0      672        0     2020                           
+    .dex mmap    31046    31036        0        0    31904                           
+    .oat mmap       30        0        0        0     1920                           
+    .art mmap     8098     7844        0        0    24116                           
+   Other mmap     2500        4       80        0     6760                           
+        Memfd       19        0        0        0      768                           
+      Unknown      735      724        0        0     2132                           
+        TOTAL    80617    65904      812        0   224028    36220    24670     7687
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    14416                          38884
+         Native Heap:    11400                          15212
+                Code:    33120                         152120
+               Stack:     1648                           1660
+            Graphics:        0                              0
+       Private Other:     6132
+              System:    13901
+             Unknown:                                   16152
+ 
+           TOTAL PSS:    80617            TOTAL RSS:   224028      TOTAL SWAP (KB):        0
+ 
+ Objects

@@ -1,0 +1,1 @@
+crypto=encrypted waited=1x5s

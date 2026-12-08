@@ -1,0 +1,235 @@
+/home/runner/work/maryam-world/maryam-world/app/build.gradle.kts:15: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk = 36
+        ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application or sdk runs on a version of Android that is more
+   recent than your targetSdkVersion specifies that it has been tested with,
+   various compatibility modes kick in. This ensures that your application
+   continues to work, but it may look out of place. For example, if the
+   targetSdkVersion is less than 14, your app may get an option button in the
+   UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+/home/runner/work/maryam-world/maryam-world/app/build.gradle.kts:70: Warning: A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.19.1 [GradleDependency]
+    implementation("androidx.core:core-ktx:1.15.0")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/build.gradle.kts:71: Warning: A newer version of androidx.activity:activity-compose than 1.9.3 is available: 1.13.0 [GradleDependency]
+    implementation("androidx.activity:activity-compose:1.9.3")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/build.gradle.kts:72: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/build.gradle.kts:73: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.7 is available: 2.11.1 [GradleDependency]
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/ui/games/QuizScreen.kt:198: Warning: Using Configuration.screenWidthDp instead of LocalWindowInfo.current.containerSize [ConfigurationScreenWidthHeight from androidx.compose.ui]
+    val k = if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600) 1.4f else 1f
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/ui/screens/ZoneHome.kt:174: Warning: Using Configuration.screenWidthDp instead of LocalWindowInfo.current.containerSize [ConfigurationScreenWidthHeight from androidx.compose.ui]
+        val sw = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ConfigurationScreenWidthHeight":
+   Configuration.screenWidthDp and Configuration.screenHeightDp have different
+   insets behaviour depending on target SDK version, and are rounded to the
+   nearest Dp. This means that using these values in composition to size a
+   layout can result in issues, as these values do not accurately represent
+   the actual available window size. Instead it is recommended to use
+   WindowInfo.containerSize which accurately represents the window size.
+
+   Vendor: Jetpack Compose
+   Identifier: androidx.compose.ui
+   Feedback: https://issuetracker.google.com/issues/new?component=612128
+
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/ui/common/Common.kt:41: Warning: Reading Resources using LocalContext.current.resources [LocalContextResourcesRead from androidx.compose.ui]
+    return remember(key) { idCache.getOrPut(key) { ctx.resources.getIdentifier(key, "drawable", ctx.packageName) } }
+                                                   ~~~~~~~~~~~~~
+
+   Explanation for issues of type "LocalContextResourcesRead":
+   Changes to the Configuration object will not cause
+   LocalContext.current.resources reads to be invalidated, so calls to APIs
+   suchas Resources.getString() will not be updated when the Configuration
+   changes. Instead, use LocalResources.current to retrieve the Resources -
+   this will invalidate callers when the Configuration changes, to ensure that
+   these calls reflect the latest values.
+
+   Vendor: Jetpack Compose
+   Identifier: androidx.compose.ui
+   Feedback: https://issuetracker.google.com/issues/new?component=612128
+
+/home/runner/work/maryam-world/maryam-world/app/src/main/AndroidManifest.xml:6: Warning: The attribute android:dataExtractionRules only applies for Android 12 and higher; since minSdkVersion is API 24 you should also set android:fullBackupContent [DataExtractionRules]
+        android:dataExtractionRules="@xml/data_extraction_rules"
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/ui/games/MoreGames.kt:170: Hint: Prefer mutableIntStateOf instead of mutableStateOf [AutoboxingStateCreation from androidx.compose.runtime]
+    var shake by remember(game, round) { mutableStateOf(-1) }
+                                         ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AutoboxingStateCreation":
+   Calling mutableStateOf<T>() when T is either backed by a primitive type on
+   the JVM or is a value class results in a state implementation that requires
+   all state values to be boxed. This usually causes an additional allocation
+   for each state write, and adds some additional work to auto-unbox values
+   when reading the value of the state. Instead, prefer to use a specialized
+   primitive state implementation for Int, Long, Float, and Double when the
+   state does not need to track null values and does not override the default
+   SnapshotMutationPolicy. See mutableIntStateOf(), mutableLongStateOf(),
+   mutableFloatStateOf(), and mutableDoubleStateOf() for more information.
+
+   Vendor: Jetpack Compose
+   Identifier: androidx.compose.runtime
+   Feedback: https://issuetracker.google.com/issues/new?component=612128
+
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/ui/screens/LearnScreens.kt:338: Warning: Use the KTX function createBitmap instead? [UseKtx]
+    val mask = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/ui/screens/LearnScreens.kt:339: Warning: Use the KTX function createBitmap instead? [UseKtx]
+    val ink = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888)
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/ui/screens/LearnScreens.kt:355: Warning: Use the KTX extension function Bitmap.get instead? [UseKtx]
+                val inL = (mask.getPixel(xx, yy) ushr 24) > 100
+                           ~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/ui/screens/LearnScreens.kt:356: Warning: Use the KTX extension function Bitmap.get instead? [UseKtx]
+                val inI = (ink.getPixel(xx, yy) ushr 24) > 100
+                           ~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:18: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putBoolean("setup_done", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:22: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putLong("current_child", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:27: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putInt("daily_limit", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:32: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putBoolean("breaks", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:37: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putInt("break_every", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:42: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putInt("break_count", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:46: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putBoolean("sound", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:50: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putBoolean("music", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:55: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putBoolean("unlock_all", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:60: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putInt("story_minutes", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:64: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        p.edit().putString("pin_salt", salt).putString("pin_hash", pbkdf2(salt, pin)).putString("pin_algo", "pbkdf2").apply()
+        ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:83: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putInt("pin_fails", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:86: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putLong("pin_locked_until", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:90: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putInt("pin_locks", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:99: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        p.edit().putString("used_day_$childId", t).putInt("used_seconds_$childId", now + n).apply()
+        ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:102: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+    fun resetUsageToday(childId: Long) { p.edit().putInt("used_seconds_$childId", 0).putString("used_day_$childId", today()).apply() }
+                                         ~~~~~~~~
+
+   Explanation for issues of type "UseKtx":
+   The Android KTX libraries decorates the Android platform SDK as well as
+   various libraries with more convenient extension functions available from
+   Kotlin, allowing you to use default parameters, named parameters, and
+   more.
+
+   Available options:
+
+   **remove-defaults** (default is true):
+   Whether to skip arguments that match the defaults provided by the extension.
+
+   Extensions often provide default values for some of the parameters. For example:
+   ```kotlin
+   fun Path.readLines(charset: Charset = Charsets.UTF_8): List<String> { return Files.readAllLines(this, charset) }
+   ```
+   This lint check will by default automatically omit parameters that match the default, so if your code was calling
+
+   ```kotlin
+   Files.readAllLines(file, Charset.UTF_8)
+   ```
+   lint would replace this with
+   ```kotlin
+   file.readLines()
+   ```
+   rather than
+
+   ```kotlin
+   file.readLines(Charset.UTF_8
+   ```
+   You can turn this behavior off using this option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="remove-defaults" value="true" />
+       </issue>
+   </lint>
+   ```
+
+   **require-present** (default is true):
+   Whether to only offer extensions already available.
+
+   This option lets you only have lint suggest extension replacements if those extensions are already available on the class path (in other words, you're already depending on the library containing the extension method.)
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="require-present" value="true" />
+       </issue>
+   </lint>
+   ```
+
+0 errors, 29 warnings, 1 hint

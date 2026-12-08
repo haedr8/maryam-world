@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.maryamworld.app.LogicTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-08T15:23:29.278Z" hostname="ip-10-0-134-233" time="1.55">
+  <properties/>
+  <testcase name="everySentenceHasItsRecording" classname="com.maryamworld.app.LogicTest" time="0.138"/>
+  <testcase name="smallChildrenGetSmallNumbersAndTwoChoices" classname="com.maryamworld.app.LogicTest" time="0.016"/>
+  <testcase name="newCornersAreRecorded" classname="com.maryamworld.app.LogicTest" time="0.001"/>
+  <testcase name="spotTheDifferenceRounds" classname="com.maryamworld.app.LogicTest" time="0.017"/>
+  <testcase name="everyAnimalSoundFileIsThere" classname="com.maryamworld.app.LogicTest" time="0.0"/>
+  <testcase name="mathIsCorrect" classname="com.maryamworld.app.LogicTest" time="0.037"/>
+  <testcase name="reportWeekAndSuggestion" classname="com.maryamworld.app.LogicTest" time="0.05"/>
+  <testcase name="everyQuestionIsAnswerable" classname="com.maryamworld.app.LogicTest" time="0.769"/>
+  <testcase name="adaptiveChoicesFollowTheChild" classname="com.maryamworld.app.LogicTest" time="0.001"/>
+  <testcase name="recordingsMatchTheApp" classname="com.maryamworld.app.LogicTest" time="0.063"/>
+  <testcase name="questionsDoNotRepeatRightAway" classname="com.maryamworld.app.LogicTest" time="0.003"/>
+  <testcase name="contentIsComplete" classname="com.maryamworld.app.LogicTest" time="0.0"/>
+  <testcase name="masteryRules" classname="com.maryamworld.app.LogicTest" time="0.0"/>
+  <testcase name="healthyScreenTime" classname="com.maryamworld.app.LogicTest" time="0.0"/>
+  <testcase name="letterSoundsAreAllDifferent" classname="com.maryamworld.app.LogicTest" time="0.0"/>
+  <testcase name="adaptiveReviewsMistakesThenMovesOn" classname="com.maryamworld.app.LogicTest" time="0.022"/>
+  <testcase name="everyGameLightsItsDoneBadge" classname="com.maryamworld.app.LogicTest" time="0.009"/>
+  <testcase name="newMathIsAnswerable" classname="com.maryamworld.app.LogicTest" time="0.04"/>
+  <testcase name="everySpokenSentenceIsRecorded" classname="com.maryamworld.app.LogicTest" time="0.355"/>
+  <testcase name="dailyLessonFitsTheAge" classname="com.maryamworld.app.LogicTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,1579 @@
+  bash arg: -p
+  bash arg: com.maryamworld.app
+  bash arg: -s
+  bash arg: 7
+  bash arg: --throttle
+  bash arg: 60
+  bash arg: --pct-syskeys
+  bash arg: 0
+  bash arg: --kill-process-after-error
+  bash arg: --pct-appswitch
+  bash arg: 3
+  bash arg: --pct-anyevent
+  bash arg: 0
+  bash arg: -v
+  bash arg: 6000
+args: [-p, com.maryamworld.app, -s, 7, --throttle, 60, --pct-syskeys, 0, --kill-process-after-error, --pct-appswitch, 3, --pct-anyevent, 0, -v, 6000]
+ arg: "-p"
+ arg: "com.maryamworld.app"
+ arg: "-s"
+ arg: "7"
+ arg: "--throttle"
+ arg: "60"
+ arg: "--pct-syskeys"
+ arg: "0"
+ arg: "--kill-process-after-error"
+ arg: "--pct-appswitch"
+ arg: "3"
+ arg: "--pct-anyevent"
+ arg: "0"
+ arg: "-v"
+ arg: "6000"
+data="com.maryamworld.app"
+data="7"
+arg="--throttle" mCurArgData="null" mNextArg=5 argwas="--throttle" nextarg="60"
+data="60"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=7 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--kill-process-after-error" mCurArgData="null" mNextArg=9 argwas="--kill-process-after-error" nextarg="--pct-appswitch"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=10 argwas="--pct-appswitch" nextarg="3"
+data="3"
+arg="--pct-anyevent" mCurArgData="null" mNextArg=12 argwas="--pct-anyevent" nextarg="0"
+data="0"
+:Monkey: seed=7 count=6000
+:AllowPackage: com.maryamworld.app
+:IncludeCategory: android.intent.category.LAUNCHER
+:IncludeCategory: android.intent.category.MONKEY
+// Event percentages:
+//   0: 17.53012%
+//   1: 11.686747%
+//   2: 2.3373494%
+//   3: 17.53012%
+//   4: -0.0%
+//   5: -0.0%
+//   6: 29.216867%
+//   7: 17.53012%
+//   8: -0.0%
+//   9: 3.0%
+//   10: 1.1686747%
+//   11: -0.0%
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(820.0,1376.0)
+:Sending Touch (ACTION_UP): 0:(834.0674,1382.9033)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(452.0,1954.0)
+:Sending Touch (ACTION_UP): 0:(482.23242,2006.5771)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-1.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(36.0,1401.0)
+:Sending Touch (ACTION_UP): 0:(32.87793,1408.6602)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(995.0,488.0)
+:Sending Touch (ACTION_UP): 0:(994.09375,487.2754)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,0.0)
+    //[calendar_time:2026-12-08 15:33:58.489  system_uptime:484362]
+    // Sending event #100
+:Sending Touch (ACTION_DOWN): 0:(645.0,319.0)
+:Sending Touch (ACTION_UP): 0:(642.41504,309.7881)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(445.0,883.0)
+:Sending Touch (ACTION_UP): 0:(453.61914,893.13965)
+:Sending Touch (ACTION_DOWN): 0:(1059.0,1897.0)
+:Sending Touch (ACTION_UP): 0:(1055.209,1892.8242)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(136.0,1147.0)
+:Sending Touch (ACTION_UP): 0:(129.90234,1149.956)
+:Sending Touch (ACTION_DOWN): 0:(0.0,290.0)
+:Sending Touch (ACTION_UP): 0:(51.29883,245.2959)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(500.0,190.0)
+:Sending Touch (ACTION_UP): 0:(569.26074,216.58008)
+:Sending Touch (ACTION_DOWN): 0:(30.0,159.0)
+:Sending Touch (ACTION_UP): 0:(37.8291,159.00098)
+:Sending Touch (ACTION_DOWN): 0:(553.0,557.0)
+:Sending Touch (ACTION_UP): 0:(527.15137,587.1299)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-1.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(971.0,1942.0)
+:Sending Touch (ACTION_UP): 0:(924.22363,1916.584)
+:Sending Touch (ACTION_DOWN): 0:(1.0,257.0)
+:Sending Touch (ACTION_UP): 0:(0.0,220.4873)
+:Sending Touch (ACTION_DOWN): 0:(887.0,803.0)
+:Sending Touch (ACTION_UP): 0:(891.38965,817.1338)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-2.0)
+    //[calendar_time:2026-12-08 15:34:00.744  system_uptime:486596]
+    // Sending event #200
+:Sending Touch (ACTION_DOWN): 0:(615.0,1653.0)
+:Sending Touch (ACTION_UP): 0:(578.18164,1667.5947)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(400.0,844.0)
+:Sending Touch (ACTION_UP): 0:(397.50684,838.8506)
+:Sending Touch (ACTION_DOWN): 0:(309.0,1853.0)
+:Sending Touch (ACTION_UP): 0:(289.7246,1860.3877)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,3.0)
+    //[calendar_time:2026-12-08 15:34:02.470  system_uptime:488322]
+    // Sending event #300
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(833.0,1878.0)
+:Sending Touch (ACTION_UP): 0:(831.86035,1878.623)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(672.0,2041.0)
+:Sending Touch (ACTION_UP): 0:(675.27637,2060.7168)
+:Sending Touch (ACTION_DOWN): 0:(199.0,1159.0)
+:Sending Touch (ACTION_UP): 0:(196.62793,1155.9268)
+:Sending Touch (ACTION_DOWN): 0:(185.0,94.0)
+:Sending Touch (ACTION_UP): 0:(184.15234,99.06445)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(982.0,1135.0)
+:Sending Touch (ACTION_UP): 0:(987.99023,1133.3271)
+:Sending Touch (ACTION_DOWN): 0:(767.0,1237.0)
+:Sending Touch (ACTION_UP): 0:(726.5156,1213.6367)
+:Sending Touch (ACTION_DOWN): 0:(432.0,1557.0)
+:Sending Touch (ACTION_UP): 0:(425.20703,1540.9775)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(785.0,1522.0)
+    //[calendar_time:2026-12-08 15:34:05.233  system_uptime:491086]
+    // Sending event #400
+:Sending Touch (ACTION_UP): 0:(850.34375,1595.419)
+:Sending Touch (ACTION_DOWN): 0:(316.0,1001.0)
+:Sending Touch (ACTION_UP): 0:(306.8379,1053.0605)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(726.0,347.0)
+:Sending Touch (ACTION_UP): 0:(727.89844,347.21582)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,2.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(290.0,1101.0)
+:Sending Touch (ACTION_UP): 0:(287.1963,1084.6475)
+:Sending Touch (ACTION_DOWN): 0:(24.0,1965.0)
+:Sending Touch (ACTION_UP): 0:(23.981445,1967.7881)
+:Sending Touch (ACTION_DOWN): 0:(450.0,40.0)
+:Sending Touch (ACTION_UP): 0:(452.72754,51.512695)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(1028.0,1821.0)
+:Sending Touch (ACTION_UP): 0:(1029.1416,1819.9775)
+:Sending Touch (ACTION_DOWN): 0:(455.0,142.0)
+:Sending Touch (ACTION_UP): 0:(451.61914,157.74414)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-1.0)
+    //[calendar_time:2026-12-08 15:34:07.683  system_uptime:493535]
+    // Sending event #500
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(306.0,1434.0)
+:Sending Touch (ACTION_UP): 0:(302.38184,1411.916)
+:Sending Touch (ACTION_DOWN): 0:(864.0,978.0)
+:Sending Touch (ACTION_UP): 0:(944.76465,934.2129)
+:Sending Touch (ACTION_DOWN): 0:(823.0,2158.0)
+:Sending Touch (ACTION_UP): 0:(776.94434,2103.2803)
+:Sending Touch (ACTION_DOWN): 0:(374.0,2138.0)
+:Sending Touch (ACTION_UP): 0:(366.0625,2144.1445)
+:Sending Touch (ACTION_DOWN): 0:(83.0,880.0)
+:Sending Touch (ACTION_UP): 0:(83.549805,880.52344)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-2.0)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-2.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(440.0,885.0)
+:Sending Touch (ACTION_UP): 0:(441.28027,875.4971)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
+    //[calendar_time:2026-12-08 15:34:10.232  system_uptime:496084]
+    // Sending event #600
+:Sending Touch (ACTION_DOWN): 0:(232.0,1131.0)
+:Sending Touch (ACTION_UP): 0:(225.75,1134.0195)
+:Sending Touch (ACTION_DOWN): 0:(399.0,395.0)
+:Sending Touch (ACTION_UP): 0:(396.79297,401.9668)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(830.0,1665.0)
+:Sending Touch (ACTION_UP): 0:(837.3926,1667.998)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(594.0,837.0)
+:Sending Touch (ACTION_UP): 0:(601.833,834.19727)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(2.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(829.0,426.0)
+:Sending Touch (ACTION_UP): 0:(817.4326,423.40332)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(13.0,833.0)
+:Sending Touch (ACTION_UP): 0:(20.993164,849.0176)
+    //[calendar_time:2026-12-08 15:34:14.024  system_uptime:499876]
+    // Sending event #700
+    //[calendar_time:2026-12-08 15:34:14.096  system_uptime:499948]
+    // Sending event #700
+:Sending Touch (ACTION_DOWN): 0:(415.0,273.0)
+:Sending Touch (ACTION_UP): 0:(415.58984,273.73145)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(1004.0,1201.0)
+:Sending Touch (ACTION_UP): 0:(1063.748,1227.2031)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(944.0,882.0)
+:Sending Touch (ACTION_UP): 0:(955.48926,875.6113)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(176.0,1258.0)
+:Sending Touch (ACTION_UP): 0:(182.23438,1262.5957)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-4.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-4.0)
+    //[calendar_time:2026-12-08 15:34:16.757  system_uptime:502609]
+    // Sending event #800
+    //[calendar_time:2026-12-08 15:34:16.817  system_uptime:502669]
+    // Sending event #800
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(611.0,374.0)
+:Sending Touch (ACTION_UP): 0:(593.1865,380.1953)
+:Sending Touch (ACTION_DOWN): 0:(87.0,61.0)
+:Sending Touch (ACTION_UP): 0:(95.63281,82.59766)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(35.0,1268.0)
+:Sending Touch (ACTION_UP): 0:(35.893555,1274.8271)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(548.0,2057.0)
+:Sending Touch (ACTION_UP): 0:(613.41016,2013.1084)
+:Sending Touch (ACTION_DOWN): 0:(360.0,2004.0)
+:Sending Touch (ACTION_UP): 0:(360.4961,2005.4736)
+:Sending Touch (ACTION_DOWN): 0:(749.0,630.0)
+:Sending Touch (ACTION_UP): 0:(743.70215,609.9922)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(62.0,327.0)
+:Sending Touch (ACTION_UP): 0:(26.551758,306.27832)
+:Sending Touch (ACTION_DOWN): 0:(125.0,938.0)
+:Sending Touch (ACTION_UP): 0:(135.08594,918.27344)
+:Sending Touch (ACTION_DOWN): 0:(604.0,2145.0)
+    //[calendar_time:2026-12-08 15:34:20.485  system_uptime:506337]
+    // Sending event #900
+:Sending Touch (ACTION_UP): 0:(623.6201,2201.0352)
+:Sending Touch (ACTION_DOWN): 0:(304.0,490.0)
+:Sending Touch (ACTION_UP): 0:(310.52637,490.53418)
+:Sending Touch (ACTION_DOWN): 0:(231.0,1045.0)
+:Sending Touch (ACTION_UP): 0:(203.77148,1022.11914)
+:Sending Touch (ACTION_DOWN): 0:(554.0,591.0)
+:Sending Touch (ACTION_UP): 0:(554.7168,592.99023)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(990.0,1068.0)
+:Sending Touch (ACTION_UP): 0:(983.9502,1067.917)
+:Sending Touch (ACTION_DOWN): 0:(529.0,1703.0)
+:Sending Touch (ACTION_UP): 0:(531.1719,1702.208)
+:Sending Touch (ACTION_DOWN): 0:(259.0,1832.0)
+:Sending Touch (ACTION_UP): 0:(300.5996,1785.1758)
+:Sending Touch (ACTION_DOWN): 0:(377.0,545.0)
+:Sending Touch (ACTION_UP): 0:(327.26758,555.6543)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(948.0,1954.0)
+:Sending Touch (ACTION_UP): 0:(944.42676,1946.0645)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(883.0,1020.0)
+:Sending Touch (ACTION_UP): 0:(845.51953,963.1162)
+    //[calendar_time:2026-12-08 15:34:22.846  system_uptime:508698]
+    // Sending event #1000
+    //[calendar_time:2026-12-08 15:34:22.906  system_uptime:508758]
+    // Sending event #1000
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(838.0,1761.0)
+:Sending Touch (ACTION_UP): 0:(836.8008,1756.3369)
+:Sending Touch (ACTION_DOWN): 0:(803.0,1158.0)
+:Sending Touch (ACTION_UP): 0:(805.6035,1089.7988)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(184.0,1092.0)
+:Sending Touch (ACTION_UP): 0:(282.33887,1115.3984)
+:Sending Touch (ACTION_DOWN): 0:(116.0,973.0)
+:Sending Touch (ACTION_UP): 0:(92.56152,946.54297)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(252.0,1334.0)
+:Sending Touch (ACTION_UP): 0:(270.32715,1306.1494)
+:Sending Touch (ACTION_DOWN): 0:(425.0,1888.0)
+:Sending Touch (ACTION_UP): 0:(376.7832,1938.1914)
+:Sending Touch (ACTION_DOWN): 0:(942.0,1268.0)
+:Sending Touch (ACTION_UP): 0:(943.6631,1267.459)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,1.0)
+    //[calendar_time:2026-12-08 15:34:24.211  system_uptime:510063]
+    // Sending event #1100
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(741.0,1203.0)
+:Sending Touch (ACTION_UP): 0:(761.8467,1204.8086)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(325.0,657.0)
+:Sending Touch (ACTION_UP): 0:(236.73828,620.73535)
+:Sending Touch (ACTION_DOWN): 0:(155.0,789.0)
+:Sending Touch (ACTION_UP): 0:(215.36328,725.2637)
+:Sending Touch (ACTION_DOWN): 0:(292.0,982.0)
+:Sending Touch (ACTION_UP): 0:(187.21973,1023.24023)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(807.0,1031.0)
+    //[calendar_time:2026-12-08 15:34:26.136  system_uptime:511988]
+    // Sending event #1200
+:Sending Touch (ACTION_UP): 0:(740.46484,961.9512)
+:Sending Touch (ACTION_DOWN): 0:(766.0,1006.0)
+:Sending Touch (ACTION_UP): 0:(756.0596,998.9551)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-3.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(449.0,637.0)
+:Sending Touch (ACTION_UP): 0:(467.36523,645.0879)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(335.0,1794.0)
+:Sending Touch (ACTION_UP): 0:(315.03418,1805.3799)
+:Sending Touch (ACTION_DOWN): 0:(773.0,831.0)
+:Sending Touch (ACTION_UP): 0:(792.19824,771.8545)
+:Sending Touch (ACTION_DOWN): 0:(875.0,1064.0)
+:Sending Touch (ACTION_UP): 0:(859.64355,1061.0449)
+:Sending Touch (ACTION_DOWN): 0:(830.0,1934.0)
+    //[calendar_time:2026-12-08 15:34:28.222  system_uptime:514074]
+    // Sending event #1300
+:Sending Touch (ACTION_UP): 0:(872.8789,1872.4346)
+:Sending Touch (ACTION_DOWN): 0:(193.0,1585.0)
+:Sending Touch (ACTION_UP): 0:(199.78223,1578.4795)
+:Sending Touch (ACTION_DOWN): 0:(944.0,1692.0)
+:Sending Touch (ACTION_UP): 0:(944.55176,1693.6963)
+:Sending Touch (ACTION_DOWN): 0:(0.0,912.0)
+:Sending Touch (ACTION_UP): 0:(0.796875,898.3457)
+:Sending Touch (ACTION_DOWN): 0:(560.0,525.0)
+:Sending Touch (ACTION_UP): 0:(562.8496,530.89746)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(875.0,387.0)
+:Sending Touch (ACTION_UP): 0:(870.6406,383.13965)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(1041.0,1517.0)
+:Sending Touch (ACTION_UP): 0:(1030.9502,1468.3926)
+:Sending Touch (ACTION_DOWN): 0:(398.0,1472.0)
+:Sending Touch (ACTION_UP): 0:(407.33105,1479.6475)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-4.0)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(1061.0,1291.0)
+:Sending Touch (ACTION_UP): 0:(1009.2666,1288.6445)
+:Sending Touch (ACTION_DOWN): 0:(613.0,206.0)
+:Sending Touch (ACTION_UP): 0:(614.91797,202.63477)
+:Sending Touch (ACTION_DOWN): 0:(324.0,1603.0)
+:Sending Touch (ACTION_UP): 0:(383.71875,1698.7705)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,1.0)
+    //[calendar_time:2026-12-08 15:34:30.354  system_uptime:516206]
+    // Sending event #1400
+:Sending Trackball (ACTION_MOVE): 0:(1.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(142.0,918.0)
+:Sending Touch (ACTION_UP): 0:(166.83789,938.96484)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(849.0,530.0)
+:Sending Touch (ACTION_UP): 0:(848.80176,530.0791)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(910.0,1313.0)
+:Sending Touch (ACTION_UP): 0:(899.8086,1297.918)
+:Sending Touch (ACTION_DOWN): 0:(283.0,140.0)
+:Sending Touch (ACTION_UP): 0:(283.94434,142.71973)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-4.0)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(44.0,578.0)
+:Sending Touch (ACTION_UP): 0:(43.960938,578.77344)
+:Sending Touch (ACTION_DOWN): 0:(601.0,1403.0)
+:Sending Touch (ACTION_UP): 0:(593.40137,1385.5742)
+:Sending Touch (ACTION_DOWN): 0:(118.0,802.0)
+:Sending Touch (ACTION_UP): 0:(126.836914,797.86523)
+:Sending Touch (ACTION_DOWN): 0:(988.0,39.0)
+:Sending Touch (ACTION_UP): 0:(924.2334,22.902344)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-5.0)
+    //[calendar_time:2026-12-08 15:34:32.847  system_uptime:518699]
+    // Sending event #1500
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,3.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(469.0,2175.0)
+:Sending Touch (ACTION_UP): 0:(479.54004,2173.1963)
+:Sending Touch (ACTION_DOWN): 0:(46.0,725.0)
+:Sending Touch (ACTION_UP): 0:(59.24121,738.5703)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(0.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(856.0,1554.0)
+:Sending Touch (ACTION_UP): 0:(864.63574,1566.1201)
+    // Rejecting start of Intent { act=android.intent.action.MAIN cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.latin.preference.SettingsActivity } in package com.google.android.inputmethod.latin
+:Sending Touch (ACTION_DOWN): 0:(1019.0,2163.0)
+:Sending Touch (ACTION_UP): 0:(1035.5918,2166.46)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(953.0,2181.0)
+:Sending Touch (ACTION_UP): 0:(958.0947,2181.079)
+:Sending Touch (ACTION_DOWN): 0:(702.0,2058.0)
+:Sending Touch (ACTION_UP): 0:(662.49023,2093.583)
+:Sending Touch (ACTION_DOWN): 0:(115.0,157.0)
+:Sending Touch (ACTION_UP): 0:(123.17383,161.79102)
+:Sending Touch (ACTION_DOWN): 0:(848.0,117.0)
+:Sending Touch (ACTION_UP): 0:(849.6367,168.99902)
+    //[calendar_time:2026-12-08 15:34:34.195  system_uptime:520047]
+    // Sending event #1600
+    //[calendar_time:2026-12-08 15:34:34.255  system_uptime:520107]
+    // Sending event #1600
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(796.0,962.0)
+:Sending Touch (ACTION_UP): 0:(799.62305,965.9346)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(129.0,955.0)
+:Sending Touch (ACTION_UP): 0:(55.16797,855.1201)
+:Sending Touch (ACTION_DOWN): 0:(537.0,1785.0)
+:Sending Touch (ACTION_UP): 0:(573.5908,1774.79)
+:Sending Touch (ACTION_DOWN): 0:(390.0,436.0)
+:Sending Touch (ACTION_UP): 0:(411.46973,489.6631)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(401.0,29.0)
+:Sending Touch (ACTION_UP): 0:(398.6875,26.67871)
+:Sending Touch (ACTION_DOWN): 0:(764.0,2011.0)
+:Sending Touch (ACTION_UP): 0:(762.03906,2005.7979)
+:Sending Touch (ACTION_DOWN): 0:(843.0,954.0)
+:Sending Touch (ACTION_UP): 0:(849.3789,954.08984)
+:Sending Touch (ACTION_DOWN): 0:(1022.0,1397.0)
+:Sending Touch (ACTION_UP): 0:(1020.9785,1396.4258)
+:Sending Touch (ACTION_DOWN): 0:(400.0,4.0)
+:Sending Touch (ACTION_UP): 0:(410.7129,0.0)
+:Sending Touch (ACTION_DOWN): 0:(260.0,1725.0)
+:Sending Touch (ACTION_UP): 0:(248.88867,1713.9951)
+    //[calendar_time:2026-12-08 15:34:36.234  system_uptime:522086]
+    // Sending event #1700
+    //[calendar_time:2026-12-08 15:34:36.294  system_uptime:522146]
+    // Sending event #1700
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(1042.0,1702.0)
+:Sending Touch (ACTION_UP): 0:(1029.0576,1720.165)
+:Sending Touch (ACTION_DOWN): 0:(0.0,1141.0)
+:Sending Touch (ACTION_UP): 0:(6.4160156,1138.6318)
+:Sending Touch (ACTION_DOWN): 0:(159.0,2047.0)
+:Sending Touch (ACTION_UP): 0:(146.6543,2049.4014)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,2.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(729.0,869.0)
+:Sending Touch (ACTION_UP): 0:(735.33594,863.4707)
+:Sending Touch (ACTION_DOWN): 0:(872.0,409.0)
+:Sending Touch (ACTION_UP): 0:(881.13477,427.3291)
+:Sending Touch (ACTION_DOWN): 0:(921.0,527.0)
+:Sending Touch (ACTION_UP): 0:(903.9697,526.04297)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(415.0,182.0)
+:Sending Touch (ACTION_UP): 0:(379.4922,106.240234)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(88.0,2074.0)
+:Sending Touch (ACTION_UP): 0:(93.16504,2073.627)
+:Sending Touch (ACTION_DOWN): 0:(365.0,2100.0)
+:Sending Touch (ACTION_UP): 0:(364.81836,2088.4375)
+    //[calendar_time:2026-12-08 15:34:37.728  system_uptime:523580]
+    // Sending event #1800
+    //[calendar_time:2026-12-08 15:34:37.788  system_uptime:523641]
+    // Sending event #1800
+:Sending Touch (ACTION_DOWN): 0:(87.0,177.0)
+:Sending Touch (ACTION_UP): 0:(86.09082,181.12305)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(4.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(869.0,201.0)
+:Sending Touch (ACTION_UP): 0:(857.83203,223.86035)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(832.0,753.0)
+:Sending Touch (ACTION_UP): 0:(834.4971,757.6094)
+:Sending Touch (ACTION_DOWN): 0:(431.0,240.0)
+:Sending Touch (ACTION_UP): 0:(454.23535,222.71289)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-1.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,1.0)
+    //[calendar_time:2026-12-08 15:34:39.574  system_uptime:525426]
+    // Sending event #1900
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(380.0,277.0)
+:Sending Touch (ACTION_UP): 0:(380.58008,272.76855)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(2.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(950.0,1559.0)
+:Sending Touch (ACTION_UP): 0:(959.16406,1559.5352)
+:Sending Touch (ACTION_DOWN): 0:(991.0,1477.0)
+:Sending Touch (ACTION_UP): 0:(997.67676,1467.125)
+:Sending Touch (ACTION_DOWN): 0:(734.0,957.0)
+:Sending Touch (ACTION_UP): 0:(734.334,956.30273)
+:Sending Touch (ACTION_DOWN): 0:(405.0,763.0)
+:Sending Touch (ACTION_UP): 0:(400.7881,757.24023)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(725.0,798.0)
+:Sending Touch (ACTION_UP): 0:(705.55566,793.64844)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(931.0,351.0)
+:Sending Touch (ACTION_UP): 0:(915.0918,352.07227)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(605.0,1616.0)
+:Sending Touch (ACTION_UP): 0:(605.166,1621.5713)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(577.0,1709.0)
+:Sending Touch (ACTION_UP): 0:(606.04785,1708.7646)
+:Sending Touch (ACTION_DOWN): 0:(956.0,1459.0)
+:Sending Touch (ACTION_UP): 0:(942.79785,1457.4912)
+:Sending Touch (ACTION_DOWN): 0:(736.0,1291.0)
+:Sending Touch (ACTION_UP): 0:(733.6846,1289.7598)
+:Sending Touch (ACTION_DOWN): 0:(813.0,935.0)
+    //[calendar_time:2026-12-08 15:34:43.394  system_uptime:529246]
+    // Sending event #2000
+:Sending Touch (ACTION_UP): 0:(803.2949,934.97363)
+:Sending Touch (ACTION_DOWN): 0:(789.0,1248.0)
+:Sending Touch (ACTION_UP): 0:(781.0957,1260.1191)
+:Sending Touch (ACTION_DOWN): 0:(113.0,867.0)
+:Sending Touch (ACTION_UP): 0:(112.36035,871.0459)
+:Sending Touch (ACTION_DOWN): 0:(232.0,1417.0)
+:Sending Touch (ACTION_UP): 0:(238.09277,1411.5742)
+:Sending Touch (ACTION_DOWN): 0:(867.0,93.0)
+:Sending Touch (ACTION_UP): 0:(885.44727,68.774414)
+:Sending Touch (ACTION_DOWN): 0:(212.0,1966.0)
+:Sending Touch (ACTION_UP): 0:(221.95215,1954.3428)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(351.0,579.0)
+:Sending Touch (ACTION_UP): 0:(390.1875,668.4209)
+:Sending Touch (ACTION_DOWN): 0:(953.0,1961.0)
+:Sending Touch (ACTION_UP): 0:(955.50586,1946.1631)
+:Sending Touch (ACTION_DOWN): 0:(1066.0,971.0)
+:Sending Touch (ACTION_UP): 0:(1050.0342,991.60645)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(513.0,155.0)
+:Sending Touch (ACTION_UP): 0:(527.4922,140.72363)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(689.0,1732.0)
+:Sending Touch (ACTION_UP): 0:(695.1035,1730.6709)
+:Sending Touch (ACTION_DOWN): 0:(727.0,1172.0)
+:Sending Touch (ACTION_UP): 0:(691.7832,1200.7012)
+:Sending Touch (ACTION_DOWN): 0:(1063.0,1334.0)
+:Sending Touch (ACTION_UP): 0:(1080.0,1232.5625)
+:Sending Touch (ACTION_DOWN): 0:(196.0,1355.0)
+    //[calendar_time:2026-12-08 15:34:45.588  system_uptime:531440]
+    // Sending event #2100
+:Sending Touch (ACTION_UP): 0:(273.20117,1450.0615)
+:Sending Touch (ACTION_DOWN): 0:(294.0,61.0)
+:Sending Touch (ACTION_UP): 0:(304.8047,61.490234)
+:Sending Touch (ACTION_DOWN): 0:(1010.0,1754.0)
+:Sending Touch (ACTION_UP): 0:(999.9453,1751.043)
+:Sending Touch (ACTION_DOWN): 0:(203.0,1190.0)
+:Sending Touch (ACTION_UP): 0:(195.90039,1205.625)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(342.0,1640.0)
+:Sending Touch (ACTION_UP): 0:(346.8457,1640.0391)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(219.0,1826.0)
+:Sending Touch (ACTION_UP): 0:(226.66699,1821.0762)
+:Sending Touch (ACTION_DOWN): 0:(1040.0,915.0)
+:Sending Touch (ACTION_UP): 0:(1040.7754,909.76074)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(642.0,1645.0)
+:Sending Touch (ACTION_UP): 0:(643.52246,1635.6152)
+:Sending Touch (ACTION_DOWN): 0:(307.0,1113.0)
+:Sending Touch (ACTION_UP): 0:(301.05078,1131.1357)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(611.0,101.0)
+    //[calendar_time:2026-12-08 15:34:48.227  system_uptime:534079]
+    // Sending event #2200
+:Sending Touch (ACTION_UP): 0:(619.08984,143.57324)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(985.0,1811.0)
+:Sending Touch (ACTION_UP): 0:(974.0918,1826.2969)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(36.0,921.0)
+:Sending Touch (ACTION_UP): 0:(43.328125,927.5625)
+:Sending Touch (ACTION_DOWN): 0:(252.0,1172.0)
+:Sending Touch (ACTION_UP): 0:(251.18945,1150.0137)
+:Sending Touch (ACTION_DOWN): 0:(457.0,1716.0)
+:Sending Touch (ACTION_UP): 0:(489.17285,1843.8281)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(365.0,576.0)
+:Sending Touch (ACTION_UP): 0:(358.7832,589.20996)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+    //[calendar_time:2026-12-08 15:34:50.151  system_uptime:536003]
+    // Sending event #2300
+:Sending Touch (ACTION_DOWN): 0:(677.0,555.0)
+:Sending Touch (ACTION_UP): 0:(684.81445,560.2793)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(683.0,1046.0)
+:Sending Touch (ACTION_UP): 0:(685.6592,1034.6885)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(313.0,353.0)
+:Sending Touch (ACTION_UP): 0:(230.29785,381.37695)
+:Sending Touch (ACTION_DOWN): 0:(694.0,1728.0)
+:Sending Touch (ACTION_UP): 0:(653.68164,1752.5889)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(621.0,1180.0)
+:Sending Touch (ACTION_UP): 0:(621.2959,1185.7275)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(1065.0,2163.0)
+:Sending Touch (ACTION_UP): 0:(1063.5137,2169.7666)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-5.0)
+    //[calendar_time:2026-12-08 15:34:52.262  system_uptime:538114]
+    // Sending event #2400
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(1037.0,1974.0)
+:Sending Touch (ACTION_UP): 0:(1031.2256,1984.9082)
+:Sending Touch (ACTION_DOWN): 0:(292.0,371.0)
+:Sending Touch (ACTION_UP): 0:(260.36914,412.65234)
+:Sending Touch (ACTION_DOWN): 0:(65.0,2038.0)
+:Sending Touch (ACTION_UP): 0:(73.32324,2040.6846)
+:Sending Touch (ACTION_DOWN): 0:(676.0,651.0)
+:Sending Touch (ACTION_UP): 0:(676.874,651.6201)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(1056.0,1459.0)
+    //[calendar_time:2026-12-08 15:34:53.613  system_uptime:539465]
+    // Sending event #2500
+:Sending Touch (ACTION_UP): 0:(1009.32324,1399.4424)
+:Sending Touch (ACTION_DOWN): 0:(26.0,293.0)
+:Sending Touch (ACTION_UP): 0:(0.0,203.91113)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(148.0,111.0)
+:Sending Touch (ACTION_UP): 0:(147.84863,103.481445)
+:Sending Touch (ACTION_DOWN): 0:(119.0,171.0)
+:Sending Touch (ACTION_UP): 0:(149.45215,128.47852)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(730.0,265.0)
+:Sending Touch (ACTION_UP): 0:(757.5176,222.7461)
+:Sending Touch (ACTION_DOWN): 0:(122.0,1438.0)
+:Sending Touch (ACTION_UP): 0:(132.12207,1404.2637)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(794.0,148.0)
+:Sending Touch (ACTION_UP): 0:(799.7471,160.27344)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(261.0,379.0)
+:Sending Touch (ACTION_UP): 0:(267.9375,396.99805)
+:Sending Touch (ACTION_DOWN): 0:(459.0,1020.0)
+:Sending Touch (ACTION_UP): 0:(420.9912,1047.8438)
+:Sending Touch (ACTION_DOWN): 0:(1033.0,549.0)
+:Sending Touch (ACTION_UP): 0:(1037.2275,559.5)
+:Sending Touch (ACTION_DOWN): 0:(142.0,2157.0)
+    //[calendar_time:2026-12-08 15:34:59.641  system_uptime:545493]
+    // Sending event #2600
+:Sending Touch (ACTION_UP): 0:(224.05957,2112.3818)
+:Sending Touch (ACTION_DOWN): 0:(29.0,1031.0)
+:Sending Touch (ACTION_UP): 0:(32.68164,1030.2754)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,0.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(698.0,1527.0)
+:Sending Touch (ACTION_UP): 0:(793.625,1640.3721)
+    // Rejecting start of Intent { act=android.intent.action.MAIN cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.latin.preference.SettingsActivity } in package com.google.android.inputmethod.latin
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(835.0,1085.0)
+:Sending Touch (ACTION_UP): 0:(847.71484,1084.708)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(317.0,1555.0)
+:Sending Touch (ACTION_UP): 0:(311.79883,1555.4824)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(667.0,1227.0)
+:Sending Touch (ACTION_UP): 0:(689.5488,1207.1113)
+:Sending Touch (ACTION_DOWN): 0:(586.0,1755.0)
+:Sending Touch (ACTION_UP): 0:(584.3467,1743.4082)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,1.0)
+    //[calendar_time:2026-12-08 15:35:03.266  system_uptime:549118]
+    // Sending event #2700
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(48.0,1092.0)
+:Sending Touch (ACTION_UP): 0:(48.918945,1088.0322)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(609.0,1829.0)
+:Sending Touch (ACTION_UP): 0:(612.7031,1843.4854)
+:Sending Touch (ACTION_DOWN): 0:(991.0,134.0)
+:Sending Touch (ACTION_UP): 0:(994.4531,130.52246)
+:Sending Touch (ACTION_DOWN): 0:(996.0,1467.0)
+:Sending Touch (ACTION_UP): 0:(985.33203,1469.3193)
+:Sending Touch (ACTION_DOWN): 0:(952.0,361.0)
+:Sending Touch (ACTION_UP): 0:(945.2285,374.73535)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(988.0,1847.0)
+:Sending Touch (ACTION_UP): 0:(986.68945,1860.2256)
+:Sending Touch (ACTION_DOWN): 0:(129.0,1324.0)
+:Sending Touch (ACTION_UP): 0:(191.3916,1248.1602)
+:Sending Touch (ACTION_DOWN): 0:(503.0,1099.0)
+:Sending Touch (ACTION_UP): 0:(493.91406,1106.71)
+:Sending Touch (ACTION_DOWN): 0:(847.0,1282.0)
+    //[calendar_time:2026-12-08 15:35:05.412  system_uptime:551264]
+    // Sending event #2800
+:Sending Touch (ACTION_UP): 0:(840.23047,1289.6982)
+:Sending Touch (ACTION_DOWN): 0:(301.0,472.0)
+:Sending Touch (ACTION_UP): 0:(289.5293,489.95996)
+:Sending Touch (ACTION_DOWN): 0:(677.0,1164.0)
+:Sending Touch (ACTION_UP): 0:(716.9004,1159.3408)
+:Sending Touch (ACTION_DOWN): 0:(28.0,1169.0)
+:Sending Touch (ACTION_UP): 0:(69.663086,1169.1016)
+:Sending Touch (ACTION_DOWN): 0:(163.0,1002.0)
+:Sending Touch (ACTION_UP): 0:(183.40137,1010.3154)
+:Sending Touch (ACTION_DOWN): 0:(227.0,1918.0)
+:Sending Touch (ACTION_UP): 0:(219.61133,1915.6494)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(98.0,538.0)
+:Sending Touch (ACTION_UP): 0:(88.6084,519.41113)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(730.0,379.0)
+:Sending Touch (ACTION_UP): 0:(724.4619,361.2588)
+:Sending Touch (ACTION_DOWN): 0:(348.0,1825.0)
+:Sending Touch (ACTION_UP): 0:(386.35352,1873.8037)
+:Sending Touch (ACTION_DOWN): 0:(544.0,240.0)
+:Sending Touch (ACTION_UP): 0:(549.49414,238.32422)
+:Sending Touch (ACTION_DOWN): 0:(371.0,1620.0)
+:Sending Touch (ACTION_UP): 0:(359.50977,1614.6133)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-2.0)
+    //[calendar_time:2026-12-08 15:35:07.473  system_uptime:553325]
+    // Sending event #2900
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-5.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(78.0,537.0)
+:Sending Touch (ACTION_UP): 0:(77.77246,536.63965)
+:Sending Touch (ACTION_DOWN): 0:(754.0,1782.0)
+:Sending Touch (ACTION_UP): 0:(787.626,1825.1875)
+:Sending Touch (ACTION_DOWN): 0:(883.0,364.0)
+:Sending Touch (ACTION_UP): 0:(865.209,391.38477)
+:Sending Touch (ACTION_DOWN): 0:(528.0,258.0)
+:Sending Touch (ACTION_UP): 0:(515.0908,266.4541)
+:Sending Touch (ACTION_DOWN): 0:(1000.0,1423.0)
+:Sending Touch (ACTION_UP): 0:(1001.9629,1430.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(767.0,1944.0)
+:Sending Touch (ACTION_UP): 0:(770.3799,1945.0508)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,1.0)
+    //[calendar_time:2026-12-08 15:35:09.813  system_uptime:555668]
+    // Sending event #3000
+:Sending Trackball (ACTION_MOVE): 0:(2.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,2.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(569.0,2000.0)
+:Sending Touch (ACTION_UP): 0:(574.40625,2019.2256)
+:Sending Touch (ACTION_DOWN): 0:(585.0,999.0)
+:Sending Touch (ACTION_UP): 0:(584.42773,998.79297)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(38.0,494.0)
+:Sending Touch (ACTION_UP): 0:(53.3916,487.1162)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-4.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(634.0,249.0)
+:Sending Touch (ACTION_UP): 0:(631.9551,252.29297)
+:Sending Touch (ACTION_DOWN): 0:(667.0,343.0)
+:Sending Touch (ACTION_UP): 0:(657.7383,339.60645)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-4.0)
+    //[calendar_time:2026-12-08 15:35:11.216  system_uptime:557068]
+    // Sending event #3100
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(204.0,1877.0)
+:Sending Touch (ACTION_UP): 0:(291.042,1898.043)
+:Sending Touch (ACTION_DOWN): 0:(952.0,1742.0)
+:Sending Touch (ACTION_UP): 0:(961.63086,1745.3936)
+:Sending Touch (ACTION_DOWN): 0:(895.0,164.0)
+:Sending Touch (ACTION_UP): 0:(881.1387,175.07715)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(949.0,343.0)
+:Sending Touch (ACTION_UP): 0:(954.7803,326.04102)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(316.0,429.0)
+:Sending Touch (ACTION_UP): 0:(315.2129,424.3506)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(379.0,932.0)
+:Sending Touch (ACTION_UP): 0:(385.49316,934.88086)
+:Sending Touch (ACTION_DOWN): 0:(207.0,38.0)
+:Sending Touch (ACTION_UP): 0:(209.68652,41.828125)
+:Sending Touch (ACTION_DOWN): 0:(883.0,1979.0)
+:Sending Touch (ACTION_UP): 0:(815.1709,1946.5723)
+:Sending Touch (ACTION_DOWN): 0:(943.0,1174.0)
+:Sending Touch (ACTION_UP): 0:(921.28906,1144.0303)
+:Sending Touch (ACTION_DOWN): 0:(373.0,1699.0)
+:Sending Touch (ACTION_UP): 0:(361.4629,1684.1064)
+    //[calendar_time:2026-12-08 15:35:13.416  system_uptime:559268]
+    // Sending event #3200
+:Sending Trackball (ACTION_MOVE): 0:(2.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(83.0,1267.0)
+:Sending Touch (ACTION_UP): 0:(88.61621,1255.9678)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(1005.0,2056.0)
+:Sending Touch (ACTION_UP): 0:(1017.56934,2059.463)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(362.0,1407.0)
+:Sending Touch (ACTION_UP): 0:(357.31543,1414.3154)
+:Sending Touch (ACTION_DOWN): 0:(784.0,111.0)
+:Sending Touch (ACTION_UP): 0:(744.2363,98.23535)
+:Sending Touch (ACTION_DOWN): 0:(519.0,1442.0)
+:Sending Touch (ACTION_UP): 0:(409.53418,1457.1064)
+:Sending Touch (ACTION_DOWN): 0:(228.0,161.0)
+:Sending Touch (ACTION_UP): 0:(199.34961,162.60352)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(693.0,442.0)
+:Sending Touch (ACTION_UP): 0:(677.4219,439.62793)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,3.0)
+    //[calendar_time:2026-12-08 15:35:15.349  system_uptime:561201]
+    // Sending event #3300
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-3.0)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(0.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(707.0,1375.0)
+:Sending Touch (ACTION_UP): 0:(703.6094,1359.8164)
+:Sending Touch (ACTION_DOWN): 0:(627.0,920.0)
+:Sending Touch (ACTION_UP): 0:(626.3301,921.17285)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(94.0,43.0)
+:Sending Touch (ACTION_UP): 0:(81.899414,29.086914)
+:Sending Touch (ACTION_DOWN): 0:(867.0,173.0)
+:Sending Touch (ACTION_UP): 0:(910.99805,158.65332)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(1056.0,797.0)
+:Sending Touch (ACTION_UP): 0:(1048.166,797.7363)
+:Sending Touch (ACTION_DOWN): 0:(9.0,1450.0)
+:Sending Touch (ACTION_UP): 0:(9.143555,1458.5059)
+:Sending Touch (ACTION_DOWN): 0:(927.0,1738.0)
+:Sending Touch (ACTION_UP): 0:(922.9668,1736.8506)
+:Sending Touch (ACTION_DOWN): 0:(498.0,245.0)
+:Sending Touch (ACTION_UP): 0:(503.3047,253.07715)
+:Sending Touch (ACTION_DOWN): 0:(112.0,1819.0)
+:Sending Touch (ACTION_UP): 0:(98.543945,1835.208)
+:Sending Touch (ACTION_DOWN): 0:(420.0,168.0)
+:Sending Touch (ACTION_UP): 0:(422.38965,173.64062)
+:Sending Touch (ACTION_DOWN): 0:(594.0,433.0)
+:Sending Touch (ACTION_UP): 0:(598.4697,434.2334)
+    //[calendar_time:2026-12-08 15:35:17.550  system_uptime:563402]
+    // Sending event #3400
+:Sending Touch (ACTION_DOWN): 0:(466.0,310.0)
+:Sending Touch (ACTION_UP): 0:(465.9746,301.3623)
+:Sending Touch (ACTION_DOWN): 0:(892.0,817.0)
+:Sending Touch (ACTION_UP): 0:(887.0049,809.7705)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(856.0,647.0)
+:Sending Touch (ACTION_UP): 0:(846.06934,632.6504)
+:Sending Touch (ACTION_DOWN): 0:(283.0,646.0)
+:Sending Touch (ACTION_UP): 0:(285.25488,578.13477)
+:Sending Touch (ACTION_DOWN): 0:(603.0,725.0)
+:Sending Touch (ACTION_UP): 0:(616.5752,726.1416)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(623.0,632.0)
+:Sending Touch (ACTION_UP): 0:(623.3164,613.3252)
+:Sending Touch (ACTION_DOWN): 0:(196.0,1004.0)
+:Sending Touch (ACTION_UP): 0:(155.17383,1002.9619)
+:Sending Touch (ACTION_DOWN): 0:(626.0,1666.0)
+:Sending Touch (ACTION_UP): 0:(636.6738,1698.8906)
+:Sending Touch (ACTION_DOWN): 0:(83.0,2074.0)
+:Sending Touch (ACTION_UP): 0:(108.80664,2044.5098)
+:Sending Touch (ACTION_DOWN): 0:(198.0,90.0)
+:Sending Touch (ACTION_UP): 0:(235.20215,162.08105)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-2.0)
+    //[calendar_time:2026-12-08 15:35:20.729  system_uptime:566582]
+    // Sending event #3500
+:Sending Touch (ACTION_DOWN): 0:(75.0,1429.0)
+:Sending Touch (ACTION_UP): 0:(74.7959,1435.2832)
+:Sending Touch (ACTION_DOWN): 0:(397.0,2020.0)
+:Sending Touch (ACTION_UP): 0:(399.44922,2025.7812)
+:Sending Touch (ACTION_DOWN): 0:(628.0,2186.0)
+:Sending Touch (ACTION_UP): 0:(632.31445,2169.671)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(274.0,1309.0)
+:Sending Touch (ACTION_UP): 0:(286.2412,1302.2305)
+:Sending Touch (ACTION_DOWN): 0:(784.0,1180.0)
+:Sending Touch (ACTION_UP): 0:(844.04297,1192.708)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(938.0,618.0)
+:Sending Touch (ACTION_UP): 0:(924.3301,605.3887)
+:Sending Touch (ACTION_DOWN): 0:(425.0,1277.0)
+:Sending Touch (ACTION_UP): 0:(427.65625,1275.2119)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-4.0)
+    //[calendar_time:2026-12-08 15:35:22.862  system_uptime:568715]
+    // Sending event #3600
+:Sending Touch (ACTION_DOWN): 0:(4.0,987.0)
+:Sending Touch (ACTION_UP): 0:(4.3867188,985.3467)
+:Sending Touch (ACTION_DOWN): 0:(539.0,24.0)
+:Sending Touch (ACTION_UP): 0:(539.8086,24.728516)
+:Sending Touch (ACTION_DOWN): 0:(0.0,386.0)
+:Sending Touch (ACTION_UP): 0:(37.216797,425.85645)
+:Sending Touch (ACTION_DOWN): 0:(885.0,51.0)
+:Sending Touch (ACTION_UP): 0:(888.22656,56.161133)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(48.0,861.0)
+:Sending Touch (ACTION_UP): 0:(45.40039,847.5283)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(449.0,2053.0)
+:Sending Touch (ACTION_UP): 0:(447.3877,2059.7656)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(23.0,1679.0)
+:Sending Touch (ACTION_UP): 0:(18.87793,1688.8496)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(62.0,2117.0)
+:Sending Touch (ACTION_UP): 0:(64.00586,2124.5762)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(114.0,1202.0)
+:Sending Touch (ACTION_UP): 0:(112.25586,1207.7646)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-1.0)
+    //[calendar_time:2026-12-08 15:35:24.964  system_uptime:570816]
+    // Sending event #3700
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(1010.0,603.0)
+:Sending Touch (ACTION_UP): 0:(1014.8828,605.95605)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-5.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(888.0,754.0)
+:Sending Touch (ACTION_UP): 0:(885.01855,751.76465)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(794.0,560.0)
+:Sending Touch (ACTION_UP): 0:(815.9297,561.91895)
+:Sending Touch (ACTION_DOWN): 0:(883.0,1403.0)
+:Sending Touch (ACTION_UP): 0:(860.49023,1427.9053)
+:Sending Touch (ACTION_DOWN): 0:(93.0,1849.0)
+:Sending Touch (ACTION_UP): 0:(71.86133,1784.3389)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
+    //[calendar_time:2026-12-08 15:35:26.971  system_uptime:572823]
+    // Sending event #3800
+:Sending Touch (ACTION_DOWN): 0:(1041.0,870.0)
+:Sending Touch (ACTION_UP): 0:(1063.7793,821.3994)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(374.0,1376.0)
+:Sending Touch (ACTION_UP): 0:(297.5547,1412.4805)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(191.0,1516.0)
+:Sending Touch (ACTION_UP): 0:(192.63477,1528.2109)
+:Sending Touch (ACTION_DOWN): 0:(76.0,694.0)
+:Sending Touch (ACTION_UP): 0:(80.83887,693.2842)
+:Sending Touch (ACTION_DOWN): 0:(134.0,455.0)
+:Sending Touch (ACTION_UP): 0:(45.078125,387.65137)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(794.0,365.0)
+:Sending Touch (ACTION_UP): 0:(860.4053,334.32812)
+:Sending Touch (ACTION_DOWN): 0:(375.0,975.0)
+:Sending Touch (ACTION_UP): 0:(394.43262,969.49023)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(153.0,2016.0)
+:Sending Touch (ACTION_UP): 0:(149.07227,2027.7432)
+    //[calendar_time:2026-12-08 15:35:30.743  system_uptime:576595]
+    // Sending event #3900
+    //[calendar_time:2026-12-08 15:35:30.803  system_uptime:576656]
+    // Sending event #3900
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(988.0,2.0)
+:Sending Touch (ACTION_UP): 0:(1059.3486,0.0)
+:Sending Touch (ACTION_DOWN): 0:(683.0,692.0)
+:Sending Touch (ACTION_UP): 0:(687.0342,692.6709)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(1027.0,1297.0)
+:Sending Touch (ACTION_UP): 0:(1024.4619,1267.831)
+:Sending Touch (ACTION_DOWN): 0:(928.0,584.0)
+:Sending Touch (ACTION_UP): 0:(929.0254,586.3799)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(536.0,118.0)
+:Sending Touch (ACTION_UP): 0:(535.37305,120.37305)
+:Sending Touch (ACTION_DOWN): 0:(227.0,1677.0)
+:Sending Touch (ACTION_UP): 0:(217.59277,1677.6709)
+:Sending Touch (ACTION_DOWN): 0:(868.0,994.0)
+:Sending Touch (ACTION_UP): 0:(873.0176,1002.2656)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(0.0,1760.0)
+:Sending Touch (ACTION_UP): 0:(3.6123047,1761.4746)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+    //[calendar_time:2026-12-08 15:35:32.769  system_uptime:578621]
+    // Sending event #4000
+    //[calendar_time:2026-12-08 15:35:32.829  system_uptime:578681]
+    // Sending event #4000
+:Sending Touch (ACTION_DOWN): 0:(366.0,1172.0)
+:Sending Touch (ACTION_UP): 0:(407.23145,1236.1543)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-3.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(25.0,763.0)
+:Sending Touch (ACTION_UP): 0:(101.546875,820.2969)
+:Sending Touch (ACTION_DOWN): 0:(255.0,1872.0)
+:Sending Touch (ACTION_UP): 0:(272.5996,1953.1602)
+:Sending Touch (ACTION_DOWN): 0:(236.0,1625.0)
+:Sending Touch (ACTION_UP): 0:(195.99902,1648.8545)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(38.0,429.0)
+:Sending Touch (ACTION_UP): 0:(42.71582,477.79395)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(47.0,119.0)
+:Sending Touch (ACTION_UP): 0:(43.8291,117.22949)
+:Sending Touch (ACTION_DOWN): 0:(68.0,318.0)
+:Sending Touch (ACTION_UP): 0:(180.86719,336.4922)
+:Sending Touch (ACTION_DOWN): 0:(752.0,383.0)
+:Sending Touch (ACTION_UP): 0:(766.58984,389.37305)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
+    //[calendar_time:2026-12-08 15:35:34.464  system_uptime:580316]
+    // Sending event #4100
+:Sending Touch (ACTION_DOWN): 0:(384.0,351.0)
+:Sending Touch (ACTION_UP): 0:(422.38184,357.90137)
+:Sending Touch (ACTION_DOWN): 0:(874.0,1870.0)
+:Sending Touch (ACTION_UP): 0:(894.7041,1892.9336)
+:Sending Touch (ACTION_DOWN): 0:(9.0,1411.0)
+:Sending Touch (ACTION_UP): 0:(0.0,1446.8369)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(1008.0,664.0)
+:Sending Touch (ACTION_UP): 0:(1044.834,647.3779)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(656.0,1517.0)
+:Sending Touch (ACTION_UP): 0:(657.1123,1516.7129)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-1.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(150.0,1210.0)
+:Sending Touch (ACTION_UP): 0:(148.71289,1204.4805)
+    //[calendar_time:2026-12-08 15:35:36.452  system_uptime:582305]
+    // Sending event #4200
+    //[calendar_time:2026-12-08 15:35:36.513  system_uptime:582365]
+    // Sending event #4200
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(309.0,1557.0)
+:Sending Touch (ACTION_UP): 0:(300.54688,1559.1377)
+:Sending Touch (ACTION_DOWN): 0:(676.0,629.0)
+:Sending Touch (ACTION_UP): 0:(700.85547,643.4131)
+:Sending Touch (ACTION_DOWN): 0:(659.0,1712.0)
+:Sending Touch (ACTION_UP): 0:(663.5332,1709.1455)
+:Sending Touch (ACTION_DOWN): 0:(708.0,947.0)
+:Sending Touch (ACTION_UP): 0:(719.2822,938.8701)
+:Sending Touch (ACTION_DOWN): 0:(101.0,1742.0)
+:Sending Touch (ACTION_UP): 0:(95.84766,1750.2354)
+:Sending Touch (ACTION_DOWN): 0:(7.0,757.0)
+:Sending Touch (ACTION_UP): 0:(87.93848,828.8252)
+:Sending Touch (ACTION_DOWN): 0:(214.0,1742.0)
+:Sending Touch (ACTION_UP): 0:(214.36816,1749.4854)
+:Sending Touch (ACTION_DOWN): 0:(467.0,1278.0)
+:Sending Touch (ACTION_UP): 0:(478.20117,1281.1475)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-2.0)
+    //[calendar_time:2026-12-08 15:35:39.097  system_uptime:584949]
+    // Sending event #4300
+    //[calendar_time:2026-12-08 15:35:39.157  system_uptime:585009]
+    // Sending event #4300
+:Sending Touch (ACTION_DOWN): 0:(167.0,1287.0)
+:Sending Touch (ACTION_UP): 0:(173.45117,1302.0488)
+:Sending Touch (ACTION_DOWN): 0:(205.0,1147.0)
+:Sending Touch (ACTION_UP): 0:(198.01465,1137.999)
+:Sending Touch (ACTION_DOWN): 0:(917.0,1021.0)
+:Sending Touch (ACTION_UP): 0:(880.8926,1055.3076)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(596.0,1590.0)
+:Sending Touch (ACTION_UP): 0:(599.625,1588.9033)
+:Sending Touch (ACTION_DOWN): 0:(893.0,693.0)
+:Sending Touch (ACTION_UP): 0:(883.3418,704.0742)
+:Sending Touch (ACTION_DOWN): 0:(683.0,1298.0)
+:Sending Touch (ACTION_UP): 0:(685.001,1298.8184)
+:Sending Touch (ACTION_DOWN): 0:(250.0,900.0)
+:Sending Touch (ACTION_UP): 0:(244.40527,898.4258)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(218.0,1698.0)
+:Sending Touch (ACTION_UP): 0:(202.14648,1697.3857)
+:Sending Touch (ACTION_DOWN): 0:(781.0,296.0)
+:Sending Touch (ACTION_UP): 0:(768.0381,278.43848)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(529.0,1571.0)
+:Sending Touch (ACTION_UP): 0:(526.2656,1564.2998)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(902.0,1816.0)
+:Sending Touch (ACTION_UP): 0:(875.1201,1863.6025)
+    //[calendar_time:2026-12-08 15:35:41.720  system_uptime:587572]
+    // Sending event #4400
+    //[calendar_time:2026-12-08 15:35:41.784  system_uptime:587636]
+    // Sending event #4400
+:Sending Trackball (ACTION_MOVE): 0:(3.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(38.0,1842.0)
+:Sending Touch (ACTION_UP): 0:(45.257812,1841.2236)
+:Sending Touch (ACTION_DOWN): 0:(1039.0,12.0)
+:Sending Touch (ACTION_UP): 0:(931.458,0.0)
+:Sending Touch (ACTION_DOWN): 0:(805.0,704.0)
+:Sending Touch (ACTION_UP): 0:(823.0537,683.57324)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(245.0,85.0)
+:Sending Touch (ACTION_UP): 0:(317.68164,162.11523)
+:Sending Touch (ACTION_DOWN): 0:(116.0,564.0)
+:Sending Touch (ACTION_UP): 0:(97.69336,490.8994)
+:Sending Touch (ACTION_DOWN): 0:(490.0,1633.0)
+:Sending Touch (ACTION_UP): 0:(480.3506,1636.0625)
+:Sending Touch (ACTION_DOWN): 0:(114.0,1012.0)
+:Sending Touch (ACTION_UP): 0:(140.23145,1031.8193)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,3.0)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-2.0)
+    //[calendar_time:2026-12-08 15:35:42.922  system_uptime:588774]
+    // Sending event #4500
+:Sending Touch (ACTION_DOWN): 0:(394.0,684.0)
+:Sending Touch (ACTION_UP): 0:(384.6953,683.56055)
+:Sending Touch (ACTION_DOWN): 0:(1008.0,798.0)
+:Sending Touch (ACTION_UP): 0:(1021.208,791.9414)
+:Sending Touch (ACTION_DOWN): 0:(548.0,1502.0)
+:Sending Touch (ACTION_UP): 0:(548.68945,1512.4824)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(437.0,1705.0)
+:Sending Touch (ACTION_UP): 0:(433.27148,1718.6494)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(692.0,1594.0)
+:Sending Touch (ACTION_UP): 0:(692.9717,1601.1172)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(339.0,876.0)
+:Sending Touch (ACTION_UP): 0:(407.25977,995.78906)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(405.0,1347.0)
+:Sending Touch (ACTION_UP): 0:(519.40625,1274.5723)
+:Sending Touch (ACTION_DOWN): 0:(587.0,1329.0)
+:Sending Touch (ACTION_UP): 0:(597.3965,1334.4766)
+:Sending Touch (ACTION_DOWN): 0:(734.0,1481.0)
+:Sending Touch (ACTION_UP): 0:(751.1133,1476.9814)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-1.0)
+    //[calendar_time:2026-12-08 15:35:44.259  system_uptime:590111]
+    // Sending event #4600
+:Sending Touch (ACTION_DOWN): 0:(904.0,1622.0)
+:Sending Touch (ACTION_UP): 0:(906.5078,1625.1484)
+:Sending Touch (ACTION_DOWN): 0:(1012.0,1458.0)
+:Sending Touch (ACTION_UP): 0:(1017.1836,1471.3145)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(353.0,1003.0)
+:Sending Touch (ACTION_UP): 0:(321.67383,1004.0205)
+:Sending Touch (ACTION_DOWN): 0:(960.0,462.0)
+:Sending Touch (ACTION_UP): 0:(945.2119,435.83203)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(44.0,1250.0)
+:Sending Touch (ACTION_UP): 0:(42.43457,1258.751)
+:Sending Touch (ACTION_DOWN): 0:(96.0,1994.0)
+:Sending Touch (ACTION_UP): 0:(101.54199,1992.8994)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(1064.0,1570.0)
+:Sending Touch (ACTION_UP): 0:(1074.3984,1529.6602)
+:Sending Touch (ACTION_DOWN): 0:(620.0,1154.0)
+:Sending Touch (ACTION_UP): 0:(619.87695,1139.7441)
+:Sending Touch (ACTION_DOWN): 0:(354.0,1363.0)
+:Sending Touch (ACTION_UP): 0:(365.03125,1366.1904)
+:Sending Touch (ACTION_DOWN): 0:(396.0,1098.0)
+:Sending Touch (ACTION_UP): 0:(391.08594,1104.1426)
+:Sending Touch (ACTION_DOWN): 0:(149.0,681.0)
+:Sending Touch (ACTION_UP): 0:(151.64551,681.81055)
+:Sending Touch (ACTION_DOWN): 0:(848.0,747.0)
+    //[calendar_time:2026-12-08 15:35:45.745  system_uptime:591597]
+    // Sending event #4700
+:Sending Touch (ACTION_UP): 0:(863.7637,747.9619)
+:Sending Touch (ACTION_DOWN): 0:(635.0,1136.0)
+:Sending Touch (ACTION_UP): 0:(529.5156,1225.0527)
+:Sending Touch (ACTION_DOWN): 0:(377.0,725.0)
+:Sending Touch (ACTION_UP): 0:(374.58203,720.874)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(1057.0,1239.0)
+:Sending Touch (ACTION_UP): 0:(1058.9707,1183.6885)
+:Sending Touch (ACTION_DOWN): 0:(439.0,1006.0)
+:Sending Touch (ACTION_UP): 0:(314.58105,986.98926)
+:Sending Touch (ACTION_DOWN): 0:(896.0,24.0)
+:Sending Touch (ACTION_UP): 0:(895.9824,29.879883)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(520.0,442.0)
+:Sending Touch (ACTION_UP): 0:(531.7383,419.37207)
+:Sending Touch (ACTION_DOWN): 0:(683.0,472.0)
+:Sending Touch (ACTION_UP): 0:(703.7217,543.04395)
+:Sending Touch (ACTION_DOWN): 0:(782.0,1587.0)
+:Sending Touch (ACTION_UP): 0:(800.3623,1590.8135)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-3.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-5.0)
+    //[calendar_time:2026-12-08 15:35:47.470  system_uptime:593322]
+    // Sending event #4800
+:Sending Touch (ACTION_DOWN): 0:(792.0,1107.0)
+:Sending Touch (ACTION_UP): 0:(757.2822,1055.4033)
+:Sending Touch (ACTION_DOWN): 0:(720.0,1122.0)
+:Sending Touch (ACTION_UP): 0:(729.95996,1136.1191)
+:Sending Touch (ACTION_DOWN): 0:(454.0,209.0)
+:Sending Touch (ACTION_UP): 0:(457.15723,229.99512)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(301.0,1769.0)
+:Sending Touch (ACTION_UP): 0:(314.7881,1770.9746)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(437.0,348.0)
+:Sending Touch (ACTION_UP): 0:(433.65234,340.833)
+:Sending Touch (ACTION_DOWN): 0:(698.0,882.0)
+:Sending Touch (ACTION_UP): 0:(666.2422,882.3672)
+:Sending Touch (ACTION_DOWN): 0:(655.0,50.0)
+:Sending Touch (ACTION_UP): 0:(662.14453,77.671875)
+:Sending Touch (ACTION_DOWN): 0:(356.0,582.0)
+:Sending Touch (ACTION_UP): 0:(363.08984,586.3867)
+:Sending Touch (ACTION_DOWN): 0:(624.0,1264.0)
+:Sending Touch (ACTION_UP): 0:(608.4053,1270.5459)
+:Sending Touch (ACTION_DOWN): 0:(431.0,389.0)
+:Sending Touch (ACTION_UP): 0:(492.10742,295.86328)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(760.0,1392.0)
+:Sending Touch (ACTION_UP): 0:(760.75195,1393.1602)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-3.0)
+    //[calendar_time:2026-12-08 15:35:49.454  system_uptime:595306]
+    // Sending event #4900
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(218.0,1915.0)
+:Sending Touch (ACTION_UP): 0:(215.65723,1915.1729)
+:Sending Touch (ACTION_DOWN): 0:(861.0,1950.0)
+:Sending Touch (ACTION_UP): 0:(861.583,1965.1514)
+:Sending Touch (ACTION_DOWN): 0:(859.0,719.0)
+:Sending Touch (ACTION_UP): 0:(870.78906,720.59863)
+:Sending Touch (ACTION_DOWN): 0:(381.0,1301.0)
+:Sending Touch (ACTION_UP): 0:(367.27246,1302.0547)
+:Sending Touch (ACTION_DOWN): 0:(953.0,18.0)
+:Sending Touch (ACTION_UP): 0:(950.5117,22.28418)
+:Sending Touch (ACTION_DOWN): 0:(884.0,1641.0)
+:Sending Touch (ACTION_UP): 0:(884.3662,1661.3662)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(522.0,531.0)
+:Sending Touch (ACTION_UP): 0:(525.74023,510.78223)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(929.0,1288.0)
+:Sending Touch (ACTION_UP): 0:(926.65234,1258.3564)
+:Sending Touch (ACTION_DOWN): 0:(791.0,1721.0)
+:Sending Touch (ACTION_UP): 0:(805.03125,1722.417)
+:Sending Touch (ACTION_DOWN): 0:(84.0,1624.0)
+:Sending Touch (ACTION_UP): 0:(85.206055,1622.5537)
+:Sending Touch (ACTION_DOWN): 0:(1021.0,616.0)
+:Sending Touch (ACTION_UP): 0:(1035.2588,604.76953)
+:Sending Touch (ACTION_DOWN): 0:(1070.0,20.0)
+:Sending Touch (ACTION_UP): 0:(1080.0,14.624023)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,0.0)
+    //[calendar_time:2026-12-08 15:35:53.030  system_uptime:598882]
+    // Sending event #5000
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(73.0,62.0)
+:Sending Touch (ACTION_UP): 0:(60.46582,67.990234)
+:Sending Touch (ACTION_DOWN): 0:(1017.0,1630.0)
+:Sending Touch (ACTION_UP): 0:(1018.23145,1627.2881)
+    // Rejecting start of Intent { cmp=com.google.android.inputmethod.latin/com.google.android.libraries.inputmethod.permissions.PermissionsActivity } in package com.google.android.inputmethod.latin
+:Sending Touch (ACTION_DOWN): 0:(901.0,2162.0)
+:Sending Touch (ACTION_UP): 0:(883.9072,2150.4482)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-3.0)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(837.0,308.0)
+:Sending Touch (ACTION_UP): 0:(837.24414,301.21582)
+:Sending Touch (ACTION_DOWN): 0:(130.0,1463.0)
+:Sending Touch (ACTION_UP): 0:(204.9414,1471.9258)
+:Sending Touch (ACTION_DOWN): 0:(957.0,1072.0)
+:Sending Touch (ACTION_UP): 0:(956.4629,1073.8105)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(1019.0,2033.0)
+:Sending Touch (ACTION_UP): 0:(981.9287,2072.8193)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(908.0,1872.0)
+:Sending Touch (ACTION_UP): 0:(917.417,1884.7568)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,1.0)
+    //[calendar_time:2026-12-08 15:35:55.237  system_uptime:601089]
+    // Sending event #5100
+:Sending Touch (ACTION_DOWN): 0:(533.0,1509.0)
+:Sending Touch (ACTION_UP): 0:(565.792,1512.7832)
+:Sending Touch (ACTION_DOWN): 0:(288.0,479.0)
+:Sending Touch (ACTION_UP): 0:(300.82715,479.0791)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(518.0,310.0)
+:Sending Touch (ACTION_UP): 0:(510.81934,311.6006)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,0.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(1034.0,1255.0)
+:Sending Touch (ACTION_UP): 0:(1039.6416,1264.209)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,0.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(886.0,1137.0)
+:Sending Touch (ACTION_UP): 0:(873.5547,1147.6855)
+:Sending Touch (ACTION_DOWN): 0:(12.0,1695.0)
+:Sending Touch (ACTION_UP): 0:(11.485352,1691.0977)
+    //[calendar_time:2026-12-08 15:35:57.787  system_uptime:603639]
+    // Sending event #5200
+    //[calendar_time:2026-12-08 15:35:57.847  system_uptime:603699]
+    // Sending event #5200
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(299.0,60.0)
+:Sending Touch (ACTION_UP): 0:(328.53613,6.323242)
+:Sending Touch (ACTION_DOWN): 0:(258.0,2109.0)
+:Sending Touch (ACTION_UP): 0:(249.76855,2111.4512)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-3.0)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(200.0,941.0)
+:Sending Touch (ACTION_UP): 0:(189.70508,947.7344)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(187.0,1881.0)
+:Sending Touch (ACTION_UP): 0:(142.89453,1934.9316)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,2.0)
+    //[calendar_time:2026-12-08 15:36:01.075  system_uptime:606927]
+    // Sending event #5300
+:Sending Touch (ACTION_DOWN): 0:(757.0,1513.0)
+:Sending Touch (ACTION_UP): 0:(752.09863,1510.669)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(136.0,1573.0)
+:Sending Touch (ACTION_UP): 0:(189.40625,1618.6221)
+:Sending Touch (ACTION_DOWN): 0:(834.0,807.0)
+:Sending Touch (ACTION_UP): 0:(832.41504,818.26074)
+:Sending Touch (ACTION_DOWN): 0:(68.0,1107.0)
+:Sending Touch (ACTION_UP): 0:(32.003906,1085.8652)
+:Sending Touch (ACTION_DOWN): 0:(270.0,1532.0)
+:Sending Touch (ACTION_UP): 0:(271.00195,1531.2236)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(1039.0,2114.0)
+:Sending Touch (ACTION_UP): 0:(1053.6143,2119.42)
+:Sending Touch (ACTION_DOWN): 0:(106.0,2065.0)
+:Sending Touch (ACTION_UP): 0:(105.67383,2085.4043)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(587.0,1618.0)
+:Sending Touch (ACTION_UP): 0:(597.4863,1619.3047)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,2.0)
+    //[calendar_time:2026-12-08 15:36:02.910  system_uptime:608763]
+    // Sending event #5400
+:Sending Touch (ACTION_DOWN): 0:(711.0,27.0)
+:Sending Touch (ACTION_UP): 0:(641.63574,77.55762)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(910.0,415.0)
+:Sending Touch (ACTION_UP): 0:(907.1123,407.34277)
+:Sending Touch (ACTION_DOWN): 0:(385.0,982.0)
+:Sending Touch (ACTION_UP): 0:(509.50293,1042.7959)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,1.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(1034.0,323.0)
+:Sending Touch (ACTION_UP): 0:(1047.2568,423.5703)
+:Sending Touch (ACTION_DOWN): 0:(1025.0,950.0)
+    //[calendar_time:2026-12-08 15:36:04.645  system_uptime:610498]
+    // Sending event #5500
+:Sending Touch (ACTION_UP): 0:(1015.95703,875.16504)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(431.0,1448.0)
+:Sending Touch (ACTION_UP): 0:(427.52734,1457.2588)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(302.0,2038.0)
+:Sending Touch (ACTION_UP): 0:(303.45312,2040.0371)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(119.0,1506.0)
+:Sending Touch (ACTION_UP): 0:(122.79492,1497.2686)
+:Sending Touch (ACTION_DOWN): 0:(215.0,167.0)
+:Sending Touch (ACTION_UP): 0:(216.08887,165.90918)
+:Sending Touch (ACTION_DOWN): 0:(534.0,2181.0)
+:Sending Touch (ACTION_UP): 0:(546.167,2209.0)
+    //[calendar_time:2026-12-08 15:36:05.969  system_uptime:611821]
+    // Sending event #5600
+    //[calendar_time:2026-12-08 15:36:06.029  system_uptime:611892]
+    // Sending event #5600
+:Sending Touch (ACTION_DOWN): 0:(808.0,1946.0)
+:Sending Touch (ACTION_UP): 0:(800.4219,1946.2695)
+:Sending Touch (ACTION_DOWN): 0:(360.0,2140.0)
+:Sending Touch (ACTION_UP): 0:(283.7119,2094.5342)
+:Sending Touch (ACTION_DOWN): 0:(942.0,1283.0)
+:Sending Touch (ACTION_UP): 0:(950.18164,1284.9873)
+:Sending Touch (ACTION_DOWN): 0:(1044.0,760.0)
+:Sending Touch (ACTION_UP): 0:(1041.3916,769.95996)
+:Sending Touch (ACTION_DOWN): 0:(520.0,1659.0)
+:Sending Touch (ACTION_UP): 0:(503.85156,1668.46)
+:Sending Touch (ACTION_DOWN): 0:(817.0,917.0)
+:Sending Touch (ACTION_UP): 0:(733.5947,993.5947)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,0.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(405.0,276.0)
+:Sending Touch (ACTION_UP): 0:(400.19238,267.25)
+:Sending Touch (ACTION_DOWN): 0:(878.0,595.0)
+:Sending Touch (ACTION_UP): 0:(975.74414,684.4033)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-4.0)
+    //[calendar_time:2026-12-08 15:36:08.534  system_uptime:614386]
+    // Sending event #5700
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-4.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(619.0,1830.0)
+:Sending Touch (ACTION_UP): 0:(577.08496,1844.0879)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(501.0,1719.0)
+:Sending Touch (ACTION_UP): 0:(444.40723,1717.0576)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,2.0)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(710.0,1863.0)
+:Sending Touch (ACTION_UP): 0:(710.58496,1861.8057)
+:Sending Touch (ACTION_DOWN): 0:(637.0,1376.0)
+:Sending Touch (ACTION_UP): 0:(633.7217,1378.2744)
+:Sending Touch (ACTION_DOWN): 0:(55.0,1351.0)
+:Sending Touch (ACTION_UP): 0:(55.32422,1341.8164)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(535.0,548.0)
+:Sending Touch (ACTION_UP): 0:(543.3252,541.75977)
+:Sending Touch (ACTION_DOWN): 0:(884.0,2057.0)
+    //[calendar_time:2026-12-08 15:36:10.439  system_uptime:616291]
+    // Sending event #5800
+:Sending Touch (ACTION_UP): 0:(913.8789,1998.5381)
+:Sending Touch (ACTION_DOWN): 0:(60.0,1650.0)
+:Sending Touch (ACTION_UP): 0:(59.183594,1630.9492)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(912.0,991.0)
+:Sending Touch (ACTION_UP): 0:(927.8672,976.9209)
+:Sending Touch (ACTION_DOWN): 0:(597.0,588.0)
+:Sending Touch (ACTION_UP): 0:(562.51074,565.02246)
+:Sending Touch (ACTION_DOWN): 0:(98.0,15.0)
+:Sending Touch (ACTION_UP): 0:(96.09863,19.4375)
+:Sending Touch (ACTION_DOWN): 0:(915.0,1376.0)
+:Sending Touch (ACTION_UP): 0:(824.24805,1320.7412)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(25.0,2192.0)
+:Sending Touch (ACTION_UP): 0:(23.816406,2200.1904)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(400.0,1593.0)
+:Sending Touch (ACTION_UP): 0:(394.375,1592.3467)
+    //[calendar_time:2026-12-08 15:36:12.504  system_uptime:618356]
+    // Sending event #5900
+    //[calendar_time:2026-12-08 15:36:12.564  system_uptime:618416]
+    // Sending event #5900
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(657.0,353.0)
+:Sending Touch (ACTION_UP): 0:(706.0078,401.82715)
+:Sending Touch (ACTION_DOWN): 0:(625.0,1750.0)
+:Sending Touch (ACTION_UP): 0:(623.47266,1752.1426)
+:Sending Touch (ACTION_DOWN): 0:(966.0,188.0)
+:Sending Touch (ACTION_UP): 0:(962.82715,201.1211)
+:Sending Touch (ACTION_DOWN): 0:(526.0,1535.0)
+:Sending Touch (ACTION_UP): 0:(547.1738,1583.8398)
+:Sending Touch (ACTION_DOWN): 0:(975.0,2158.0)
+:Sending Touch (ACTION_UP): 0:(929.0381,2147.3887)
+:Sending Touch (ACTION_DOWN): 0:(1052.0,253.0)
+:Sending Touch (ACTION_UP): 0:(1080.0,195.69336)
+:Sending Touch (ACTION_DOWN): 0:(547.0,150.0)
+:Sending Touch (ACTION_UP): 0:(538.1113,165.1123)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(969.0,1506.0)
+:Sending Touch (ACTION_UP): 0:(982.24805,1471.4814)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(389.0,963.0)
+:Sending Touch (ACTION_UP): 0:(529.7539,1009.43164)
+:Sending Touch (ACTION_DOWN): 0:(1028.0,1073.0)
+Events injected: 6000
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=25 rotations=0
+## Network stats: elapsed time=140831ms (0ms mobile, 0ms wifi, 140831ms not connected)
+// Monkey finished

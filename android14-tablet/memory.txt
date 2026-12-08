@@ -1,0 +1,40 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 503947 Realtime: 503947
+
+** MEMINFO in pid 7144 [com.maryamworld.app] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    14960    14924        0        0    18352    23868    18709      915
+  Dalvik Heap     6484     6368        0        0    14700    11653     5859     5794
+ Dalvik Other     5206     5124        0        0     5956                           
+        Stack     1704     1704        0        0     1708                           
+       Ashmem      387      336        0        0     1168                           
+    Other dev       21        0       20        0      368                           
+     .so mmap     2702      416       64        0    45356                           
+    .jar mmap     1535        0        4        0    35936                           
+    .apk mmap      765        0       48        0     2872                           
+    .ttf mmap      794        0      528        0     1656                           
+    .dex mmap        7        0        0        0      788                           
+    .oat mmap       22        0        0        0     1804                           
+    .art mmap     5953     5668        0        0    26920                           
+   Other mmap      191       36       48        0     2064                           
+      Unknown    31423    31420        0        0    32020                           
+        TOTAL    72154    65996      712        0   191668    35521    24568     6709
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12036                          41620
+         Native Heap:    14924                          18352
+                Code:     1072                          88584
+               Stack:     1704                           1708
+            Graphics:        0                              0
+       Private Other:    36972
+              System:     5446
+             Unknown:                                   41404
+ 
+           TOTAL PSS:    72154            TOTAL RSS:   191668      TOTAL SWAP (KB):        0
+ 
+ Objects
+               Views:        8         ViewRootImpl:        1

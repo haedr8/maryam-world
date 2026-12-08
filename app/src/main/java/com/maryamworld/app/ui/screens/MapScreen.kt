@@ -354,11 +354,11 @@ private fun BottomBar(
                 .clip(RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)).background(Color.White).testTag("bottom_bar"),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            BarItem("📒", "ملصقاتي", "album_open", onAlbum)
-            BarItem("🎨", "ارسم", "draw_open", onDraw)
+            BarItem(com.maryamworld.app.R.drawable.nav_album, "ملصقاتي", "album_open", onAlbum)
+            BarItem(com.maryamworld.app.R.drawable.nav_draw, "ارسم", "draw_open", onDraw)
             Spacer(Modifier.weight(1f))
-            if (small) BarItem("▶️", "العب", "bar_play", onDaily) else BarItem("📖", "القراءة", "bar_reading", onReading)
-            BarItem("🌙", "الحكايات", "bar_stories", onStories)
+            if (small) BarItem(com.maryamworld.app.R.drawable.nav_play, "العب", "bar_play", onDaily) else BarItem(com.maryamworld.app.R.drawable.nav_reading, "القراءة", "bar_reading", onReading)
+            BarItem(com.maryamworld.app.R.drawable.nav_stories, "الحكايات", "bar_stories", onStories)
         }
         Column(
             Modifier.align(Alignment.TopCenter).size(76.dp).shadow(10.dp, CircleShape, ambientColor = C.Plum, spotColor = C.Plum)
@@ -367,20 +367,20 @@ private fun BottomBar(
                 .clickable(onClickLabel = "الرئيسية") { onHome() }.testTag("bar_home"),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
         ) {
-            Text("🏠", fontSize = 24.sp)
+            Image(painterResource(com.maryamworld.app.R.drawable.nav_home), contentDescription = null, modifier = Modifier.size(34.dp))
             Text("الرئيسية", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold, lineHeight = 13.sp)
         }
     }
 }
 
 @Composable
-private fun androidx.compose.foundation.layout.RowScope.BarItem(icon: String, label: String, tag: String, onClick: () -> Unit) {
+private fun androidx.compose.foundation.layout.RowScope.BarItem(@androidx.annotation.DrawableRes icon: Int, label: String, tag: String, onClick: () -> Unit) {
     Column(
         Modifier.weight(1f).fillMaxHeight().clickable(onClickLabel = label) { com.maryamworld.app.Sfx.play(com.maryamworld.app.Sfx.S.TAP); onClick() }
             .testTag(tag),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
     ) {
-        Text(icon, fontSize = 24.sp)
-        Text(label, color = C.Ink, fontSize = 13.sp, maxLines = 1)
+        Image(painterResource(icon), contentDescription = null, modifier = Modifier.size(38.dp))
+        Text(label, color = C.Ink, fontSize = 13.sp, maxLines = 1, lineHeight = 15.sp)
     }
 }

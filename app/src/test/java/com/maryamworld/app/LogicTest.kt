@@ -98,6 +98,16 @@ class LogicTest {
         assertTrue("sentences without recordings: $missing", missing.isEmpty())
     }
 
+    /** Every song in the Ramadan corner has its sung file, and no song file is left over. */
+    @Test fun everySongHasItsFile() {
+        val dir = listOf(java.io.File("src/main/assets/songs"), java.io.File("app/src/main/assets/songs")).first { it.isDirectory }
+        val ids = com.maryamworld.app.content.Family.songs.map { it.id }
+        val missing = ids.filter { val f = java.io.File(dir, "$it.mp3"); !f.isFile || f.length() < 50_000 }
+        assertTrue("songs without a file: $missing", missing.isEmpty())
+        val extra = dir.list().orEmpty().filter { it.removeSuffix(".mp3") !in ids }
+        assertTrue("song files no song uses: $extra", extra.isEmpty())
+    }
+
     /** Every sentence the app knows has a real recording in both places it is used, and no file is left over. */
     @Test fun everySentenceHasItsRecording() {
         val dir = listOf(java.io.File("src/main/assets/audio"), java.io.File("app/src/main/assets/audio")).first { it.isDirectory }

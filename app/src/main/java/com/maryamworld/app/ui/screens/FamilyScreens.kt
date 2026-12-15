@@ -472,6 +472,33 @@ fun BreatheScreen(vm: AppViewModel, child: Child, onExit: () -> Unit) {
 // رمضان والعيد
 // =====================================================================================
 
+/** A sung song with its words on screen; background music stays quiet here. */
+@Composable
+fun SongScreen(vm: AppViewModel, songId: String, onExit: () -> Unit) {
+    val song = Family.songs.firstOrNull { it.id == songId } ?: Family.songs.first()
+    var playing by remember { mutableStateOf(false) }
+    var round by remember { mutableIntStateOf(0) }
+    LaunchedEffect(round) {
+        playing = true
+        vm.speaker.playSong(song.id) { playing = false; vm.lessonDone("lesson:song_${song.id}") }
+    }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { vm.speaker.stop() } }
+    Column(Modifier.fillMaxSize().background(Color(0xFFEDE8FF)).verticalScroll(rememberScrollState()).padding(16.dp).testTag("song_screen"),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text("🎵 " + song.title, style = MaterialTheme.typography.headlineMedium, color = C.Head, textAlign = TextAlign.Center)
+        Pic(song.pic, 150.dp)
+        song.lyrics.forEach {
+            Text(it, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center, color = C.Head,
+                modifier = Modifier.fillMaxWidth().soft(RoundedCornerShape(18.dp)).background(C.White, RoundedCornerShape(18.dp)).padding(12.dp))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (playing) BigButton("⏹ إيقاف", color = C.Sky, tag = "song_stop") { vm.speaker.stop(); playing = false }
+            else BigButton("▶ مرة ثانية", color = C.Sky, tag = "song_again") { round++ }
+            BigButton("رجوع", color = C.Sky, tag = "song_exit", onClick = onExit)
+        }
+    }
+}
+
 /** Where we are in the Islamic year (Umm al-Qura; the real start depends on seeing the moon). */
 data class HijriNow(val month: Int, val day: Int, val daysToRamadan: Int)
 

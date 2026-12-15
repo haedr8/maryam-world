@@ -140,6 +140,7 @@ fun AppRoot(vm: AppViewModel, exit: () -> Unit) {
                         Screen.Breathe -> com.maryamworld.app.ui.screens.BreatheScreen(vm, child!!) { vm.back() }
                         Screen.RamadanDays -> com.maryamworld.app.ui.screens.RamadanDaysScreen(vm, child!!)
                         Screen.RamadanQuiz -> com.maryamworld.app.ui.screens.RamadanQuizScreen(vm, child!!) { vm.back() }
+                        is Screen.Song -> com.maryamworld.app.ui.screens.SongScreen(vm, st.songId) { vm.back() }
                         Screen.Pin -> PinScreen(vm.pinLockedUntil) { vm.tryPin(it) }
                         Screen.Parent -> ParentScreen(vm, children, child)
                         Screen.Rest -> RestScreen(child)
@@ -183,6 +184,7 @@ fun titleOf(s: Screen): String = when (s) {
     Screen.Breathe -> "تنفّس مع مريم"
     Screen.RamadanDays -> "أيام رمضان"
     Screen.RamadanQuiz -> "أسئلة رمضان والعيد"
+    is Screen.Song -> com.maryamworld.app.content.Family.songs.firstOrNull { it.id == s.songId }?.title ?: "أنشودة"
     else -> "عالم مريم التعليمي"
 }
 

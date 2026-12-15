@@ -59,6 +59,7 @@ sealed interface Screen {
     data object Breathe : Screen
     data object RamadanDays : Screen
     data object RamadanQuiz : Screen
+    data class Song(val songId: String) : Screen
     data object Pin : Screen
     data object Parent : Screen
     data object Rest : Screen
@@ -321,6 +322,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         return when (val s = screen) {
             Screen.Setup, Screen.Pin, Screen.Parent -> null
             Screen.Rest -> "night"
+            is Screen.Song -> null
             is Screen.StoryPage -> if (com.maryamworld.app.content.Content.stories.firstOrNull { it.id == s.storyId }?.bedtime == true) "night" else null
             else -> "day"
         }

@@ -166,6 +166,22 @@ object Family {
             P("ramq_5_say", "ar", "في رمضان نزيّن البيت بالفوانيس.")),
     )
 
+    /** Children's songs (original lyrics, sung by an AI voice). File: assets/songs/<id>.mp3 */
+    data class Song(val id: String, val title: String, val pic: String, val lyrics: List<String>)
+
+    val songs = listOf(
+        Song("ramadan", "أهلاً يا رمضان", "lantern", listOf(
+            "أهلاً أهلاً يا رمضان، يا شهرَ الخيرِ والإحسان",
+            "نصومُ ونفطرُ بالتمرِ، ونشكرُ ربّي الرحمن",
+            "فانوسي يضوي في الليلِ، أحمرَ أصفرَ ألوان",
+            "أهلاً أهلاً يا رمضان، يا شهرَ الخيرِ والإحسان")),
+        Song("eid", "جاء العيد", "gift", listOf(
+            "جاءَ العيدُ جاءَ العيد، فرحةُ كلِّ صغيرٍ سعيد",
+            "نلبسُ ثوباً أجملَ ثوب، ونقولُ لأهلي: عيدٌ سعيد",
+            "نأكلُ كليجة ونلعبُ معاً، ونزورُ الأهلَ من قريبٍ وبعيد",
+            "جاءَ العيدُ جاءَ العيد، فرحةُ كلِّ صغيرٍ سعيد")),
+    )
+
     /** Every line of these corners (VoiceLines and the tests use this list). */
     val lines: List<P> by lazy {
         buildList {

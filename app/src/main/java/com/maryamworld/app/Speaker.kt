@@ -107,6 +107,13 @@ class Speaker(context: Context) {
         playAsset("sounds/$id.mp3", done)
     }
 
+    /** Plays a children's song from assets/songs/<id>.mp3 (stops anything else). */
+    fun playSong(id: String, done: (() -> Unit)? = null) {
+        stop()
+        if (!enabled) { done?.invoke(); return }
+        playAsset("songs/$id.mp3", done)
+    }
+
     private var chain = 0
 
     /** Plays the pieces one after another; a newer sound (or stop) breaks the chain. */

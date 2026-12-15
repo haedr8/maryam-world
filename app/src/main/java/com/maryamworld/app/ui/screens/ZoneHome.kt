@@ -175,6 +175,8 @@ fun activitiesFor(zone: Zone, child: Child, progress: List<Progress>, unlockAll:
             Activity("ram_story", "مريم تصوم", "قصة رمضان", "lantern", Screen.StoryPage("ramadan")),
             Activity("eid_story", "العيد السعيد", "قصة العيد", "gift", Screen.StoryPage("eid")),
             Activity("ram_quiz", "أسئلة رمضان والعيد", "ماذا نقول؟ ماذا نفعل؟", "mosque", Screen.RamadanQuiz),
+            Activity("song_ramadan", "أنشودة رمضان", "أهلاً يا رمضان 🎵", "lantern", Screen.Song("ramadan")),
+            Activity("song_eid", "أنشودة العيد", "جاء العيد 🎵", "gift", Screen.Song("eid")),
         )
         "helpmama" -> Content.tasks.map { Activity(it.id, it.title, "اسحب الأشياء إلى ${it.targetName}", it.items.first(), Screen.Drag(it.id)) }
         else -> emptyList()

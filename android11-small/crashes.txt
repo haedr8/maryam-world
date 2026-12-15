@@ -1,0 +1,53 @@
+12-15 13:42:52.176   499  7091 E ActivityManager: ANR in com.android.systemui
+12-15 13:42:52.176   499  7091 E ActivityManager: PID: 722
+12-15 13:42:52.176   499  7091 E ActivityManager: Reason: Input dispatching timed out (dec05df NotificationShade (server) is not responding. Waited 5001ms for MotionEvent(deviceId=-1, source=0x00010004, displayId=0, action=MOVE, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, buttonState=0x00000000, classification=NONE, edgeFlags=0x00000000, xPrecision=1.0, yPrecision=1.0, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (-5.0, 1.0)]), policyFlags=0x6b000000)
+12-15 13:42:52.176   499  7091 E ActivityManager: Load: 3.23 / 2.47 / 1.56
+12-15 13:42:52.176   499  7091 E ActivityManager: ----- Output from /proc/pressure/memory -----
+12-15 13:42:52.176   499  7091 E ActivityManager: some avg10=0.00 avg60=0.00 avg300=0.91 total=13237323
+12-15 13:42:52.176   499  7091 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=529088
+12-15 13:42:52.176   499  7091 E ActivityManager: ----- End output from /proc/pressure/memory -----
+12-15 13:42:52.176   499  7091 E ActivityManager: 
+12-15 13:42:52.176   499  7091 E ActivityManager: CPU usage from 175680ms to 0ms ago (2026-12-15 13:39:53.342 to 2026-12-15 13:42:49.022):
+12-15 13:42:52.176   499  7091 E ActivityManager:   11% 308/android.hardware.graphics.composer@2.3-service: 0.1% user + 11% kernel / faults: 3 minor 1 major
+12-15 13:42:52.176   499  7091 E ActivityManager:   4.8% 354/surfaceflinger: 1.2% user + 3.5% kernel / faults: 1093 minor 3 major
+12-15 13:42:52.176   499  7091 E ActivityManager:   4.4% 1596/com.google.android.inputmethod.latin: 2.3% user + 2% kernel / faults: 48413 minor 320 major
+12-15 13:42:52.176   499  7091 E ActivityManager:   3.8% 499/system_server: 2.2% user + 1.5% kernel / faults: 57423 minor 144 major
+12-15 13:42:52.176   499  7091 E ActivityManager:   3% 439/media.swcodec: 0% user + 2.9% kernel / faults: 668 minor 123 major
+12-15 13:42:52.176   499  7091 E ActivityManager:   1.2% 722/com.android.systemui: 0.3% user + 0.8% kernel / faults: 3121 minor 190 major
+12-15 13:42:52.176   499  7091 E ActivityManager:   0.9% 1137/com.google.android.gms.persistent: 0.7% user + 0.2% kernel / faults: 27002 minor 49 major
+12-15 13:42:52.176   499  7091 E ActivityManager:   0.3% 292/android.hardware.audio.service.ranchu: 0% user + 0.2% kernel / faults: 136 minor 85 major
+12-15 13:42:52.176   499  7091 E ActivityManager:   0.6% 1958/com.google.android.googlequicksearchbox:search: 0.5% user + 0.1% kernel / faults: 25627 minor 32 major
+12-15 13:42:52.176   499  7091 E ActivityManager:   0.6% 376/audioserver: 0.2% user + 0.3% kernel / faults: 250 minor 123 major
+12-15 13:42:52.176   499  7091 E ActivityManager:   0.5% 433/mediaserver: 0% user + 0.5% kernel / faults: 1003 minor 206 major
+12-15 13:42:52.176   499  7091 E ActivityManager:   0.5% 296/android.hardware.bluetooth@1.1-service.sim: 0.1% user + 0.3% kernel / faults: 2 minor 7 major
+12-15 13:42:52.176   499  7091 E ActivityManager:   0.4% 916/com.google.android.apps.nexuslauncher: 0.1% user + 0.3% kernel / faults: 636 minor
+12-15 13:42:52.176   499  7091 E ActivityManager:   0.3% 307/android.hardware.graphics.allocator@3.0-service: 0% user + 0.3% kernel / faults: 9 minor 14 major
+12-15 13:42:52.176   499  7091 E ActivityManager:   0.3% 10/rcu_preempt: 0% user + 0.3% kernel
+12-15 13:42:52.176   499  7091 E ActivityManager:   0.3% 397/adbd: 0% user + 0.2% kernel / faults: 384 minor 4 major
+--
+12-15 13:42:52.183  6809  6821 W Monkey  : ANR in com.android.systemui
+12-15 13:42:52.183  6809  6821 W Monkey  : PID: 722
+12-15 13:42:52.183  6809  6821 W Monkey  : Reason: Input dispatching timed out (dec05df NotificationShade (server) is not responding. Waited 5001ms for MotionEvent(deviceId=-1, source=0x00010004, displayId=0, action=MOVE, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, buttonState=0x00000000, classification=NONE, edgeFlags=0x00000000, xPrecision=1.0, yPrecision=1.0, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (-5.0, 1.0)]), policyFlags=0x6b000000)
+12-15 13:42:52.183  6809  6821 W Monkey  : Load: 3.23 / 2.47 / 1.56
+12-15 13:42:52.183  6809  6821 W Monkey  : ----- Output from /proc/pressure/memory -----
+12-15 13:42:52.183  6809  6821 W Monkey  : some avg10=0.00 avg60=0.00 avg300=0.91 total=13237323
+12-15 13:42:52.183  6809  6821 W Monkey  : full avg10=0.00 avg60=0.00 avg300=0.00 total=529088
+12-15 13:42:52.183  6809  6821 W Monkey  : ----- End output from /proc/pressure/memory -----
+12-15 13:42:52.183  6809  6821 W Monkey  : 
+12-15 13:42:52.183  6809  6821 W Monkey  : CPU usage from 175680ms to 0ms ago (2026-12-15 13:39:53.342 to 2026-12-15 13:42:49.022):
+12-15 13:42:52.183  6809  6821 W Monkey  :   11% 308/android.hardware.graphics.composer@2.3-service: 0.1% user + 11% kernel / faults: 3 minor 1 major
+12-15 13:42:52.183  6809  6821 W Monkey  :   4.8% 354/surfaceflinger: 1.2% user + 3.5% kernel / faults: 1093 minor 3 major
+12-15 13:42:52.183  6809  6821 W Monkey  :   4.4% 1596/com.google.android.inputmethod.latin: 2.3% user + 2% kernel / faults: 48413 minor 320 major
+12-15 13:42:52.183  6809  6821 W Monkey  :   3.8% 499/system_server: 2.2% user + 1.5% kernel / faults: 57423 minor 144 major
+12-15 13:42:52.183  6809  6821 W Monkey  :   3% 439/media.swcodec: 0% user + 2.9% kernel / faults: 668 minor 123 major
+12-15 13:42:52.183  6809  6821 W Monkey  :   1.2% 722/com.android.systemui: 0.3% user + 0.8% kernel / faults: 3121 minor 190 major
+12-15 13:42:52.183  6809  6821 W Monkey  :   0.9% 1137/com.google.android.gms.persistent: 0.7% user + 0.2% kernel / faults: 27002 minor 49 major
+12-15 13:42:52.183  6809  6821 W Monkey  :   0.3% 292/android.hardware.audio.service.ranchu: 0% user + 0.2% kernel / faults: 136 minor 85 major
+12-15 13:42:52.183  6809  6821 W Monkey  :   0.6% 1958/com.google.android.googlequicksearchbox:search: 0.5% user + 0.1% kernel / faults: 25627 minor 32 major
+12-15 13:42:52.183  6809  6821 W Monkey  :   0.6% 376/audioserver: 0.2% user + 0.3% kernel / faults: 250 minor 123 major
+12-15 13:42:52.183  6809  6821 W Monkey  :   0.5% 433/mediaserver: 0% user + 0.5% kernel / faults: 1003 minor 206 major
+12-15 13:42:52.183  6809  6821 W Monkey  :   0.5% 296/android.hardware.bluetooth@1.1-service.sim: 0.1% user + 0.3% kernel / faults: 2 minor 7 major
+12-15 13:42:52.183  6809  6821 W Monkey  :   0.4% 916/com.google.android.apps.nexuslauncher: 0.1% user + 0.3% kernel / faults: 636 minor
+12-15 13:42:52.183  6809  6821 W Monkey  :   0.3% 307/android.hardware.graphics.allocator@3.0-service: 0% user + 0.3% kernel / faults: 9 minor 14 major
+12-15 13:42:52.183  6809  6821 W Monkey  :   0.3% 10/rcu_preempt: 0% user + 0.3% kernel
+12-15 13:42:52.183  6809  6821 W Monkey  :   0.3% 397/adbd: 0% user + 0.2% kernel / faults: 384 minor 4 major

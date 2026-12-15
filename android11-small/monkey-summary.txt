@@ -1,0 +1,3 @@
+monkey: PASS
+// NOT RESPONDING: com.android.systemui (pid 722)
+Events injected: 3330

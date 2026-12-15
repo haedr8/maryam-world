@@ -1,0 +1,53 @@
+12-15 13:35:42.345   629  3432 E ActivityManager: ANR in com.google.android.gms.persistent
+12-15 13:35:42.345   629  3432 E ActivityManager: PID: 1425
+12-15 13:35:42.345   629  3432 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.SIM_STATE_CHANGED flg=0x15000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+12-15 13:35:42.345   629  3432 E ActivityManager: ErrorId: 90d68a1f-af21-4064-bb8a-6e0041ceff1c
+12-15 13:35:42.345   629  3432 E ActivityManager: Frozen: false
+12-15 13:35:42.345   629  3432 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+12-15 13:35:42.345   629  3432 E ActivityManager: ----- Output from /proc/pressure/memory -----
+12-15 13:35:42.345   629  3432 E ActivityManager: some avg10=0.66 avg60=0.36 avg300=0.09 total=535383
+12-15 13:35:42.345   629  3432 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=200290
+12-15 13:35:42.345   629  3432 E ActivityManager: ----- End output from /proc/pressure/memory -----
+12-15 13:35:42.345   629  3432 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+12-15 13:35:42.345   629  3432 E ActivityManager: some avg10=94.09 avg60=58.36 avg300=17.38 total=56990240
+12-15 13:35:42.345   629  3432 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+12-15 13:35:42.345   629  3432 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+12-15 13:35:42.345   629  3432 E ActivityManager: ----- Output from /proc/pressure/io -----
+12-15 13:35:42.345   629  3432 E ActivityManager: some avg10=16.82 avg60=15.24 avg300=4.76 total=16048850
+12-15 13:35:42.345   629  3432 E ActivityManager: full avg10=0.00 avg60=0.23 avg300=0.12 total=600688
+12-15 13:35:42.345   629  3432 E ActivityManager: ----- End output from /proc/pressure/io -----
+12-15 13:35:42.345   629  3432 E ActivityManager: 
+12-15 13:35:42.345   629  3432 E ActivityManager: CPU usage from 28358ms to -19ms ago (2026-12-15 13:35:12.887 to 2026-12-15 13:35:41.264):
+12-15 13:35:42.345   629  3432 E ActivityManager:   30% 502/surfaceflinger: 0.8% user + 29% kernel / faults: 822 minor
+12-15 13:35:42.345   629  3432 E ActivityManager:   29% 629/system_server: 21% user + 7.8% kernel / faults: 117309 minor 817 major
+12-15 13:35:42.345   629  3432 E ActivityManager:   9.6% 477/android.hardware.graphics.composer3-service.ranchu: 0.2% user + 9.4% kernel / faults: 2 minor
+12-15 13:35:42.345   629  3432 E ActivityManager:   8.6% 1062/com.android.systemui: 4.4% user + 4.2% kernel / faults: 23341 minor 10 major
+12-15 13:35:42.345   629  3432 E ActivityManager:   5.3% 1635/com.google.android.inputmethod.latin: 4.3% user + 1% kernel / faults: 18014 minor 47 major
+12-15 13:35:42.345   629  3432 E ActivityManager:   4.5% 574/logcat: 0.3% user + 4.2% kernel / faults: 4 minor
+--
+12-15 13:35:50.944   629  3935 E ActivityManager: ANR in com.google.android.as
+12-15 13:35:50.944   629  3935 E ActivityManager: PID: 1814
+12-15 13:35:50.944   629  3935 E ActivityManager: Reason: No response to onStopJob for #BlobStoreMaintenanceWorker#@androidx.work.systemjobscheduler@com.google.android.as/androidx.work.impl.background.systemjob.SystemJobService
+12-15 13:35:50.944   629  3935 E ActivityManager: ErrorId: 6fdd73cf-89fe-4b1d-8aff-907ccc783cb8
+12-15 13:35:50.944   629  3935 E ActivityManager: Frozen: false
+12-15 13:35:50.944   629  3935 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+12-15 13:35:50.944   629  3935 E ActivityManager: ----- Output from /proc/pressure/memory -----
+12-15 13:35:50.944   629  3935 E ActivityManager: some avg10=0.69 avg60=0.39 avg300=0.10 total=596589
+12-15 13:35:50.944   629  3935 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=226932
+12-15 13:35:50.944   629  3935 E ActivityManager: ----- End output from /proc/pressure/memory -----
+12-15 13:35:50.944   629  3935 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+12-15 13:35:50.944   629  3935 E ActivityManager: some avg10=94.83 avg60=61.93 avg300=18.98 total=63976276
+12-15 13:35:50.944   629  3935 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+12-15 13:35:50.944   629  3935 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+12-15 13:35:50.944   629  3935 E ActivityManager: ----- Output from /proc/pressure/io -----
+12-15 13:35:50.944   629  3935 E ActivityManager: some avg10=13.28 avg60=14.64 avg300=4.85 total=16841713
+12-15 13:35:50.944   629  3935 E ActivityManager: full avg10=0.00 avg60=0.20 avg300=0.11 total=605997
+12-15 13:35:50.944   629  3935 E ActivityManager: ----- End output from /proc/pressure/io -----
+12-15 13:35:50.944   629  3935 E ActivityManager: 
+12-15 13:35:50.944   629  3935 E ActivityManager: CPU usage from 7386ms to 0ms ago (2026-12-15 13:35:41.264 to 2026-12-15 13:35:48.650):
+12-15 13:35:50.944   629  3935 E ActivityManager:   39% 629/system_server: 29% user + 9.6% kernel / faults: 27855 minor 10 major
+12-15 13:35:50.944   629  3935 E ActivityManager:   21% 2625/com.google.android.apps.nexuslauncher: 13% user + 8.1% kernel / faults: 81447 minor 5 major
+12-15 13:35:50.944   629  3935 E ActivityManager:   14% 3211/com.google.android.tts: 13% user + 1.3% kernel / faults: 8581 minor 2 major
+12-15 13:35:50.944   629  3935 E ActivityManager:   14% 3352/com.maryamworld.app: 13% user + 0.8% kernel / faults: 26971 minor 1 major
+12-15 13:35:50.944   629  3935 E ActivityManager:   11% 2467/com.google.android.dialer: 9.2% user + 2.5% kernel / faults: 64228 minor
+12-15 13:35:50.944   629  3935 E ActivityManager:   8.8% 1560/com.google.android.gms: 7% user + 1.7% kernel / faults: 12227 minor 36 major

@@ -160,21 +160,21 @@ fun activitiesFor(zone: Zone, child: Child, progress: List<Progress>, unlockAll:
             quiz(QuizKind.SENSES, "ear"),
         )
         "aunt" -> buildList {
-            addAll(com.maryamworld.app.content.Family.coopThemes.map { (id, title, _) -> Activity("coop_$id", "العبوا سوا: $title", "اثنين على نفس التلفون", if (id == "animals") "rabbit" else if (id == "fruits") "apple" else "teddy", Screen.Coop(id)) })
+            addAll(com.maryamworld.app.content.Family.coopThemes.map { (id, title, _) -> Activity("coop_$id", "العبوا سوا: $title", "اثنين على نفس التلفون", "highfive", Screen.Coop(id)) })
             addAll(com.maryamworld.app.content.Family.stories.map { Activity("choice_${it.id}", it.title, "قصة انت تختار نهايتها", it.cover, Screen.Choice(it.id)) })
-            add(Activity("hunt", "صيد الكنز", "دوّر بالبيت ويا أبو الحسن وليان", "box", Screen.Hunt))
+            add(Activity("hunt", "صيد الكنز", "دوّر بالبيت ويا أبو الحسن وليان", "chest", Screen.Hunt))
         }
         "feelings" -> listOf(
-            Activity("feel_book", "وجوه مريم", "سعيدة، حزينة، غاضبة…", "heart", Screen.Feelings),
+            Activity("feel_book", "وجوه مريم", "سعيدة، حزينة، غاضبة…", "hug_heart", Screen.Feelings),
             Activity("feel_quiz", "كيف تشعر مريم؟", "اختر الوجه المناسب", "puzzle", Screen.FeelQuiz),
-            Activity("breathe", "تنفّس مع مريم", "نهدأ بنفس عميق", "balloon", Screen.Breathe),
+            Activity("breathe", "تنفّس مع مريم", "نهدأ بنفس عميق", "breeze", Screen.Breathe),
         )
         "ramadan" -> listOf(
             Activity("ram_days", "أيام رمضان", "كم بقي على رمضان؟", "crescent", Screen.RamadanDays),
             Activity("ram_book", "رمضان والعيد", "فانوس، تمر، كليجة، عيدية…", "lantern", Screen.BookGrid("ramadan")),
             Activity("ram_story", "مريم تصوم", "قصة رمضان", "lantern", Screen.StoryPage("ramadan")),
             Activity("eid_story", "العيد السعيد", "قصة العيد", "gift", Screen.StoryPage("eid")),
-            Activity("ram_quiz", "أسئلة رمضان والعيد", "ماذا نقول؟ ماذا نفعل؟", "dates", Screen.RamadanQuiz),
+            Activity("ram_quiz", "أسئلة رمضان والعيد", "ماذا نقول؟ ماذا نفعل؟", "mosque", Screen.RamadanQuiz),
         )
         "helpmama" -> Content.tasks.map { Activity(it.id, it.title, "اسحب الأشياء إلى ${it.targetName}", it.items.first(), Screen.Drag(it.id)) }
         else -> emptyList()

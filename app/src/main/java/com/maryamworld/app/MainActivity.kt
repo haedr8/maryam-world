@@ -132,6 +132,14 @@ fun AppRoot(vm: AppViewModel, exit: () -> Unit) {
                         is Screen.Drag -> DragGame(vm, child!!, st.taskId) { vm.back() }
                         Screen.Stories -> StoriesScreen(vm) { vm.go(Screen.StoryPage(it)) }
                         is Screen.StoryPage -> StoryScreen(vm, child!!, st.storyId) { vm.back() }
+                        is Screen.Choice -> com.maryamworld.app.ui.screens.ChoiceStoryScreen(vm, child!!, st.storyId) { vm.back() }
+                        is Screen.Coop -> com.maryamworld.app.ui.screens.CoopGame(vm, child!!, st.theme) { vm.back() }
+                        Screen.Hunt -> com.maryamworld.app.ui.screens.HuntScreen(vm, child!!) { vm.back() }
+                        Screen.Feelings -> com.maryamworld.app.ui.screens.FeelingsScreen(vm, child!!)
+                        Screen.FeelQuiz -> com.maryamworld.app.ui.screens.FeelQuizScreen(vm, child!!) { vm.back() }
+                        Screen.Breathe -> com.maryamworld.app.ui.screens.BreatheScreen(vm, child!!) { vm.back() }
+                        Screen.RamadanDays -> com.maryamworld.app.ui.screens.RamadanDaysScreen(vm, child!!)
+                        Screen.RamadanQuiz -> com.maryamworld.app.ui.screens.RamadanQuizScreen(vm, child!!) { vm.back() }
                         Screen.Pin -> PinScreen(vm.pinLockedUntil) { vm.tryPin(it) }
                         Screen.Parent -> ParentScreen(vm, children, child)
                         Screen.Rest -> RestScreen(child)
@@ -167,6 +175,14 @@ fun titleOf(s: Screen): String = when (s) {
     Screen.Stories -> "مكتبة الحكايات"
     is Screen.Break -> "استراحة قصيرة"
     is Screen.StoryPage -> Content.stories.first { it.id == s.storyId }.title
+    is Screen.Choice -> com.maryamworld.app.content.Family.stories.first { it.id == s.storyId }.title
+    is Screen.Coop -> "العبوا سوا: " + com.maryamworld.app.content.Family.coopThemes.first { it.first == s.theme }.second
+    Screen.Hunt -> "صيد الكنز"
+    Screen.Feelings -> "وجوه مريم"
+    Screen.FeelQuiz -> "كيف تشعر مريم؟"
+    Screen.Breathe -> "تنفّس مع مريم"
+    Screen.RamadanDays -> "أيام رمضان"
+    Screen.RamadanQuiz -> "أسئلة رمضان والعيد"
     else -> "عالم مريم التعليمي"
 }
 

@@ -163,7 +163,31 @@ object Content {
         Item("ph_sorry", "أنا آسف", "I am sorry", "نقولها عندما نخطئ.", img = "heart"),
     ))))
 
-    val books = listOf(animals, home, plants, phrases).associateBy { it.id }
+    val ramadan = Book("ramadan", "رمضان والعيد", listOf(
+        Category("ramadan", "رمضان", listOf(
+            Item("ram_crescent", "هلال رمضان", "Ramadan crescent", "نرى الهلال فيبدأ شهر رمضان.", img = "crescent"),
+            Item("lantern", "فانوس", "Lantern", "نزيّن البيت بالفوانيس الملوّنة في رمضان."),
+            Item("dates", "تمر", "Dates", "نفطر على التمر والماء."),
+            Item("iftar", "الإفطار", "Iftar", "عند المغرب تجتمع العائلة على مائدة الإفطار."),
+            Item("suhoor", "السحور", "Suhoor", "نأكل السحور قبل الفجر لنقوى على الصيام."),
+            Item("mosque", "المسجد", "Mosque", "نذهب إلى المسجد لنصلّي."),
+            Item("charity", "الصدقة", "Charity", "نشارك طعامنا مع الفقراء والمحتاجين."),
+        )),
+        Category("eid", "العيد", listOf(
+            Item("eid_clothes", "ثياب العيد", "Eid clothes", "نلبس الثياب الجديدة في صباح العيد."),
+            Item("kleicha", "كليجة", "Kleicha", "الكليجة حلوى عراقية لذيذة نأكلها في العيد."),
+            Item("eidiya", "العيدية", "Eidiya", "يعطي الكبارُ الصغارَ العيدية في العيد."),
+            Item("eid_swing", "مراجيح العيد", "Eid swings", "نلعب في المراجيح مع أصدقائنا.", img = "swing"),
+        )),
+        Category("ramadan_words", "كلمات رمضان والعيد", listOf(
+            Item("ph_ramadan_kareem", "رمضان كريم", "Ramadan Kareem", "نقولها لنهنّئ بعضنا بشهر رمضان.", img = "crescent"),
+            Item("ph_iftar_dua", "اللهم لك صمت وعلى رزقك أفطرت", "O Allah, for You I fasted", "دعاء نقوله عند الإفطار.", img = "dates"),
+            Item("ph_eid_mubarak", "عيدكم مبارك", "Eid Mubarak", "نقولها لنهنّئ بعضنا بالعيد.", img = "gift"),
+            Item("ph_taqabbal", "تقبّل الله منا ومنكم", "May Allah accept from us and you", "نقولها في العيد بعد الصيام.", img = "mosque"),
+        )),
+    ))
+
+    val books = listOf(animals, home, plants, phrases, ramadan).associateBy { it.id }
 
     /** Arabic letters: letter, name, example word, picture. */
     /** Animals with a real sound in assets/sounds/<id>.mp3 (a test checks every file is there). */
@@ -327,7 +351,25 @@ object Content {
             "شربت البزونة الحليب ونامت دافية. مريم فرحت لأن ساعدت البزونة."),
             listOf(StoryQ("منو لگت مريم يم الباب؟", listOf("بزونة", "چلب", "عصفور"), 0), StoryQ("شنو نطوا للبزونة؟", listOf("حليب", "عصير", "خبز"), 0)),
             "الرحمة بالحيوانات", iraqi = true),
+        // رمضان والعيد
+        Story("ramadan", "مريم تصوم", "lantern", false, listOf(
+            "جاء شهر رمضان، وزيّنت مريم البيت بالفوانيس الملوّنة.",
+            "قالت ماما: الصغار يصومون نصف يوم، حتى يتعلّموا الصبر.",
+            "صامت مريم حتى الظهر، ثم أكلت وشكرت الله.",
+            "وعند المغرب، جلست العائلة كلها على مائدة الإفطار، وأكلوا التمر معاً."),
+            listOf(StoryQ("بماذا زيّنت مريم البيت؟", listOf("بالفوانيس", "بالأشجار", "بالكتب"), 0), StoryQ("بماذا بدأت العائلة الإفطار؟", listOf("بالتمر", "بالبطيخ", "بالخبز"), 0)),
+            "الصبر والشكر"),
+        Story("eid", "العيد السعيد", "gift", false, listOf(
+            "في صباح العيد، لبست مريم ثوبها الجديد وفرحت كثيراً.",
+            "ذهبت مع بابا وماما لزيارة جدّو وعمّتها.",
+            "أعطاها جدّو العيدية، وأكلت الكليجة اللذيذة.",
+            "ولعبت مع ليان وأبو الحسن في المراجيح. عيدكم مبارك!"),
+            listOf(StoryQ("ماذا أكلت مريم في العيد؟", listOf("الكليجة", "الشوربة", "الرز"), 0), StoryQ("مع من لعبت مريم؟", listOf("مع ليان وأبو الحسن", "مع القطة", "وحدها"), 0)),
+            "صلة الرحم وفرحة العيد"),
     )
+
+    /** Ramadan and Eid stories: their own shelf in the library, also opened from «رمضان والعيد». */
+    val seasonStories = setOf("ramadan", "eid")
 
     /** "ساعد ماما وبابا" – safe tidy-up tasks only (no fire, knives, electricity or cleaning products). */
     data class Task(val id: String, val title: String, val ask: String, val items: List<String>, val target: String, val targetName: String)

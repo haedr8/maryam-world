@@ -34,7 +34,7 @@ def chunked(prefix, entries, size=15):
         for key, lang, text in entries[n:n + size]: add(b, key, lang, text)
 
 chunked("maryam", [(k, "ar", t) for k, t in maryam], 20)
-for book in ["animals", "home", "plants", "phrases"]:
+for book in ["animals", "home", "plants", "phrases", "ramadan"]:
     its = items(book)
     chunked(f"{book}_ar", [(i, "ar", a) for i, a, e in its])
     chunked(f"{book}_en", [(i, "en", e) for i, a, e in its])
@@ -51,6 +51,10 @@ for sid, title, pages, qs, lesson, iraqi in stories:
 # the reading path (content/Reading.kt): prompts, sentences and little stories, all with harakat
 reading = re.findall(r'Line\("(read_\w+)", "\w*", "([^"]+)"\)', open(SRC + "Reading.kt", encoding="utf-8").read())
 chunked("reading", [(k, "ar", t) for k, t in reading], 20)
+
+# the new corners (content/Family.kt): بيت العمّة، مشاعري، رمضان والعيد
+family = re.findall(r'P\("(\w+)", "(ar|en)", "([^"]+)"\)', open(SRC + "Family.kt", encoding="utf-8").read())
+chunked("family", [(k, l, t) for k, l, t in family], 20)
 
 # sentence pieces the app joins (questions, sums, letter names...). Added last: existing recordings win.
 chunked("pieces_ar", [(k, l, t) for k, l, t in parts if l == "ar"], 25)

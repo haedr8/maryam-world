@@ -83,10 +83,13 @@ private val cardColors = mapOf(
     "games" to (Color(0xFFFFEAB0) to Color(0xFFFFD36B)),
     "manners" to (Color(0xFFFFF2C6) to Color(0xFFFFDD80)),
     "helpmama" to (Color(0xFFFFD6E5) to Color(0xFFFFA9C6)),
+    "aunt" to (Color(0xFFFFD9EC) to Color(0xFFFFA3CF)),
+    "feelings" to (Color(0xFFFFE7C7) to Color(0xFFFFC98A)),
+    "ramadan" to (Color(0xFFD9D3FF) to Color(0xFF9F90F0)),
 )
 
 /** The order on the home screen: the first steps of learning come first. */
-private val homeOrder = listOf("letters", "stories", "numbers", "animals", "home", "plants", "words", "games", "manners", "helpmama")
+private val homeOrder = listOf("letters", "stories", "numbers", "aunt", "animals", "ramadan", "home", "feelings", "plants", "words", "games", "manners", "helpmama")
 
 /** A child's level, from the stars they collected. */
 fun levelName(stars: Int, girl: Boolean): String = when {

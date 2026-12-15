@@ -115,6 +115,7 @@ home_ar_1	grandpa	ar	جدّ
 home_ar_1	grandma	ar	جدّة
 home_ar_1	brother	ar	أخ
 home_ar_1	sister	ar	أخت
+home_ar_1	baby	ar	طفل رضيع
 home_ar_1	door	ar	باب
 home_ar_1	chair	ar	كرسي
 home_ar_1	sofa	ar	أريكة
@@ -123,14 +124,13 @@ home_ar_1	phone	ar	هاتف
 home_ar_1	tv	ar	تلفزيون
 home_ar_1	lamp	ar	مصباح
 home_ar_1	clock	ar	ساعة
-home_ar_1	window	ar	نافذة
+home_ar_2	window	ar	نافذة
 home_ar_2	table	ar	طاولة
 home_ar_2	mirror	ar	مرآة
 home_ar_2	carpet	ar	سجادة
 home_ar_2	curtain	ar	ستارة
 home_ar_2	fan	ar	مروحة
 home_ar_2	washer	ar	غسالة
-home_ar_2	baby	ar	طفل رضيع
 home_ar_2	spoon	ar	ملعقة
 home_ar_2	cup	ar	كوب
 home_ar_2	plate	ar	صحن
@@ -199,6 +199,7 @@ home_en_1	grandpa	en	Grandpa
 home_en_1	grandma	en	Grandma
 home_en_1	brother	en	Brother
 home_en_1	sister	en	Sister
+home_en_1	baby	en	Baby
 home_en_1	door	en	Door
 home_en_1	chair	en	Chair
 home_en_1	sofa	en	Sofa
@@ -207,14 +208,13 @@ home_en_1	phone	en	Phone
 home_en_1	tv	en	Television
 home_en_1	lamp	en	Lamp
 home_en_1	clock	en	Clock
-home_en_1	window	en	Window
+home_en_2	window	en	Window
 home_en_2	table	en	Table
 home_en_2	mirror	en	Mirror
 home_en_2	carpet	en	Carpet
 home_en_2	curtain	en	Curtains
 home_en_2	fan	en	Fan
 home_en_2	washer	en	Washing machine
-home_en_2	baby	en	Baby
 home_en_2	spoon	en	Spoon
 home_en_2	cup	en	Cup
 home_en_2	plate	en	Plate
@@ -375,6 +375,36 @@ phrases_en	ph_salam	en	Peace be upon you
 phrases_en	ph_thanks	en	Thank you
 phrases_en	ph_please	en	Please
 phrases_en	ph_sorry	en	I am sorry
+ramadan_ar	ram_crescent	ar	هلال رمضان
+ramadan_ar	lantern	ar	فانوس
+ramadan_ar	dates	ar	تمر
+ramadan_ar	iftar	ar	الإفطار
+ramadan_ar	suhoor	ar	السحور
+ramadan_ar	mosque	ar	المسجد
+ramadan_ar	charity	ar	الصدقة
+ramadan_ar	eid_clothes	ar	ثياب العيد
+ramadan_ar	kleicha	ar	كليجة
+ramadan_ar	eidiya	ar	العيدية
+ramadan_ar	eid_swing	ar	مراجيح العيد
+ramadan_ar	ph_ramadan_kareem	ar	رمضان كريم
+ramadan_ar	ph_iftar_dua	ar	اللهم لك صمت وعلى رزقك أفطرت
+ramadan_ar	ph_eid_mubarak	ar	عيدكم مبارك
+ramadan_ar	ph_taqabbal	ar	تقبّل الله منا ومنكم
+ramadan_en	ram_crescent	en	Ramadan crescent
+ramadan_en	lantern	en	Lantern
+ramadan_en	dates	en	Dates
+ramadan_en	iftar	en	Iftar
+ramadan_en	suhoor	en	Suhoor
+ramadan_en	mosque	en	Mosque
+ramadan_en	charity	en	Charity
+ramadan_en	eid_clothes	en	Eid clothes
+ramadan_en	kleicha	en	Kleicha
+ramadan_en	eidiya	en	Eidiya
+ramadan_en	eid_swing	en	Eid swings
+ramadan_en	ph_ramadan_kareem	en	Ramadan Kareem
+ramadan_en	ph_iftar_dua	en	O Allah, for You I fasted
+ramadan_en	ph_eid_mubarak	en	Eid Mubarak
+ramadan_en	ph_taqabbal	en	May Allah accept from us and you
 letters_ar_1	letter_ar_01	ar	ألف. أ. أرنب
 letters_ar_1	letter_ar_02	ar	باء. ب. بطة
 letters_ar_1	letter_ar_03	ar	تاء. ت. تفاحة
@@ -554,6 +584,20 @@ story_iq_cat	story_iq_cat_3	ar	شربت البزونة الحليب ونامت �
 story_iq_cat	storyq_iq_cat_0	ar	منو لگت مريم يم الباب؟
 story_iq_cat	storyq_iq_cat_1	ar	شنو نطوا للبزونة؟
 story_iq_cat	story_end_iq_cat	ar	خلصت الحكاية! تعلّمنا الرحمة بالحيوانات
+story_ramadan	story_ramadan_0	ar	جاء شهر رمضان، وزيّنت مريم البيت بالفوانيس الملوّنة.
+story_ramadan	story_ramadan_1	ar	قالت ماما: الصغار يصومون نصف يوم، حتى يتعلّموا الصبر.
+story_ramadan	story_ramadan_2	ar	صامت مريم حتى الظهر، ثم أكلت وشكرت الله.
+story_ramadan	story_ramadan_3	ar	وعند المغرب، جلست العائلة كلها على مائدة الإفطار، وأكلوا التمر معاً.
+story_ramadan	storyq_ramadan_0	ar	بماذا زيّنت مريم البيت؟
+story_ramadan	storyq_ramadan_1	ar	بماذا بدأت العائلة الإفطار؟
+story_ramadan	story_end_ramadan	ar	انتهت القصة! تعلّمنا الصبر والشكر
+story_eid	story_eid_0	ar	في صباح العيد، لبست مريم ثوبها الجديد وفرحت كثيراً.
+story_eid	story_eid_1	ar	ذهبت مع بابا وماما لزيارة جدّو وعمّتها.
+story_eid	story_eid_2	ar	أعطاها جدّو العيدية، وأكلت الكليجة اللذيذة.
+story_eid	story_eid_3	ar	ولعبت مع ليان وأبو الحسن في المراجيح. عيدكم مبارك!
+story_eid	storyq_eid_0	ar	ماذا أكلت مريم في العيد؟
+story_eid	storyq_eid_1	ar	مع من لعبت مريم؟
+story_eid	story_end_eid	ar	انتهت القصة! تعلّمنا صلة الرحم وفرحة العيد
 reading_1	read_p_1	ar	اسمع المقطع واختر ما تسمع
 reading_1	read_p_2	ar	اقرأ الكلمة واختر صورتها
 reading_1	read_p_3	ar	اقرأ الجملة واختر صورتها
@@ -594,6 +638,116 @@ reading_2	read_t_morning_0	ar	اسْتَيْقَظَ عَلِيٌّ.
 reading_2	read_t_morning_1	ar	غَسَلَ يَدَيْهِ.
 reading_2	read_t_morning_2	ar	أَكَلَ خُبْزاً وَبَيْضاً.
 reading_2	read_t_morning_3	ar	شَرِبَ الحَلِيبَ.
+family_1	aunt_retry	ar	خلّي نجرّب مرة ثانية!
+family_1	aunt_choose	ar	انت اختار، شنو لازم يصير؟
+family_1	aunt_toy_0	ar	أبو الحسن جاب سيارة جديدة حمرة، وفرحان بيها هواية.
+family_1	aunt_toy_1	ar	إجت ليان وگالت: أبو الحسن، أگدر ألعب بيها شوية؟
+family_1	aunt_toy_ask	ar	شنو لازم يسوي أبو الحسن؟
+family_1	aunt_toy_good	ar	ينطيها ويلعبون سوا
+family_1	aunt_toy_good_0	ar	أبو الحسن گال: أكيد! تعالي نلعب سوا.
+family_1	aunt_toy_good_1	ar	صارت اللعبة أحلى، وضحكوا هواية.
+family_1	aunt_toy_bad	ar	يگول: لا، هاي إلي بس!
+family_1	aunt_toy_bad_0	ar	ليان زعلت وگعدت بروحها، وأبو الحسن ما فرح وهو يلعب وحده.
+family_1	aunt_toy_end	ar	عفية! تعلّمنا: المشاركة تخلّي اللعب أحلى
+family_1	aunt_cake_0	ar	العمّة سوّت كيك طيب، وجابته بصينية كبيرة.
+family_1	aunt_cake_1	ar	مريم وليان وأبو الحسن شافوا الكيك وفرحوا.
+family_1	aunt_cake_ask	ar	شلون ناخذ من الكيك؟
+family_1	aunt_cake_good	ar	ناخذ قطعة وحدة ونگول: شكراً عمّة
+family_1	aunt_cake_good_0	ar	العمّة ابتسمت وگالت: بالعافية يا حلوين!
+family_1	aunt_cake_good_1	ar	وتونّسوا كلهم وهمّه ياكلون سوا.
+family_1	aunt_cake_bad	ar	نركض وناخذ هواية بدون ما نسأل
+family_1	aunt_cake_bad_0	ar	الصينية مالت، والكيك وگع على الگاع، وما ظل لأحد.
+family_1	aunt_cake_end	ar	عفية! تعلّمنا: نستأذن ونگول شكراً
+family_2	aunt_salam_0	ar	وصلت مريم لبيت عمّتها، وكان جدّو گاعد بالهول.
+family_2	aunt_salam_1	ar	أبو الحسن وليان ركضوا يستقبلون مريم.
+family_2	aunt_salam_ask	ar	شنو نسوي أول ما نشوف جدّو؟
+family_2	aunt_salam_good	ar	نسلّم على جدّو ونبوس إيده
+family_2	aunt_salam_good_0	ar	جدّو فرح هواية وگال: الله يحفظكم يا حبايبي.
+family_2	aunt_salam_good_1	ar	وبعدين راحوا يلعبون وهمّه فرحانين.
+family_2	aunt_salam_bad	ar	نركض للّعب وما نسلّم
+family_2	aunt_salam_bad_0	ar	جدّو ظل ينتظر، وزعل شوية لأن محّد سلّم عليه.
+family_2	aunt_salam_end	ar	عفية! تعلّمنا: نحترم الكبار ونسلّم عليهم
+family_2	aunt_tidy_0	ar	لعبوا الجهال هواية، والألعاب صارت بكل مكان بغرفة ليان.
+family_2	aunt_tidy_1	ar	گالت العمّة: يلا حبايبي، صار وكت الأكل.
+family_2	aunt_tidy_ask	ar	شنو نسوي بالألعاب؟
+family_2	aunt_tidy_good	ar	نرتّبها سوا بالصندوق
+family_2	aunt_tidy_good_0	ar	رتّبوا الألعاب سوا بسرعة، والغرفة صارت حلوة.
+family_2	aunt_tidy_good_1	ar	العمّة گالت: عفية عليكم، انتو أبطال!
+family_2	aunt_tidy_bad	ar	نتركها ونروح
+family_2	aunt_tidy_bad_0	ar	ليان دعست على لعبة وكادت توگع، والغرفة ظلت مخربطة.
+family_2	aunt_tidy_end	ar	عفية! تعلّمنا: نرتّب ألعابنا بعد اللعب
+family_2	hunt_intro	ar	يلا نلعب صيد الكنز! دوّر بالبيت، ولمن تلگاه اضغط: لگيته!
+family_2	hunt_safe	ar	دوّر ويا واحد كبير، وابتعد عن المطبخ والأشياء الخطرة.
+family_3	hunt_found	ar	عفية! لگيته!
+family_3	hunt_done	ar	عاشت إيدك! لگيت الكنز كله!
+family_3	hunt_0	ar	جيبلي شي لونه أحمر!
+family_3	hunt_1	ar	جيبلي شي لونه أصفر!
+family_3	hunt_2	ar	جيبلي شي لونه أزرق!
+family_3	hunt_3	ar	جيبلي شي لونه أخضر!
+family_3	hunt_4	ar	دوّر على شي مدوّر مثل الطوبة!
+family_3	hunt_5	ar	دوّر على شي ناعم مثل الدبدوب!
+family_3	hunt_6	ar	جيبلي شي نكتب بيه!
+family_3	hunt_7	ar	جيبلي شي نشرب بيه!
+family_3	hunt_8	ar	دوّر على شي بيه أرقام!
+family_3	hunt_9	ar	جيبلي كتاب تحبّه!
+family_3	hunt_10	ar	دوّر على شي نلبسه برجلينا!
+family_3	hunt_11	ar	جيبلي شي أصغر من إيدك!
+family_3	hunt_12	ar	دوّر على شي يبدأ بحرف الباء، مثل باب!
+family_3	hunt_13	ar	جيبلي مخدّة ناعمة!
+family_3	hunt_14	ar	دوّر على شي ريحته حلوة!
+family_3	hunt_15	ar	جيبلي لعبتك المفضّلة!
+family_3	coop_intro	ar	العبوا سوا! كل واحد يدوّر بجهته، والنجمة تجي لمن الاثنين يلگون الصورة.
+family_3	coop_wait	ar	صح! ننتظر صاحبك يلگاها.
+family_4	coop_both	ar	عاشت إيدكم! تعاونتوا!
+family_4	coop_done	ar	خلصت اللعبة! انتو فريق بطل!
+family_4	feel_happy	ar	مريم سعيدة
+family_4	feel_happy_when	ar	نشعر بالسعادة عندما نلعب مع من نحب.
+family_4	feel_happy_tip	ar	نبتسم ونشارك فرحنا مع الآخرين.
+family_4	feel_sad	ar	مريم حزينة
+family_4	feel_sad_when	ar	نشعر بالحزن عندما تنكسر لعبتنا أو يبتعد عنا من نحب.
+family_4	feel_sad_tip	ar	نخبر ماما أو بابا، ونطلب حضناً دافئاً.
+family_4	feel_angry	ar	مريم غاضبة
+family_4	feel_angry_when	ar	نشعر بالغضب عندما يأخذ أحد أشياءنا بدون إذن.
+family_4	feel_angry_tip	ar	نأخذ نفساً عميقاً، ونعدّ إلى خمسة، ثم نتكلم بهدوء.
+family_4	feel_surprised	ar	مريم متفاجئة
+family_4	feel_surprised_when	ar	نتفاجأ عندما يحدث شيء لم نتوقعه.
+family_4	feel_surprised_tip	ar	نسأل ونكتشف ماذا حدث.
+family_4	feel_sleepy	ar	مريم نعسانة
+family_4	feel_sleepy_when	ar	نشعر بالنعاس عندما نتعب في آخر اليوم.
+family_4	feel_sleepy_tip	ar	ننظف أسناننا وننام مبكراً.
+family_4	feel_excited	ar	مريم متحمّسة
+family_4	feel_excited_when	ar	نتحمّس عندما ننتظر شيئاً جميلاً مثل العيد.
+family_4	feel_excited_tip	ar	نصبر قليلاً، فالشيء الجميل قادم.
+family_5	feel_love	ar	مريم تحبّ عائلتها
+family_5	feel_love_when	ar	نشعر بالحب عندما تضمّنا ماما ويضحك معنا بابا.
+family_5	feel_love_tip	ar	نقول لمن نحب: أحبك!
+family_5	feelq_0	ar	انكسرت لعبة مريم. كيف تشعر؟
+family_5	feelq_1	ar	أعطى بابا مريم هدية جميلة. كيف تشعر؟
+family_5	feelq_2	ar	أخذ أحدهم لعبة مريم بدون إذن. كيف تشعر؟
+family_5	feelq_3	ar	ظهرت فراشة كبيرة فجأة أمام مريم. كيف تشعر؟
+family_5	feelq_4	ar	لعبت مريم طوال اليوم وجاء الليل. كيف تشعر؟
+family_5	feelq_5	ar	غداً العيد، وستلبس مريم ثوباً جديداً. كيف تشعر؟
+family_5	feelq_6	ar	ضمّت ماما مريم وقالت: أحبك. كيف تشعر؟
+family_5	feelq_7	ar	رسمت مريم رسمة جميلة وصفّق لها الجميع. كيف تشعر؟
+family_5	breathe_intro	ar	هيا نتنفّس مع مريم، ببطء وهدوء.
+family_5	breathe_in	ar	خذ نفساً عميقاً
+family_5	breathe_out	ar	أخرج الهواء ببطء
+family_5	breathe_done	ar	رائع! صرنا هادئين.
+family_5	ramadan_now	ar	رمضان كريم! نحن الآن في شهر رمضان.
+family_5	ramadan_soon	ar	رمضان قريب! هيا نعدّ الأيام معاً.
+family_5	eid_now	ar	عيد مبارك! اليوم عيد.
+family_5	ramq_0	ar	بماذا نبدأ الإفطار في رمضان؟
+family_5	ramq_0_say	ar	نبدأ الإفطار بالتمر والماء.
+family_6	ramq_1	ar	ماذا نقول عند الإفطار؟
+family_6	ramq_1_say	ar	عند الإفطار نقول: اللهم لك صمت وعلى رزقك أفطرت.
+family_6	ramq_2	ar	ماذا نقول لبعضنا في العيد؟
+family_6	ramq_2_say	ar	في العيد نقول: عيدكم مبارك.
+family_6	ramq_3	ar	كيف نساعد الفقراء في رمضان؟
+family_6	ramq_3_say	ar	في رمضان نعطي الفقراء طعاماً وصدقة.
+family_6	ramq_4	ar	ماذا نأكل في العيد في العراق؟
+family_6	ramq_4_say	ar	في العيد نأكل الكليجة اللذيذة.
+family_6	ramq_5	ar	ماذا نعلّق في البيت في رمضان؟
+family_6	ramq_5_say	ar	في رمضان نزيّن البيت بالفوانيس.
 pieces_ar_1	p_where	ar	أين
 pieces_ar_1	p_pick_picture	ar	اختر صورة
 pieces_ar_1	p_where_letter	ar	أين حرف

@@ -86,6 +86,7 @@ object VoiceLines {
             if (!s.bedtime) put("ar", storyEnd(s), "story_end_${s.id}") // bedtime stories end with «تصبحون على خير»
         }
         Reading.allLines.forEach { put("ar", it.text, it.key) }
+        Family.lines.forEach { put(it.lang, it.text, it.key) }
         // pieces last, so a sentence that already has its own recording keeps it
         parts.forEach { put(it.lang, it.text, it.key) }
         Content.arLetters.forEachIndexed { i, l ->

@@ -51,6 +51,14 @@ sealed interface Screen {
     data class Drag(val taskId: String) : Screen
     data object Stories : Screen
     data class StoryPage(val storyId: String) : Screen
+    data class Choice(val storyId: String) : Screen
+    data class Coop(val theme: String) : Screen
+    data object Hunt : Screen
+    data object Feelings : Screen
+    data object FeelQuiz : Screen
+    data object Breathe : Screen
+    data object RamadanDays : Screen
+    data object RamadanQuiz : Screen
     data object Pin : Screen
     data object Parent : Screen
     data object Rest : Screen

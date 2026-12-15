@@ -56,6 +56,7 @@ fun doneSkillOf(a: Activity): String = when (val s = a.screen) {
     Screen.Reading -> "lesson:READ_4"
     is Screen.TapOrder -> if (s.numbers) "lesson:ORDER_NUMBERS" else "lesson:SPELL"
     is Screen.Drag -> "help:${s.taskId}"
+    is Screen.StoryPage -> "story:${s.storyId}"
     else -> "lesson:${a.id}"
 }
 
@@ -157,6 +158,23 @@ fun activitiesFor(zone: Zone, child: Child, progress: List<Progress>, unlockAll:
             if (!small) quiz(QuizKind.NUMBER_PATTERN, "yoyo") else null,
             if (!small) quiz(QuizKind.HABITAT, "fish") else null,
             quiz(QuizKind.SENSES, "ear"),
+        )
+        "aunt" -> buildList {
+            addAll(com.maryamworld.app.content.Family.coopThemes.map { (id, title, _) -> Activity("coop_$id", "العبوا سوا: $title", "اثنين على نفس التلفون", if (id == "animals") "rabbit" else if (id == "fruits") "apple" else "teddy", Screen.Coop(id)) })
+            addAll(com.maryamworld.app.content.Family.stories.map { Activity("choice_${it.id}", it.title, "قصة انت تختار نهايتها", it.cover, Screen.Choice(it.id)) })
+            add(Activity("hunt", "صيد الكنز", "دوّر بالبيت ويا أبو الحسن وليان", "box", Screen.Hunt))
+        }
+        "feelings" -> listOf(
+            Activity("feel_book", "وجوه مريم", "سعيدة، حزينة، غاضبة…", "heart", Screen.Feelings),
+            Activity("feel_quiz", "كيف تشعر مريم؟", "اختر الوجه المناسب", "puzzle", Screen.FeelQuiz),
+            Activity("breathe", "تنفّس مع مريم", "نهدأ بنفس عميق", "balloon", Screen.Breathe),
+        )
+        "ramadan" -> listOf(
+            Activity("ram_days", "أيام رمضان", "كم بقي على رمضان؟", "crescent", Screen.RamadanDays),
+            Activity("ram_book", "رمضان والعيد", "فانوس، تمر، كليجة، عيدية…", "lantern", Screen.BookGrid("ramadan")),
+            Activity("ram_story", "مريم تصوم", "قصة رمضان", "lantern", Screen.StoryPage("ramadan")),
+            Activity("eid_story", "العيد السعيد", "قصة العيد", "gift", Screen.StoryPage("eid")),
+            Activity("ram_quiz", "أسئلة رمضان والعيد", "ماذا نقول؟ ماذا نفعل؟", "dates", Screen.RamadanQuiz),
         )
         "helpmama" -> Content.tasks.map { Activity(it.id, it.title, "اسحب الأشياء إلى ${it.targetName}", it.items.first(), Screen.Drag(it.id)) }
         else -> emptyList()

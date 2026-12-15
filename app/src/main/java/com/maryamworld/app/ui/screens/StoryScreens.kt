@@ -66,7 +66,11 @@ fun StoriesScreen(vm: AppViewModel, onStory: (String) -> Unit) {
         MaryamSays("هل تريد قصة؟ اختر كتاباً!", MaryamEvent.Explaining.mood)
         Text("📖 قصص تعليمية", style = MaterialTheme.typography.titleLarge)
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Content.stories.filter { !it.bedtime && !it.iraqi }.forEach { s -> StoryTile(s, progress.any { it.skill == "story:${s.id}" }, false) { onStory(s.id) } }
+            Content.stories.filter { !it.bedtime && !it.iraqi && it.id !in Content.seasonStories }.forEach { s -> StoryTile(s, progress.any { it.skill == "story:${s.id}" }, false) { onStory(s.id) } }
+        }
+        Text("🌙 رمضان والعيد", style = MaterialTheme.typography.titleLarge, modifier = Modifier.testTag("season_shelf"))
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Content.stories.filter { it.id in Content.seasonStories }.forEach { s -> StoryTile(s, progress.any { it.skill == "story:${s.id}" }, false) { onStory(s.id) } }
         }
         Text("🌴 حكايات بلهجتنا العراقية", style = MaterialTheme.typography.titleLarge, modifier = Modifier.testTag("iraqi_shelf"))
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(10.dp)) {

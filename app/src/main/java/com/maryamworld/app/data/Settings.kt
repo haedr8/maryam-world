@@ -59,6 +59,14 @@ class Settings(context: Context) {
         get() = p.getInt("story_minutes", 15)
         set(v) { p.edit().putInt("story_minutes", v).apply() }
 
+    // ----- kindergarten (chosen by the parent, for each child) -----
+    /** Who brings the child: an id of Kinder.escorts. */
+    fun kinderEscort(childId: Long): String = p.getString("kg_escort_$childId", "both") ?: "both"
+    fun setKinderEscort(childId: Long, id: String) { p.edit().putString("kg_escort_$childId", id).apply() }
+    /** First day as "yyyy-MM-dd", or null when it is not chosen. */
+    fun kinderStart(childId: Long): String? = p.getString("kg_start_$childId", null)
+    fun setKinderStart(childId: Long, day: String?) { p.edit().putString("kg_start_$childId", day).apply() }
+
     fun setPin(pin: String) {
         val salt = ByteArray(16).also { SecureRandom().nextBytes(it) }.toHex()
         p.edit().putString("pin_salt", salt).putString("pin_hash", pbkdf2(salt, pin)).putString("pin_algo", "pbkdf2").apply()

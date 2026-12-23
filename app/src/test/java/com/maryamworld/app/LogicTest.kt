@@ -289,4 +289,56 @@ class LogicTest {
         assertTrue("lesson:SPOTDIFF" in keys); assertTrue("lesson:MEMORY" in keys); assertTrue("help:toys" in keys)
         assertEquals(keys.size, keys.toSet().size)
     }
+
+    /** Every area is on exactly one shelf of the home screen (the kindergarten has its own card). */
+    @Test fun everyAreaIsOnTheHomeScreen() {
+        val shown = listOf("kinder") + com.maryamworld.app.ZONE_GROUPS.flatMap { it.zones }
+        assertEquals(com.maryamworld.app.ZONES.map { it.id }.sorted(), shown.sorted())
+    }
+
+    /** Shelves lose no activity, and every tile's name (and the area's question) has a recording. */
+    @Test fun everyTileHasAVoice() {
+        val silent = mutableSetOf<String>()
+        fun check(lang: String, t: String) { if (com.maryamworld.app.content.VoiceLines.keyFor(lang, t) == null && com.maryamworld.app.content.VoiceLines.pieces(lang, t) == null) silent += t }
+        for (age in com.maryamworld.app.data.AgeGroup.entries) for (z in com.maryamworld.app.ZONES) {
+            val child = com.maryamworld.app.data.Child(id = 1, name = "م", ageGroup = age.name)
+            val list = com.maryamworld.app.ui.screens.activitiesFor(z, child, emptyList(), unlockAll = true)
+            assertEquals(z.id, list.map { it.id }.sorted(), com.maryamworld.app.ui.screens.shelvesOf(z.id, list).flatMap { it.second }.map { it.id }.sorted())
+            list.forEach { check(if (it.id == "en") "en" else "ar", com.maryamworld.app.ui.screens.spokenTitle(it)) }
+            if (z.id != "stories") { check("ar", "ماذا تحبين أن نفعل في ${z.title}؟"); check("ar", "ماذا تحب أن نفعل في ${z.title}؟") }
+        }
+        assertTrue("tiles without a voice: $silent", silent.isEmpty())
+    }
+
+    /** Finishing one story must not put a star on the others. */
+    @Test fun aStarBelongsToOneActivity() {
+        val child = com.maryamworld.app.data.Child(id = 1, name = "م", ageGroup = com.maryamworld.app.data.AgeGroup.A6_8.name)
+        for (z in com.maryamworld.app.ZONES) {
+            val keys = com.maryamworld.app.ui.screens.activitiesFor(z, child, emptyList(), unlockAll = true).map { com.maryamworld.app.ui.screens.doneSkillOf(it) }
+            assertEquals(z.id, keys.size, keys.toSet().size)
+        }
+    }
+
+    /** Every picture and scene of the kindergarten exists. */
+    @Test fun kindergartenPictures() {
+        val res = listOf(java.io.File("src/main/res/drawable-nodpi"), java.io.File("app/src/main/res/drawable-nodpi")).first { it.isDirectory }
+        val k = com.maryamworld.app.content.Kinder
+        val pics = k.missWays.map { it.pic } + k.did.map { it.pic } + k.sequences.flatMap { s -> s.steps.map { it.pic } } + k.bagYes.map { it.pic } + k.bagStay +
+            k.weather.map { it.pic } + k.situations.flatMap { listOf(it.goodPic, it.badPic) } +
+            com.maryamworld.app.ui.screens.activitiesFor(com.maryamworld.app.ZONES.first { it.id == "kinder" }, com.maryamworld.app.data.Child(1, "م"), emptyList(), true).map { it.img }
+        val missing = pics.filter { !java.io.File(res, "e_$it.webp").isFile } +
+            listOf("home", "gate", "hug", "wave", "class", "yard", "return", "run").filter { !java.io.File(res, "s_kg_$it.webp").isFile }
+        assertTrue("missing pictures: $missing", missing.isEmpty())
+        assertTrue(k.bagStay.all { id -> Content.home.all.any { it.id == id } })
+        assertTrue(k.dayOrder.all { it in k.titles })
+    }
+
+    @Test fun daysToKindergarten() {
+        val c = java.util.Calendar.getInstance().apply { set(2027, 8, 10, 23, 30) }
+        assertEquals(0, com.maryamworld.app.ui.screens.daysUntil("2027-09-10", c))
+        assertEquals(1, com.maryamworld.app.ui.screens.daysUntil("2027-09-11", c))
+        assertEquals(-10, com.maryamworld.app.ui.screens.daysUntil("2027-08-31", c))
+        assertEquals(null, com.maryamworld.app.ui.screens.daysUntil(null, c))
+        assertEquals(null, com.maryamworld.app.ui.screens.daysUntil("abc", c))
+    }
 }

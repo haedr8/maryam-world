@@ -56,9 +56,17 @@ chunked("reading", [(k, "ar", t) for k, t in reading], 20)
 family = re.findall(r'P\("(\w+)", "(ar|en)", "([^"]+)"\)', open(SRC + "Family.kt", encoding="utf-8").read())
 chunked("family", [(k, l, t) for k, l, t in family], 20)
 
+# روضة مريم (content/Kinder.kt)
+kinder = re.findall(r'P\("(\w+)", "(ar|en)", "([^"]+)"\)', open(SRC + "Kinder.kt", encoding="utf-8").read())
+chunked("kinder", [(k, l, t) for k, l, t in kinder], 20)
+
 # sentence pieces the app joins (questions, sums, letter names...). Added last: existing recordings win.
 chunked("pieces_ar", [(k, l, t) for k, l, t in parts if l == "ar"], 25)
 chunked("pieces_en", [(k, l, t) for k, l, t in parts if l == "en"], 25)
+# the names of the games and areas (content/Labels.kt), read by the 🔊 on every tile
+labels = re.findall(r'P\("(\w+)", "(ar|en)", "([^"]+)"\)', open(SRC + "Labels.kt", encoding="utf-8").read())
+chunked("labels", [(k, l, t) for k, l, t in labels if l == "ar"], 24)
+chunked("labels_en", [(k, l, t) for k, l, t in labels if l == "en"], 24)
 chunked("letter_names_ar", [(f"lname_ar_{n+1:02d}", "ar", nm) for n, (ch, nm, w) in enumerate(letters_ar)], 28)
 chunked("letter_words_ar", [(f"lword_ar_{n+1:02d}", "ar", w) for n, (ch, nm, w) in enumerate(letters_ar)], 28)
 chunked("letter_chars_en", [(f"lchar_en_{n+1:02d}", "en", ch) for n, (ch, nm, w) in enumerate(letters_en)], 26)

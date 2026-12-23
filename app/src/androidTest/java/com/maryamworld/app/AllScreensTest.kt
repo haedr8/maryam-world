@@ -267,6 +267,60 @@ class AllScreensTest {
         Settings(ctx).breakEveryOverride = 0
     }
 
+    /** Plays the whole kindergarten part, tapping the right answers, for a family and for a child whose mother comes alone. */
+    @Test fun kindergartenDay() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitTag("setup_name", 30_000)
+            compose.onNodeWithTag("setup_pin").performScrollTo().performTextInput("1234")
+            compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
+            compose.onNodeWithTag("setup_start").performScrollTo().performClick()
+            waitTag("map", 30_000)
+            fun openKinder() {
+                compose.onNodeWithTag("map").performScrollToNode(hasTestTag("zone_kinder"))
+                compose.onNodeWithTag("zone_kinder").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+                waitTag("zone_home")
+            }
+            fun tap(tag: String) { compose.onAllNodes(hasTestTag(tag))[0].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick); compose.waitForIdle() }
+            /** Taps what moves a part forward until its last page. */
+            fun play(part: String) {
+                compose.onNodeWithTag("zone_home").performScrollToNode(hasTestTag("act_kg_$part"))
+                compose.onNodeWithTag("act_kg_$part").performClick(); compose.waitForIdle()
+                var g = 0
+                while (!exists("kg_done") && g++ < 80) {
+                    compose.mainClock.advanceTimeBy(600); compose.waitForIdle()
+                    val bye = (0..2).firstOrNull { exists("kg_bye_$it") && !byeDone.contains(it) }
+                    when {
+                        exists("kg_done") -> {}
+                        exists("kg_go") -> { byeDone.clear(); tap("kg_go") }
+                        bye != null -> { if (bye == 1) shot("kg_goodbye"); byeDone.add(bye); tap("kg_bye_$bye") }
+                        exists("kg_did_0") -> tap("kg_did_0")
+                        exists("kg_dance") -> tap("kg_dance")
+                        exists("kg_up") -> { if (g == 4) shot("kg_climbing"); tap("kg_up") }
+                        exists("kg_bubble_0") -> tap("kg_bubble_${g % 4}")
+                        exists("kg_ok") -> runCatching { tap("kg_ok") }
+                    }
+                }
+                waitTag("kg_done", 10_000); shot("kg_done_$part")
+                back(); waitTag("zone_home")
+            }
+            openKinder()
+            listOf("morning", "bag", "door", "circle", "meal", "self", "slide", "bubbles", "freeze", "home").forEach { play(it) }
+            // the parent chooses: only mama, and a first day; the story and the counter follow
+            Settings(ctx).setKinderEscort(Settings(ctx).currentChildId, "mama")
+            val c = java.util.Calendar.getInstance(); c.add(java.util.Calendar.DAY_OF_MONTH, 5)
+            Settings(ctx).setKinderStart(Settings(ctx).currentChildId, java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(c.time))
+            compose.onNodeWithTag("zone_home").performScrollToNode(hasTestTag("act_kg_count"))
+            compose.onNodeWithTag("act_kg_count").performClick(); waitTag("kg_days"); shot("kg_count_5"); back(); waitTag("zone_home")
+            play("door")
+            back(); waitTag("map")
+            compose.onNodeWithTag("parent_lock").performClick(); waitTag("pin_screen")
+            "1234".forEach { compose.onNodeWithTag("pad_$it").performClick() }
+            waitTag("parent_screen")
+            compose.onNodeWithTag("kinder_tips").performScrollTo().performClick(); shot("kg_parent")
+        }
+    }
+    private val byeDone = mutableSetOf<Int>()
+
     @Test fun openEverything() {
         ActivityScenario.launch(MainActivity::class.java).use {
             waitTag("setup_name")

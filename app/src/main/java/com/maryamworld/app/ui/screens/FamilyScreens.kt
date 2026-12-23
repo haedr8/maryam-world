@@ -74,10 +74,10 @@ import kotlinx.coroutines.delay
 
 private val AuntPink = Color(0xFFFFE6F0)
 
-private fun AppViewModel.say(p: P, done: (() -> Unit)? = null) = speaker.say(p.text, p.lang, key = p.key, done = done)
+internal fun AppViewModel.say(p: P, done: (() -> Unit)? = null) = speaker.say(p.text, p.lang, key = p.key, done = done)
 
 /** Says the lines one after another. */
-private fun AppViewModel.sayAll(lines: List<P>, done: (() -> Unit)? = null) {
+internal fun AppViewModel.sayAll(lines: List<P>, done: (() -> Unit)? = null) {
     if (lines.isEmpty()) { done?.invoke(); return }
     say(lines.first()) { sayAll(lines.drop(1), done) }
 }
@@ -358,7 +358,7 @@ fun HuntScreen(vm: AppViewModel, child: Child, onExit: () -> Unit) {
 
 @SuppressLint("DiscouragedApi")
 @Composable
-private fun MaryamFacePic(pic: String, size: Dp, modifier: Modifier = Modifier) {
+internal fun MaryamFacePic(pic: String, size: Dp, modifier: Modifier = Modifier) {
     val ctx = LocalContext.current
     val id = remember(pic) { ctx.resources.getIdentifier("maryam_$pic", "drawable", ctx.packageName) }
     if (id != 0) Image(painterResource(id), contentDescription = null, contentScale = ContentScale.Fit, modifier = modifier.size(size))

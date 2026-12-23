@@ -108,11 +108,15 @@ class Speaker(context: Context) {
     }
 
     /** Plays a children's song from assets/songs/<id>.mp3 (stops anything else). */
-    fun playSong(id: String, done: (() -> Unit)? = null) {
+    fun playSong(id: String, fromMs: Int = 0, done: (() -> Unit)? = null) {
         stop()
         if (!enabled) { done?.invoke(); return }
         playAsset("songs/$id.mp3", done)
+        if (fromMs > 0) runCatching { player?.seekTo(fromMs) }
     }
+
+    /** Where the sound that is playing now has got to (0 when nothing plays). */
+    val positionMs: Int get() = runCatching { player?.currentPosition }.getOrNull() ?: 0
 
     private var chain = 0
 

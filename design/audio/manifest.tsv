@@ -748,6 +748,121 @@ family_6	ramq_4	ar	ماذا نأكل في العيد في العراق؟
 family_6	ramq_4_say	ar	في العيد نأكل الكليجة اللذيذة.
 family_6	ramq_5	ar	ماذا نعلّق في البيت في رمضان؟
 family_6	ramq_5_say	ar	في رمضان نزيّن البيت بالفوانيس.
+kinder_1	kg_bye_both	ar	باي ماما! باي بابا! نشوفكم بعد الدوام.
+kinder_1	kg_leave_both	ar	ماما وبابا يروحون لشغلهم، ومن يخلص الدوام يرجعون.
+kinder_1	kg_came_both	ar	شوفوا منو إجا! ماما وبابا رجعوا!
+kinder_1	kg_bye_mama	ar	باي ماما! أشوفچ بعد الدوام.
+kinder_1	kg_leave_mama	ar	ماما تروح، ومن يخلص الدوام ترجع.
+kinder_1	kg_came_mama	ar	شوفوا منو إجت! ماما رجعت!
+kinder_1	kg_bye_baba	ar	باي بابا! أشوفك بعد الدوام.
+kinder_1	kg_leave_baba	ar	بابا يروح، ومن يخلص الدوام يرجع.
+kinder_1	kg_came_baba	ar	شوفوا منو إجا! بابا رجع!
+kinder_1	kg_bye_bibi	ar	باي بيبي! أشوفچ بعد الدوام.
+kinder_1	kg_leave_bibi	ar	بيبي تروح، ومن يخلص الدوام ترجع.
+kinder_1	kg_came_bibi	ar	شوفوا منو إجت! بيبي رجعت!
+kinder_1	kg_bye_jiddo	ar	باي جدّو! أشوفك بعد الدوام.
+kinder_1	kg_leave_jiddo	ar	جدّو يروح، ومن يخلص الدوام يرجع.
+kinder_1	kg_came_jiddo	ar	شوفوا منو إجا! جدّو رجع!
+kinder_1	kg_door_0	ar	اليوم مريم رايحة للروضة! فرحانة، وخايفة شوية. وهذا شي عادي.
+kinder_1	kg_door_1	ar	هاي باب الروضة! وهاي ست نور، تنتظرنا وتضحك.
+kinder_1	kg_door_2	ar	يلا نودّع أهلنا: حضنة، وبوسة، وباي باي!
+kinder_1	kg_hug	ar	حضنة چبيرة
+kinder_1	kg_kiss	ar	بوسة
+kinder_2	kg_wave	ar	باي باي
+kinder_2	kg_miss_ask	ar	مريم اشتاقت لأهلها. شنو تسوي؟
+kinder_2	kg_miss_tell	ar	تحچي لست نور
+kinder_2	kg_miss_tell_say	ar	ست نور حضنتها وگالت: أهلچ يرجعون، تعالي نلعب.
+kinder_2	kg_miss_breathe	ar	تاخذ نفس وتلعب
+kinder_2	kg_miss_breathe_say	ar	أخذت نفس عميق، وراحت تلعب ويا ليان.
+kinder_2	kg_miss_out	ar	تطلع من الباب وحدها
+kinder_2	kg_miss_out_say	ar	لا، ما نطلع من الروضة وحدنا. خلّي نختار شي ثاني.
+kinder_2	kg_door_3	ar	مريم لعبت وغنّت ويا صديقاتها، والوكت راح بسرعة.
+kinder_2	kg_door_end	ar	عفية! تعلّمنا: نودّع، ونلعب، وأهلنا يرجعون.
+kinder_2	kg_home_ask	ar	شنو سويت اليوم بالروضة؟ اختار واحچي لأهلك!
+kinder_2	kg_did_draw	ar	رسمت رسمة حلوة
+kinder_2	kg_did_friend	ar	لعبت ويا صديق
+kinder_2	kg_did_slide	ar	صعدت عالزحليقة
+kinder_2	kg_did_book	ar	سمعت قصة
+kinder_2	kg_did_eat	ar	أكلت لفّتي كلها
+kinder_2	kg_did_blocks	ar	بنيت برج عالي
+kinder_2	kg_home_end	ar	يوم حلو! وباچر نرجع نلعب بالروضة.
+kinder_2	kg_step_retry	ar	بعدها مو وكتها. شنو نسوي گبلها؟
+kinder_2	kg_morning	ar	صباح الخير! يلا نتحضّر للروضة. شنو أول شي؟
+kinder_3	kg_morning_0	ar	نگعد من النوم
+kinder_3	kg_morning_1	ar	نغسل وجهنا وأسناننا
+kinder_3	kg_morning_2	ar	نتريّگ
+kinder_3	kg_morning_3	ar	نلبس ملابس الروضة
+kinder_3	kg_morning_4	ar	ناخذ الجنطة ونطلع
+kinder_3	kg_morning_end	ar	عفية! صرنا جاهزين للروضة.
+kinder_3	kg_meal	ar	صار وكت الأكل بالروضة! شنو أول شي؟
+kinder_3	kg_meal_0	ar	نغسل إيدينا بالصابون
+kinder_3	kg_meal_1	ar	ننشّف إيدينا
+kinder_3	kg_meal_2	ar	نگعد ونگول: بسم الله
+kinder_3	kg_meal_3	ar	ناكل لفّتنا
+kinder_3	kg_meal_4	ar	نگول: الحمد لله، وننظّف مكاننا
+kinder_3	kg_meal_end	ar	بالعافية! إيدينا نظيفة وبطننا شبعانة.
+kinder_3	kg_bag_intro	ar	يلا نجهّز جنطة الروضة! شنو ناخذ ويانا؟
+kinder_3	kg_bag_no	ar	لا، هذا يبقى بالبيت!
+kinder_3	kg_bag_end	ar	عفية! الجنطة صارت جاهزة.
+kinder_3	kg_bag_0	ar	علبة الأكل
+kinder_3	kg_bag_1	ar	بطل الماي
+kinder_3	kg_bag_2	ar	دفتر الرسم
+kinder_3	kg_bag_3	ar	الألوان
+kinder_4	kg_bag_4	ar	الكلينكس
+kinder_4	kg_circle	ar	صباح الخير يا حلوين! آني ست نور. يلا نگعد بالحلقة.
+kinder_4	kg_day_0	ar	اليوم الأحد
+kinder_4	kg_day_1	ar	اليوم الإثنين
+kinder_4	kg_day_2	ar	اليوم الثلاثاء
+kinder_4	kg_day_3	ar	اليوم الأربعاء
+kinder_4	kg_day_4	ar	اليوم الخميس
+kinder_4	kg_day_5	ar	اليوم الجمعة
+kinder_4	kg_day_6	ar	اليوم السبت
+kinder_4	kg_weather	ar	شلون الجو برّه؟ باوع من الشباك واختار.
+kinder_4	kg_weather_sun	ar	الجو مشمس!
+kinder_4	kg_weather_cloud	ar	الجو مغيّم!
+kinder_4	kg_weather_rain	ar	الدنيا تمطر!
+kinder_4	kg_mood	ar	شلونك اليوم؟ اختار وجه مريم اللي يشبهك.
+kinder_4	kg_mood_happy	ar	يا سلام! خلّي نفرح كلنا سوا.
+kinder_4	kg_mood_sad	ar	الزعل عادي. تعالوا احچولي، وآني وياكم.
+kinder_4	kg_mood_sleepy	ar	النعاس عادي. اليوم ننام من وكت.
+kinder_4	kg_circle_end	ar	عاشت إيدكم! خلصت الحلقة، ويلا نلعب.
+kinder_4	kg_self_0	ar	مريم تريد الحمّام. شنو تسوي؟
+kinder_4	kg_self_0_good	ar	تگول: ست، أريد الحمّام
+kinder_5	kg_self_0_bad	ar	تسكت وما تگول
+kinder_5	kg_self_0_say	ar	نرفع إيدنا ونگول: ست، أريد الحمّام. ما بيها خجل.
+kinder_5	kg_self_1	ar	مريم وگعت بالساحة وتأذّت ركبتها. شنو تسوي؟
+kinder_5	kg_self_1_good	ar	تروح لست نور
+kinder_5	kg_self_1_bad	ar	تختل وما تحچي
+kinder_5	kg_self_1_say	ar	إذا تأذّينا، نگول للست بسرعة، وهي تساعدنا.
+kinder_5	kg_self_2	ar	طفل أخذ لعبة مريم. شنو تسوي؟
+kinder_5	kg_self_2_good	ar	تگوله: من فضلك، رجّعها
+kinder_5	kg_self_2_bad	ar	تدفعه
+kinder_5	kg_self_2_say	ar	نحچي بهدوء، وإذا ما سمع، نگول للست.
+kinder_5	kg_self_3	ar	ليان گاعدة وحدها. شنو نسوي؟
+kinder_5	kg_self_3_good	ar	نگوللها: تعالي نلعب سوا
+kinder_5	kg_self_3_bad	ar	نتركها وحدها
+kinder_5	kg_self_3_say	ar	كلمة حلوة تسوي صديق جديد.
+kinder_5	kg_self_4	ar	الكل يريد يصعد عالزحليقة. شنو نسوي؟
+kinder_5	kg_self_4_good	ar	نوگف بالسرة وننتظر دورنا
+kinder_5	kg_self_4_bad	ar	ندفع ونصعد گبلهم
+kinder_5	kg_self_4_say	ar	كل واحد إله دور، والكل يلعب.
+kinder_5	kg_self_5	ar	واحد ما نعرفه يگول: تعال أوصّلك للبيت. شنو نسوي؟
+kinder_5	kg_self_5_good	ar	نگول: لا! ونركض لست نور
+kinder_6	kg_self_5_bad	ar	نروح وياه
+kinder_6	kg_self_5_say	ar	نروح بس ويا أهلنا، أو ويا اللي أهلنا گالوا للست عليه.
+kinder_6	kg_self_retry	ar	هاي مو زينة. فكّر، شنو الأحسن؟
+kinder_6	kg_self_end	ar	عفية! هسه نعرف ندبّر نفسنا بالروضة.
+kinder_6	kg_corners	ar	هاي أركان الصف. وين تحب تلعب؟
+kinder_6	kg_slide_intro	ar	يلا نصعد الزحليقة! اضغط على الدرج ونعدّ سوا.
+kinder_6	kg_slide_down	ar	وييي! نزلنا!
+kinder_6	kg_bubbles	ar	طگ الفقاعات بإصبعك!
+kinder_6	kg_freeze	ar	نرگص ويا الأغنية، ومن توگف نصير تمثال!
+kinder_6	kg_freeze_stop	ar	وگف! صير تمثال!
+kinder_6	kg_yard_end	ar	تونّسنا هواية بالساحة!
+kinder_6	kg_count_soon	ar	الروضة قريبة! خلّي نعدّ الأيام سوا.
+kinder_6	kg_count_today	ar	اليوم أول يوم بالروضة! يلا يا أبطال.
+kinder_6	kg_count_started	ar	صرنا بالروضة! عفية علينا.
+kinder_6	kg_count_ask	ar	خلّي واحد من الأهل يختار أول يوم بالروضة.
 pieces_ar_1	p_where	ar	أين
 pieces_ar_1	p_pick_picture	ar	اختر صورة
 pieces_ar_1	p_where_letter	ar	أين حرف
@@ -828,6 +943,79 @@ pieces_ar_4	haraka_u	ar	ضمة
 pieces_en	p_where_letter_en	en	Where is the letter
 pieces_en	p_which_one_en	en	Which one is
 pieces_en	p_tap_letter_en	en	Tap the letter
+labels_1	ask_zone_g	ar	ماذا تحبين أن نفعل في
+labels_1	ask_zone_b	ar	ماذا تحب أن نفعل في
+labels_1	label_00	ar	كتاب الحيوانات
+labels_1	label_01	ar	لعبة الذاكرة
+labels_1	label_02	ar	الحروف العربية
+labels_1	label_03	ar	طريق القراءة
+labels_1	label_04	ar	رتّب الحروف
+labels_1	label_05	ar	الحروف المتحركة
+labels_1	label_06	ar	رتّب الأرقام
+labels_1	label_07	ar	الأرقام
+labels_1	label_08	ar	أشياء حولنا
+labels_1	label_09	ar	كلمات جميلة
+labels_1	label_10	ar	قصص الأخلاق
+labels_1	label_11	ar	ارسم ولوّن
+labels_1	label_12	ar	اكتشف الاختلاف
+labels_1	label_13	ar	رتّب غرفتك
+labels_1	label_14	ar	العبوا سوا: حيوانات
+labels_1	label_15	ar	العبوا سوا: فواكه
+labels_1	label_16	ar	العبوا سوا: أشياء البيت
+labels_1	label_17	ar	سيارة أبو الحسن
+labels_1	label_18	ar	صينية العمّة
+labels_1	label_19	ar	جدّو بالبيت
+labels_1	label_20	ar	بعد اللعب
+labels_1	label_21	ar	صيد الكنز
+labels_2	label_22	ar	وجوه مريم
+labels_2	label_23	ar	كيف تشعر مريم؟
+labels_2	label_24	ar	تنفّس مع مريم
+labels_2	label_25	ar	أيام رمضان
+labels_2	label_26	ar	مريم تصوم
+labels_2	label_27	ar	العيد السعيد
+labels_2	label_28	ar	أسئلة رمضان والعيد
+labels_2	label_29	ar	أنشودة رمضان
+labels_2	label_30	ar	أنشودة العيد
+labels_2	label_31	ar	أين الحيوان؟
+labels_2	label_32	ar	اسمع بالإنجليزية واختر
+labels_2	label_33	ar	اختر الصورة الصحيحة
+labels_2	label_34	ar	اسمع واختر الكلمة
+labels_2	label_35	ar	اسمع الكلمة بالإنجليزية
+labels_2	label_36	ar	طابق الصورة مع الاسم
+labels_2	label_37	ar	اختر الحرف العربي
+labels_2	label_38	ar	اختر الحرف الإنجليزي
+labels_2	label_39	ar	أكمل الحرف الناقص
+labels_2	label_40	ar	الحرف الكبير والصغير
+labels_2	label_42	ar	الأشكال
+labels_2	label_43	ar	العد
+labels_2	label_44	ar	الجمع
+labels_2	label_45	ar	الطرح
+labels_3	label_46	ar	أكبر وأصغر
+labels_3	label_47	ar	جدول الضرب
+labels_3	label_48	ar	القسمة
+labels_3	label_49	ar	اختر التصرف الصحيح
+labels_3	label_50	ar	الحركات
+labels_3	label_51	ar	أكمل الأرقام
+labels_3	label_52	ar	أين يعيش؟
+labels_3	label_53	ar	الحواس الخمس
+labels_3	label_54	ar	صباح الروضة
+labels_3	label_55	ar	جنطة الروضة
+labels_3	label_56	ar	كم يوم باقي؟
+labels_3	label_57	ar	باب الروضة
+labels_3	label_58	ar	الحلقة الصباحية
+labels_3	label_59	ar	أركان الصف
+labels_3	label_60	ar	وقت الأكل
+labels_3	label_61	ar	أدبّر نفسي
+labels_3	label_62	ar	الزحليقة
+labels_3	label_63	ar	الفقاعات
+labels_3	label_64	ar	ارگص وأوگف
+labels_3	label_65	ar	وقت الرجعة
+labels_3	label_66	ar	أنشودة الروضة
+labels_3	label_67	ar	روضة مريم
+labels_3	label_68	ar	بيت العمّة
+labels_3	label_69	ar	مشاعري
+labels_4	label_70	ar	رمضان والعيد
+labels_en	label_en_letters	en	English Letters
 letter_names_ar	lname_ar_01	ar	ألف
 letter_names_ar	lname_ar_02	ar	باء
 letter_names_ar	lname_ar_03	ar	تاء

@@ -87,8 +87,10 @@ object VoiceLines {
         }
         Reading.allLines.forEach { put("ar", it.text, it.key) }
         Family.lines.forEach { put(it.lang, it.text, it.key) }
+        Kinder.lines.forEach { put(it.lang, it.text, it.key) }
         // pieces last, so a sentence that already has its own recording keeps it
         parts.forEach { put(it.lang, it.text, it.key) }
+        Labels.lines.forEach { put(it.lang, it.text, it.key) }
         Content.arLetters.forEachIndexed { i, l ->
             val n = "%02d".format(i + 1)
             put("ar", l.name, "lname_ar_$n"); put("ar", l.char, m.getValue("ar" to l.name)); put("ar", l.word, "lword_ar_$n") // «عين» is already the eye's recording

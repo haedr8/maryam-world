@@ -15,6 +15,7 @@ data class Zone(
 )
 
 val ZONES = listOf(
+    Zone("kinder", "روضة مريم", "نتحضّر لأول يوم، نلعب ونتعلّم", R.drawable.zone_kinder, Color(0xFFDDF1FF)),
     Zone("animals", "حديقة الحيوانات", "أسماء وأصوات", R.drawable.zone_animals, Color(0xFFFFE3B8)),
     Zone("letters", "مدينة الحروف", "عربي وإنجليزي", R.drawable.zone_letters, Color(0xFFD8ECFF)),
     Zone("numbers", "مدينة الأرقام", "عد وجمع وطرح", R.drawable.zone_numbers, Color(0xFFDDF5EC)),
@@ -28,4 +29,15 @@ val ZONES = listOf(
     Zone("helpmama", "بيت ماما وبابا", "ساعد عائلتك", R.drawable.zone_helpmama, Color(0xFFFFE6EF)),
     Zone("ramadan", "رمضان والعيد", "فوانيس وقصص وفرح", R.drawable.zone_ramadan, Color(0xFFE6E1FF)),
     Zone("stories", "مكتبة الحكايات", "قصص وقبل النوم", R.drawable.zone_stories, Color(0xFFE9E3FF)),
+)
+
+/**
+ * The home screen's shelves, so a child (and the parent) finds things by what they are for.
+ * The kindergarten has its own wide card above them.
+ */
+data class ZoneGroup(val title: String, val zones: List<String>)
+val ZONE_GROUPS = listOf(
+    ZoneGroup("📚 نتعلّم", listOf("letters", "numbers", "words", "animals", "plants", "home")),
+    ZoneGroup("💗 حياتي وعائلتي", listOf("manners", "feelings", "helpmama", "aunt")),
+    ZoneGroup("🎈 نلعب ونتسلّى", listOf("games", "stories", "ramadan")),
 )

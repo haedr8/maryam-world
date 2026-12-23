@@ -72,6 +72,8 @@ fun ParentScreen(vm: AppViewModel, children: List<Child>, current: Child?) {
 
         if (current != null && !vm.adding && children.any { it.id == current.id }) ChildEditor(current, children.size, vm, w) { msg = it }
 
+        if (current != null) KinderCard(vm, current, w)
+
         Card(w) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("⏰ وقت اللعب اليومي", style = MaterialTheme.typography.titleLarge)
@@ -177,6 +179,39 @@ fun ParentScreen(vm: AppViewModel, children: List<Child>, current: Child?) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = w) {
             BigButton("🏠 رجوع للطفل", Modifier.weight(1f), color = C.Mint, tag = "to_child") { vm.backToChild() }
             if (children.size > 1) BigButton("اختيار طفل", Modifier.weight(1f), color = C.White, textColor = C.Ink, tag = "to_kids") { vm.openKids() }
+        }
+    }
+}
+
+/** Getting ready for kindergarten: who brings the child, the first day, and advice for the parents. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun KinderCard(vm: AppViewModel, c: Child, modifier: Modifier) {
+    val ctx = LocalContext.current
+    var escort by remember(c.id) { mutableStateOf(vm.settings.kinderEscort(c.id)) }
+    var start by remember(c.id) { mutableStateOf(vm.settings.kinderStart(c.id)) }
+    var tips by remember { mutableStateOf(false) }
+    Card(modifier) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("kinder_card")) {
+            Text("🎒 الاستعداد للروضة", style = MaterialTheme.typography.titleLarge)
+            Text("منو يوصّل ${c.name} وياخذه من الروضة؟ القصة تحچي عنه.", style = MaterialTheme.typography.bodyLarge)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                com.maryamworld.app.content.Kinder.escorts.forEach { e -> Chip(e.label, escort == e.id, "escort_${e.id}") { escort = e.id; vm.settings.setKinderEscort(c.id, e.id) } }
+            }
+            val left = daysUntil(start)
+            Text(when { left == null -> "أول يوم: ما محدد"; left > 0 -> "أول يوم: $start (باقي $left يوم)"; left == 0 -> "أول يوم: اليوم!"; else -> "بدأ الدوام: $start" }, style = MaterialTheme.typography.bodyLarge)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                BigButton("📅 اختيار أول يوم", color = C.Sky, tag = "kinder_date") {
+                    val now = java.util.Calendar.getInstance()
+                    android.app.DatePickerDialog(ctx, { _, y, m, d ->
+                        val day = String.format(java.util.Locale.US, "%04d-%02d-%02d", y, m + 1, d)
+                        start = day; vm.settings.setKinderStart(c.id, day)
+                    }, now.get(java.util.Calendar.YEAR), now.get(java.util.Calendar.MONTH), now.get(java.util.Calendar.DAY_OF_MONTH)).show()
+                }
+                if (start != null) BigButton("مسح", color = C.White, textColor = C.Ink, tag = "kinder_date_clear") { start = null; vm.settings.setKinderStart(c.id, null) }
+            }
+            BigButton(if (tips) "إخفاء النصايح" else "💡 نصايح لأول أيام الروضة", Modifier.fillMaxWidth(), color = C.Mint, tag = "kinder_tips") { tips = !tips }
+            if (tips) com.maryamworld.app.content.Kinder.parentTips.forEach { (e, t) -> Text("$e  $t", style = MaterialTheme.typography.bodyLarge) }
         }
     }
 }

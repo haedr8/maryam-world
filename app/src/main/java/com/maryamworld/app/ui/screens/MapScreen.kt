@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -60,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.maryamworld.app.AppViewModel
 import com.maryamworld.app.ZONES
+import com.maryamworld.app.ZONE_GROUPS
 import com.maryamworld.app.Zone
 import com.maryamworld.app.data.AgeGroup
 import com.maryamworld.app.data.Child
@@ -73,6 +73,7 @@ import kotlinx.coroutines.launch
 
 /** Two colours per area for the bright card gradients of the home screen. */
 private val cardColors = mapOf(
+    "kinder" to (Color(0xFFBFE6FF) to Color(0xFF7CC4F5)),
     "letters" to (Color(0xFFFFC2E0) to Color(0xFFFF9ACB)),
     "stories" to (Color(0xFFDCCBFF) to Color(0xFFB9A2FF)),
     "numbers" to (Color(0xFFC8F0CD) to Color(0xFF93DDA0)),
@@ -87,9 +88,6 @@ private val cardColors = mapOf(
     "feelings" to (Color(0xFFFFE7C7) to Color(0xFFFFC98A)),
     "ramadan" to (Color(0xFFD9D3FF) to Color(0xFF9F90F0)),
 )
-
-/** The order on the home screen: the first steps of learning come first. */
-private val homeOrder = listOf("letters", "stories", "numbers", "aunt", "animals", "ramadan", "home", "feelings", "plants", "words", "games", "manners", "helpmama")
 
 /** A child's level, from the stars they collected. */
 fun levelName(stars: Int, girl: Boolean): String = when {
@@ -118,7 +116,7 @@ fun MapScreen(
         child.isGirl -> "اختاري مكاناً لنتعلم يا ${child.name}!"
         else -> "اختر مكاناً لنتعلم يا ${child.name}!"
     }
-    val zones = remember { homeOrder.map { id -> ZONES.first { it.id == id } } }
+    fun zone(id: String) = ZONES.first { it.id == id }
     val grid = rememberLazyGridState()
     val scope = rememberCoroutineScope()
 
@@ -165,9 +163,21 @@ fun MapScreen(
                     Text("العب مع مريم", color = Color.White, fontSize = 22.sp, fontFamily = Display)
                 } }
             }
-            itemsIndexed(zones, key = { _, z -> z.id }) { _, z ->
-                val open = vm.zoneOpen(z, child.stars)
-                ZoneCard(z, open, cardW) { if (open) onZone(z) else onLocked(z) }
+            // the kindergarten: one wide card, first thing after "play with Maryam"
+            item(key = "kinder", span = { GridItemSpan(cols) }) { zone("kinder").let { z -> ZoneCard(z, true, w - side * 2) { onZone(z) } } }
+            ZONE_GROUPS.forEach { g ->
+                item(key = g.title, span = { GridItemSpan(cols) }) {
+                    Text(g.title, color = C.Head, fontSize = 21.sp, fontFamily = Display, modifier = Modifier.padding(top = 8.dp, start = 4.dp).testTag("group_title"))
+                }
+                g.zones.forEachIndexed { i, id ->
+                    val z = zone(id)
+                    // the last card of a shelf fills the row, so there are no holes
+                    val span = if (i == g.zones.lastIndex) cols - i % cols else 1
+                    item(key = id, span = { GridItemSpan(span) }) {
+                        val open = vm.zoneOpen(z, child.stars)
+                        ZoneCard(z, open, cardW * span + 12.dp * (span - 1)) { if (open) onZone(z) else onLocked(z) }
+                    }
+                }
             }
         }
 

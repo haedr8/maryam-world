@@ -82,6 +82,8 @@ object Labels {
         P("label_68", "ar", "بيت العمّة"),
         P("label_69", "ar", "مشاعري"),
         P("label_70", "ar", "رمضان والعيد"),
+        P("label_72", "ar", "ترتيب الملابس"),
+        P("label_73", "ar", "ترتيب الكتب"),
         P("label_en_letters", "en", "English Letters"),
     )
     val lines get() = ask + titles

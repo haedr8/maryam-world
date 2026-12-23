@@ -179,7 +179,7 @@ fun Chip(text: String, selected: Boolean, tag: String, onClick: () -> Unit) {
     Box(
         Modifier
             .squish(src)
-            .defaultMinSize(minHeight = 48.dp)
+            .defaultMinSize(minWidth = 56.dp, minHeight = 48.dp)
             .then(if (selected) Modifier.soft(RoundedCornerShape(18.dp)) else Modifier)
             .clip(RoundedCornerShape(18.dp))
             .background(if (selected) C.Plum else C.White)

@@ -12,6 +12,7 @@
 الوصف الكامل:
 عالم مريم التعليمي تطبيق ممتع وآمن للأطفال من سنتين إلى 10 سنوات، تقوده مريم: بنت صغيرة لطيفة ترافق طفلك، تشجّعه وتفرح معه في كل خطوة.
 
+🎒 روضة مريم: تحضّر طفلك لأول يوم بالروضة. يجهّز الجنطة، يودّع أهله بحضنة وبوسة، يتعرّف على ست نور، يلعب بالساحة، ثم يرجع إلى أهله. مع عدّاد لأول يوم ونصائح قصيرة للأهل.
 🦁 حديقة الحيوانات: 43 حيواناً بالصور والأصوات، أين الحيوان؟، اسمع بالإنجليزية، ولعبة الذاكرة.
 🔤 مدينة الحروف: 28 حرفاً عربياً و26 حرفاً إنجليزياً، مع الكتابة بالإصبع، وأصوات الحروف بالحركات (بَ بِ بُ)، والحرف الناقص، ورتّب الحروف.
 🔢 مدينة الأرقام: الأرقام من 1 إلى 20، العدّ، الجمع والطرح بثلاثة مستويات، أكبر وأصغر.
@@ -21,6 +22,9 @@
 🤲 بيت الأخلاق: الكلمات الجميلة (بسم الله، الحمد لله، شكراً، من فضلك…) و13 موقفاً يومياً يختار فيها الطفل التصرف الصحيح.
 🎮 عالم الألعاب: 16 لعبة تعليمية، منها «اكتشف الاختلاف».
 🧸 بيت ماما وبابا: مهام ترتيب بسيطة بالسحب، يساعد فيها الطفل ماما.
+👫 بيت العمّة: قصص يختار الطفل نهايتها، ولعبة لطفلين على نفس الهاتف، وصيد الكنز في البيت.
+💗 مشاعري: وجوه مريم، كيف نشعر، وتمرين تنفّس هادئ.
+🌙 رمضان والعيد: عدّاد الأيام، قصص، أسئلة وأناشيد.
 📚 مكتبة الحكايات: قصص مصوّرة بصوت جميل، تعلّم الصدق والنظافة والتعاون ومساعدة الأهل، وحكايات بلهجتنا العراقية، وحكايات هادئة قبل النوم تُسمع والشاشة مطفأة.
 📖 طريق القراءة: من المقاطع إلى الكلمات ثم الجمل ثم قصص قصيرة مشكّلة، بصوت واضح.
 🎨 الرسم والتلوين: رسم حر بأقلام كثيرة (رصاص، ماركر، شمع، بخاخ، قوس قزح) ودرجات للألوان وحجم القلم، و10 صور للتلوين.
@@ -52,6 +56,7 @@ Learn letters, numbers, manners & stories with Maryam – Arabic/English, offlin
 Full description:
 Maryam World is a fun, safe learning app for children aged 2 to 10, guided by Maryam – a sweet little girl who cheers your child on at every step.
 
+🎒 Maryam's Kindergarten: gets your child ready for the first day. Pack the bag, say goodbye with a hug and a kiss, meet the teacher, play in the yard, and go home to the family. With a first-day countdown and short tips for parents.
 🦁 Animal Garden: 43 animals with pictures and voices, "Where is the animal?", listen in English, and a memory game.
 🔤 Letters Town: 28 Arabic letters and 26 English letters, finger tracing, missing letter and spelling games.
 🔢 Numbers Town: numbers 1–20, counting, addition and subtraction in three levels, bigger and smaller.
@@ -63,6 +68,9 @@ Maryam World is a fun, safe learning app for children aged 2 to 10, guided by Ma
 📖 Reading Path: syllables, then words, sentences and short fully-voweled stories, read aloud clearly.
 🎨 Draw & Colour: free drawing with many pens (pencil, marker, crayon, spray, rainbow), shades and pen size, and 10 pictures to colour.
 🧸 Mum & Dad's House: simple, safe tidy-up tasks by drag and drop.
+👫 Auntie's House: stories where the child picks the ending, a two-player game on one phone, and a treasure hunt at home.
+💗 My Feelings: Maryam's faces, how we feel, and calm breathing.
+🌙 Ramadan & Eid: a day counter, stories, questions and songs.
 📚 Story Library: illustrated, narrated stories about honesty, cleanliness, teamwork and helping family, plus calm bedtime stories.
 
 👨‍👩‍👧 Parent area (PIN protected):

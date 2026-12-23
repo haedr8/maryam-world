@@ -120,7 +120,7 @@ private fun Page(bg: Color, tag: String, content: @Composable ColumnScope.() -> 
 /** The teacher, Sitt Nour, and her speech bubble. Tapping it says the sentence again. */
 @Composable
 fun NourSays(vm: AppViewModel, line: P) {
-    Row(Modifier.fillMaxWidth().widthIn(max = 640.dp).clickable(onClickLabel = "اسمع مرة ثانية") { vm.say(line) }.testTag("nour_says"), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.widthIn(max = 640.dp).fillMaxWidth().clickable(onClickLabel = "اسمع مرة ثانية") { vm.say(line) }.testTag("nour_says"), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(96.dp).soft(CircleShape).clip(CircleShape).background(Color(0xFFEDE3FF)).border(4.dp, C.White, CircleShape), contentAlignment = Alignment.Center) {
             Pic(Kinder.NOUR, 92.dp, description = "ست نور")
         }
@@ -146,7 +146,7 @@ private fun PicCard(text: String, tag: String, w: Dp, mark: Color? = null, faded
 /** Cards two (phones) or three to a row, always inside the screen. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Cards(maxCols: Int = 3, content: @Composable (Dp) -> Unit) = BoxWithConstraints(Modifier.fillMaxWidth().widthIn(max = 720.dp), contentAlignment = Alignment.Center) {
+private fun Cards(maxCols: Int = 3, content: @Composable (Dp) -> Unit) = BoxWithConstraints(Modifier.widthIn(max = 720.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
     val cols = if (maxWidth < 480.dp) 2 else maxCols
     val w = ((maxWidth - 12.dp * (cols - 1)) / cols).coerceAtMost(210.dp) - 1.dp
     FlowRow(Modifier.fillMaxWidth(), maxItemsInEachRow = cols, horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(12.dp)) { content(w) }
@@ -307,7 +307,7 @@ private fun BagGame(vm: AppViewModel) {
             things.forEach { t ->
                 val y = Kinder.bagYes.firstOrNull { it.pic == t }
                 val name = y?.line?.text ?: Content.home.all.first { it.id == t }.ar
-                PicCard(name, if (y == null) "kg_no" else "kg_ok", w, mark = if (no == t) C.Peach else null, faded = t in inBag, enabled = t !in inBag, onClick = {
+                PicCard(name, if (y == null) "kg_no" else if (t in inBag) "kg_in" else "kg_ok", w, mark = if (no == t) C.Peach else null, faded = t in inBag, enabled = t !in inBag, onClick = {
                     if (y != null) { no = null; inBag.add(t); vm.say(y.line) } else { no = t; vm.say(Kinder.bagNo) }
                 }) { Pic(t, it) }
             }

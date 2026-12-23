@@ -242,13 +242,16 @@ fun ZoneHomeScreen(vm: AppViewModel, zone: Zone, child: Child, onOpen: (Screen) 
             if (title != null) Text(title, style = MaterialTheme.typography.titleLarge, color = C.Head, modifier = Modifier.fillMaxWidth().widthIn(max = 1400.dp).padding(top = 6.dp, start = 4.dp))
             acts.chunked(cols).forEach { row ->
                 Row(Modifier.widthIn(max = 1400.dp).height(androidx.compose.foundation.layout.IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    // on phones a lone last tile stands in the middle; wider screens keep the columns
+                    val gap = if (cols == 2) (cols - row.size) / 2f else 0f
+                    if (gap > 0) Spacer(Modifier.weight(gap))
                     row.forEach { a ->
                         val done = progress.any { it.skill == doneSkillOf(a) || it.skill == "lesson:${a.id}" }
                         ActivityTile(a, zone, done, Modifier.weight(1f).fillMaxHeight(), onSay = { vm.speaker.say(spokenTitle(a), if (a.id == "en") "en" else "ar") }) {
                             if (a.lockedText != null) onLocked(a.lockedText) else onOpen(a.screen)
                         }
                     }
-                    repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
+                    if (gap > 0) Spacer(Modifier.weight(gap)) else repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }

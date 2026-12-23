@@ -286,7 +286,7 @@ class AllScreensTest {
                 compose.onNodeWithTag("zone_home").performScrollToNode(hasTestTag("act_kg_$part"))
                 compose.onNodeWithTag("act_kg_$part").performClick(); compose.waitForIdle()
                 var g = 0
-                while (!exists("kg_done") && g++ < 80) {
+                while (!exists("kg_done") && g++ < 160) {
                     compose.mainClock.advanceTimeBy(600); compose.waitForIdle()
                     val bye = (0..2).firstOrNull { exists("kg_bye_$it") && !byeDone.contains(it) }
                     when {

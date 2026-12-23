@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -333,7 +334,7 @@ fun HuntScreen(vm: AppViewModel, child: Child, onExit: () -> Unit) {
         Text("🛡️ " + Family.huntSafe.text, style = MaterialTheme.typography.bodySmall, color = C.Ink, textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(C.White.copy(alpha = .7f)).padding(10.dp))
         CousinSays(clue.line.text, clue.who)
-        Box(Modifier.size(200.dp).soft(RoundedCornerShape(36.dp)).clip(RoundedCornerShape(36.dp)).background(C.White).clickable { vm.say(clue.line) }.testTag("hunt_pic"),
+        Box(Modifier.size(200.dp).soft(RoundedCornerShape(36.dp)).clip(RoundedCornerShape(36.dp)).background(C.White).clickable(onClickLabel = "اسمع اللغز") { vm.say(clue.line) }.testTag("hunt_pic"),
             contentAlignment = Alignment.Center) {
             val color = if (clue.pic.startsWith("color_")) Content.plants.all.firstOrNull { it.id == clue.pic }?.color else null
             if (color != null) ColorDot(color, 140.dp) else Pic(clue.pic, 150.dp)
@@ -582,7 +583,7 @@ fun RamadanQuizScreen(vm: AppViewModel, child: Child, onExit: () -> Unit) {
                         solved = true; vm.answer("ramq:${q.line.key}", true, wrong.isEmpty()); maryam.react(MaryamEvent.Correct)
                         vm.say(q.say)
                     } else { wrong = wrong + n; vm.answer("ramq:${q.line.key}", false, false); maryam.react(MaryamEvent.Wrong); vm.speaker.say(encourageAfterWrong(child.isGirl)) }
-                }.testTag(if (n == q.answer) "ramq_ok" else "ramq_no").padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                }.testTag(if (n == q.answer) "ramq_ok" else "ramq_no").then(Modifier.defaultMinSize(minHeight = 64.dp)).padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (o.pic != null) { Pic(o.pic, 64.dp); Spacer(Modifier.width(10.dp)) }
                 Text(o.text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             }

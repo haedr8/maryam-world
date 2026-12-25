@@ -83,6 +83,8 @@ def main():
     # a fresh install (no old data) opens too, and random taps do not break it
     m = sh("shell", "monkey", "-p", PKG, "-s", "11", "--throttle", "60", "--pct-syskeys", "0", "--pct-appswitch", "3", "--pct-anyevent", "0", "-v", "2500", t=600)
     check("2500 random taps", not re.search(rf"// (CRASH|NOT RESPONDING): {PKG}( |$)", m, re.M) and "Events injected" in m)
+    # random taps can leave the notification shade open over the app
+    for c in (["cmd", "statusbar", "collapse"], ["service", "call", "statusbar", "2"]): sh("shell", *c)
     sh("shell", "pm", "clear", PKG); start(); check("fresh start", alive() and has("اسم الطفل")); shot("fresh")
     crash = [l for l in sh("logcat", "-d", "-b", "crash").splitlines() if PKG in l]
     check("no crash in the log", not crash); log.extend(crash[:10])

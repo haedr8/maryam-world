@@ -93,6 +93,7 @@ grep -E "FATAL EXCEPTION|ANR in" -A 25 "$OUT/logcat.txt" > "$OUT/crashes.txt" ||
 grep -E "FATAL EXCEPTION" -A 3 "$OUT/logcat.txt" | grep -E "Process: $PKG" > "$OUT/app-crashes.txt" || true
 grep -E "ANR in $PKG" "$OUT/logcat.txt" >> "$OUT/app-crashes.txt" || true
 # sentences the app spoke with the phone's voice because no recording exists
+grep "MaryamTest" "$OUT/logcat.txt" > "$OUT/setup.txt" || true
 grep -o "no-recording .*" "$OUT/logcat.txt" | sort | uniq -c | sort -rn > "$OUT/voice-gaps.txt" || true
 if grep -q "^OK (" "$OUT/test.txt" && [ "$MONKEY" = PASS ] && [ ! -s "$OUT/app-crashes.txt" ]; then echo PASS > "$OUT/result.txt"
 else echo "FAIL (tests: $(grep -c '^OK (' "$OUT/test.txt"), monkey: $MONKEY, app crashes: $(wc -l < "$OUT/app-crashes.txt"))" > "$OUT/result.txt"; fi
@@ -113,3 +114,7 @@ if [ -f relcheck/new.apk ]; then
 fi
 echo "$(cat "$OUT/result.txt") · shop version: $REL · start ${st:-?}ms · a11y ${a11y} · $(head -1 "$OUT/landscape.txt" 2>/dev/null)" > "$OUT/result.txt"
 cat "$OUT/result.txt"
+# the cloud emulator sometimes never closes by itself and holds the job until it is cancelled
+timeout 20 adb emu kill > /dev/null 2>&1 || true; sleep 5
+pkill -9 -f crashpad_handler > /dev/null 2>&1 || true; pkill -9 -f qemu-system > /dev/null 2>&1 || true
+exit 0

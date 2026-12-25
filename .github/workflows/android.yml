@@ -75,7 +75,7 @@ jobs:
   emulator:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -114,6 +114,7 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         id: first
         continue-on-error: true
+        timeout-minutes: 55
         with:
           api-level: ${{ matrix.api }}
           target: google_apis
@@ -135,8 +136,9 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash .github/scripts/emulator-run.sh ${{ matrix.name }}
-      - name: The emulator must have given a result
-        run: test -f out/${{ matrix.name }}/result.txt && cat out/${{ matrix.name }}/result.txt
+      # green only when this device really passed
+      - name: The device must have passed
+        run: cat out/${{ matrix.name }}/result.txt && grep -q '^PASS' out/${{ matrix.name }}/result.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'emu-${{ matrix.name }}', path: out }

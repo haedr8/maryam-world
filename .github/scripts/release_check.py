@@ -51,15 +51,19 @@ def main():
     check("install the published version", "Success" in sh("install", "relcheck/old.apk", t=300))
     start()
     # first run: name, code twice, start
-    for i, v in enumerate(("Mimi", "1234", "1234")):
-        for _ in range(8):
-            f = [n for n in nodes() if n[1] == "android.widget.EditText" and n[3][3] < H * .97]
-            want = [n for n in f if not (n[0] and any(ch in n[0] for ch in ("Mimi", "•")))]
-            if want: break
-            swipe()
-        tap(want[0][2]); sh("shell", "input", "text", v); time.sleep(1)
+    def fields(): return sorted((n for n in nodes() if n[1] == "android.widget.EditText" and n[3][3] < H * .97), key=lambda n: n[3][1])
+    def type_in(p, v):
+        tap(p); sh("shell", "input", "text", v); time.sleep(1.5)
         # hide the keyboard only when it is open, or "back" would leave the app
-        if "mInputShown=true" in sh("shell", "dumpsys", "input_method"): sh("shell", "input", "keyevent", "4"); time.sleep(1)
+        if "mInputShown=true" in sh("shell", "dumpsys", "input_method"): sh("shell", "input", "keyevent", "4"); time.sleep(1.5)
+    for _ in range(6):
+        if fields(): break
+        swipe()
+    type_in(fields()[0][2], "Mimi")
+    # the two code fields are the last two on the page (the screen may move when the keyboard closes)
+    for k in (-2, -1):
+        for _ in range(3): swipe()
+        type_in(fields()[k][2], "1234")
     p = find("ابدأ", low=.97); check("first-run button", p is not None)
     if p: tap(p); time.sleep(4)
     check("a child was made in the published version", has("Mimi") and has("العب مع مريم")); shot("old_home")

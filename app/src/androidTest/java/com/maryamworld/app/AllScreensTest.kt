@@ -83,6 +83,22 @@ class AllScreensTest {
     }
 
     private fun waitTag(tag: String, ms: Long = 8_000) = compose.waitUntil(ms) { compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty() }
+    /**
+     * The first run's "start". On a cold device the keyboard is still sliding while the test taps, and the tap
+     * can land beside the button; then a parent taps again. What was on the screen is written down (setup.txt):
+     * if the button is gone and home still does not come, the app is at fault and waitTag("map") fails.
+     */
+    private fun tapStart() {
+        for (n in 1..3) {
+            compose.onNodeWithTag("setup_start").performScrollTo().performClick()
+            val gone = runCatching { compose.waitUntil(6_000) { !exists("setup_start") } }.isSuccess
+            val error = if (exists("setup_error")) "with an error text" else ""
+            android.util.Log.i("MaryamTest", "setup tap $n: ${if (gone) "worked" else "button still there $error"}")
+            if (gone) return
+            shot("setup_tap_lost_$n")
+        }
+    }
+
     private fun exists(tag: String) = compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
     private fun back() { compose.onNodeWithTag("back").performClick(); compose.waitForIdle() }
 
@@ -93,7 +109,7 @@ class AllScreensTest {
             compose.onNodeWithTag("setup_age_A2_3").performScrollTo().performClick()
             compose.onNodeWithTag("setup_pin").performScrollTo().performTextInput("1234")
             compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
-            compose.onNodeWithTag("setup_start").performScrollTo().performClick()
+            tapStart()
             waitTag("map", 30_000)
             compose.onNodeWithTag("map").performScrollToNode(androidx.compose.ui.test.hasTestTag("zone_animals")); compose.onNodeWithTag("zone_animals").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
             waitTag("zone_home")
@@ -124,7 +140,7 @@ class AllScreensTest {
             waitTag("setup_name", 30_000)
             compose.onNodeWithTag("setup_pin").performScrollTo().performTextInput("1234")
             compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
-            compose.onNodeWithTag("setup_start").performScrollTo().performClick()
+            tapStart()
             waitTag("map", 30_000)
             compose.onNodeWithTag("draw_open").performClick()
             waitTag("draw_screen")
@@ -166,7 +182,7 @@ class AllScreensTest {
             waitTag("setup_name", 30_000)
             compose.onNodeWithTag("setup_pin").performScrollTo().performTextInput("1234")
             compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
-            compose.onNodeWithTag("setup_start").performScrollTo().performClick()
+            tapStart()
             waitTag("map", 30_000)
             shot("home_top")
             val root = compose.onNodeWithTag("map").fetchSemanticsNode().boundsInRoot
@@ -219,7 +235,7 @@ class AllScreensTest {
             waitTag("setup_name", 30_000)
             compose.onNodeWithTag("setup_pin").performScrollTo().performTextInput("1234")
             compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
-            compose.onNodeWithTag("setup_start").performScrollTo().performClick()
+            tapStart()
             waitTag("map", 30_000)
             compose.onNodeWithTag("map").performScrollToNode(androidx.compose.ui.test.hasTestTag("zone_letters")); compose.onNodeWithTag("zone_letters").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
             waitTag("zone_home")
@@ -254,7 +270,7 @@ class AllScreensTest {
             waitTag("setup_name", 30_000)
             compose.onNodeWithTag("setup_pin").performScrollTo().performTextInput("1234")
             compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
-            compose.onNodeWithTag("setup_start").performScrollTo().performClick()
+            tapStart()
             waitTag("map", 30_000)
             Thread.sleep(6_000)
             compose.onNodeWithTag("map").performScrollToNode(androidx.compose.ui.test.hasTestTag("zone_animals")); compose.onNodeWithTag("zone_animals").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
@@ -273,7 +289,7 @@ class AllScreensTest {
             waitTag("setup_name", 30_000)
             compose.onNodeWithTag("setup_pin").performScrollTo().performTextInput("1234")
             compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
-            compose.onNodeWithTag("setup_start").performScrollTo().performClick()
+            tapStart()
             waitTag("map", 30_000)
             fun openKinder() {
                 compose.onNodeWithTag("map").performScrollToNode(hasTestTag("zone_kinder"))
@@ -326,7 +342,7 @@ class AllScreensTest {
             waitTag("setup_name")
             compose.onNodeWithTag("setup_pin").performScrollTo().performTextInput("1234")
             compose.onNodeWithTag("setup_pin2").performScrollTo().performTextInput("1234")
-            compose.onNodeWithTag("setup_start").performScrollTo().performClick()
+            tapStart()
             waitTag("map")
             val child = Child(1, "مريم")
             for (zone in ZONES) {

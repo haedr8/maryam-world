@@ -20,11 +20,33 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: '8.14.3' }
+        with: { gradle-version: '9.6.0' }
       - name: Build APK + test APK + lint
         run: |
           set -o pipefail
           gradle testDebugUnitTest assembleDebug assembleDebugAndroidTest lintDebug --stacktrace 2>&1 | tee build.log
+      # The shop version goes through R8, the test version does not: so the shop version is checked too.
+      # It is signed with a throw-away key here (never the owner's key), together with the last published
+      # version, so the emulators can also try the update from one to the other.
+      - name: Shop version (R8) and the published version, for the release check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIGNING_STORE_PASSWORD: throwaway
+          SIGNING_KEY_ALIAS: t
+          SIGNING_KEY_PASSWORD: throwaway
+        run: |
+          set -o pipefail
+          export SIGNING_KEYSTORE_FILE=$RUNNER_TEMP/t.jks
+          keytool -genkeypair -keystore $SIGNING_KEYSTORE_FILE -storepass throwaway -keypass throwaway -alias t -keyalg RSA -validity 30 -dname CN=test
+          gradle assembleRelease --stacktrace 2>&1 | tee -a build.log
+          mkdir -p relcheck out/build
+          cp app/build/outputs/apk/release/*.apk relcheck/new.apk
+          gh release download release-10 -p '*.apk' -O relcheck/old.apk -R ${{ github.repository }}
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" sign --ks $SIGNING_KEYSTORE_FILE --ks-pass pass:throwaway --key-pass pass:throwaway --ks-key-alias t relcheck/old.apk
+          python3 .github/scripts/compare_apks.py "$BT/aapt2" relcheck/old.apk relcheck/new.apk | tee out/build/release-compare.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: relcheck, path: relcheck }
       - name: Which libraries have newer stable versions
         continue-on-error: true
         run: gradle dependencyUpdates -Drevision=release -DoutputFormatter=plain -DoutputDir=build/dependencyUpdates > /dev/null 2>&1; cp build/dependencyUpdates/report.txt deps.txt 2>/dev/null || true
@@ -72,6 +94,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: apks, path: app/build/outputs/apk }
+      - uses: actions/download-artifact@v4
+        with: { name: relcheck, path: relcheck }
       - name: Fix APK paths
         run: |
           find app/build/outputs/apk -name "*.apk"

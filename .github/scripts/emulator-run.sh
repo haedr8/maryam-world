@@ -101,5 +101,12 @@ if [ -f "$OUT/shots/a11y.txt" ]; then
   cut -f2,3 "$OUT/shots/a11y.txt" | sort -u > "$OUT/a11y-unique.txt"
   a11y=$(wc -l < "$OUT/a11y-unique.txt")
 fi
-echo "$(cat "$OUT/result.txt") · start ${st:-?}ms · a11y ${a11y} · $(head -1 "$OUT/landscape.txt" 2>/dev/null)" > "$OUT/result.txt"
+# --- the shop version (after R8): update from the published version, open every area, random taps ---
+REL="not checked"
+if [ -f relcheck/new.apk ]; then
+  timeout 1500 python3 .github/scripts/release_check.py "$OUT" > "$OUT/release-run.txt" 2>&1 || true
+  REL=$(tail -1 "$OUT/release.txt" 2>/dev/null | sed 's/^release version: //'); REL=${REL:-FAIL (no result)}
+  case "$REL" in PASS*) ;; *) echo "FAIL (shop version) $(cat "$OUT/result.txt")" > "$OUT/result.txt";; esac
+fi
+echo "$(cat "$OUT/result.txt") · shop version: $REL · start ${st:-?}ms · a11y ${a11y} · $(head -1 "$OUT/landscape.txt" 2>/dev/null)" > "$OUT/result.txt"
 cat "$OUT/result.txt"

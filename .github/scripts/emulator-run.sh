@@ -22,8 +22,11 @@ adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null
 echo "crypto=$(adb shell getprop ro.crypto.state) waited=${i}x5s" > "$OUT/boot.txt"
 adb logcat -G 16M > /dev/null 2>&1 || true
 adb logcat -c || true
-adb install -r app/build/outputs/apk/debug/app-debug.apk > "$OUT/install.txt" 2>&1
-adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> "$OUT/install.txt" 2>&1
+# an old emulator sometimes hangs here: never wait for ever, start adb again and retry
+inst() { for n in 1 2 3; do timeout 240 adb install -r "$1" >> "$OUT/install.txt" 2>&1 && return 0; echo "install try $n failed" >> "$OUT/install.txt"; adb kill-server; sleep 5; timeout 60 adb wait-for-device; done; return 1; }
+: > "$OUT/install.txt"
+inst app/build/outputs/apk/debug/app-debug.apk
+inst app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 # never let a stuck test hold the whole run: 35 minutes at most
 timeout 2100 adb shell am instrument -w -r $PKG.test/androidx.test.runner.AndroidJUnitRunner > "$OUT/test.txt" 2>&1 || true
 adb pull /sdcard/Android/data/$PKG/files/shots "$OUT/" > /dev/null 2>&1 || true

@@ -10,7 +10,7 @@ def sh(*a, t=90):
 def say(s): log.append(s); print(s, flush=True)
 def shot(n):
     d = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout
-    open(f"{OUT}/shots/rel_{n}.png", "wb").write(d)
+    open(f"{OUT}/shots/rel_{n}.png", "wb").write(d[max(d.find(b"\x89PNG"), 0):])  # foldables print a warning first
 def nodes():
     for _ in range(6):
         sh("shell", "rm", "-f", "/sdcard/w.xml"); sh("shell", "uiautomator", "dump", "/sdcard/w.xml")
@@ -28,10 +28,11 @@ def tap(p): sh("shell", "input", "tap", str(p[0]), str(p[1])); time.sleep(1.5)
 def swipe(up=True):
     a, b = (int(H * .7), int(H * .35)) if up else (int(H * .35), int(H * .75))
     sh("shell", "input", "swipe", str(W // 2), str(a), str(W // 2), str(b), "500"); time.sleep(1)
-def find(text, tries=9, exact=False):
+def find(text, tries=9, low=.86):
+    # low: how far down a thing may be (the home screen has a bar at the bottom)
     for i in range(tries):
         for t, c, p, b, _ in nodes():
-            if (t == text if exact else text in t) and b[3] - b[1] > 8 and H * .06 < p[1] < H * .88: return p
+            if text in t and b[3] - b[1] > 8 and H * .06 < p[1] < H * low: return p
         swipe()
     return None
 def top():
@@ -59,12 +60,12 @@ def main():
         tap(want[0][2]); sh("shell", "input", "text", v); time.sleep(1)
         # hide the keyboard only when it is open, or "back" would leave the app
         if "mInputShown=true" in sh("shell", "dumpsys", "input_method"): sh("shell", "input", "keyevent", "4"); time.sleep(1)
-    p = find("ابدأ"); check("first-run button", p is not None)
+    p = find("ابدأ", low=.97); check("first-run button", p is not None)
     if p: tap(p); time.sleep(4)
-    check("a child was made in the published version", has("Mimi")); shot("old_home")
+    check("a child was made in the published version", has("Mimi") and has("العب مع مريم")); shot("old_home")
     check("update to the new version", "Success" in sh("install", "-r", "relcheck/new.apk", t=300))
     v = re.findall(r"versionName=(\S+)", sh("shell", "dumpsys", "package", PKG)); say("version now " + str(v))
-    start(); check("the child is still there after the update", has("Mimi")); shot("new_home")
+    start(); check("the child is still there after the update", has("Mimi") and has("العب مع مريم")); shot("new_home")
     # open every area and its first activity
     for z in ("روضة مريم", "مدينة الحروف", "مدينة الأرقام", "حديقة الحيوانات", "بيت العمّة", "مكتبة الحكايات", "رمضان والعيد"):
         top(); p = find(z)
@@ -78,7 +79,7 @@ def main():
     # a fresh install (no old data) opens too, and random taps do not break it
     m = sh("shell", "monkey", "-p", PKG, "-s", "11", "--throttle", "60", "--pct-syskeys", "0", "--pct-appswitch", "3", "--pct-anyevent", "0", "-v", "2500", t=600)
     check("2500 random taps", not re.search(rf"// (CRASH|NOT RESPONDING): {PKG}( |$)", m, re.M) and "Events injected" in m)
-    sh("shell", "pm", "clear", PKG); start(); check("fresh start", alive() and has("ابدأ") or find("ابدأ") is not None); shot("fresh")
+    sh("shell", "pm", "clear", PKG); start(); check("fresh start", alive() and has("اسم الطفل")); shot("fresh")
     crash = [l for l in sh("logcat", "-d", "-b", "crash").splitlines() if PKG in l]
     check("no crash in the log", not crash); log.extend(crash[:10])
 try: main()

@@ -1,0 +1,1 @@
+landscape: YES (2400x1080, rotation 3)

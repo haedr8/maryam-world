@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.maryamworld.app.LogicTest" tests="26" skipped="0" failures="0" errors="0" timestamp="2026-12-25T16:26:41.348Z" hostname="runnervmee2he" time="2.01">
+  <properties/>
+  <testcase name="everySentenceHasItsRecording" classname="com.maryamworld.app.LogicTest" time="0.16"/>
+  <testcase name="smallChildrenGetSmallNumbersAndTwoChoices" classname="com.maryamworld.app.LogicTest" time="0.039"/>
+  <testcase name="newCornersAreRecorded" classname="com.maryamworld.app.LogicTest" time="0.002"/>
+  <testcase name="everyAreaIsOnTheHomeScreen" classname="com.maryamworld.app.LogicTest" time="0.02"/>
+  <testcase name="spotTheDifferenceRounds" classname="com.maryamworld.app.LogicTest" time="0.025"/>
+  <testcase name="everyAnimalSoundFileIsThere" classname="com.maryamworld.app.LogicTest" time="0.0"/>
+  <testcase name="mathIsCorrect" classname="com.maryamworld.app.LogicTest" time="0.035"/>
+  <testcase name="reportWeekAndSuggestion" classname="com.maryamworld.app.LogicTest" time="0.053"/>
+  <testcase name="everyQuestionIsAnswerable" classname="com.maryamworld.app.LogicTest" time="0.991"/>
+  <testcase name="everySongHasItsFile" classname="com.maryamworld.app.LogicTest" time="0.0"/>
+  <testcase name="adaptiveChoicesFollowTheChild" classname="com.maryamworld.app.LogicTest" time="0.001"/>
+  <testcase name="recordingsMatchTheApp" classname="com.maryamworld.app.LogicTest" time="0.084"/>
+  <testcase name="questionsDoNotRepeatRightAway" classname="com.maryamworld.app.LogicTest" time="0.008"/>
+  <testcase name="aStarBelongsToOneActivity" classname="com.maryamworld.app.LogicTest" time="0.018"/>
+  <testcase name="contentIsComplete" classname="com.maryamworld.app.LogicTest" time="0.005"/>
+  <testcase name="masteryRules" classname="com.maryamworld.app.LogicTest" time="0.0"/>
+  <testcase name="healthyScreenTime" classname="com.maryamworld.app.LogicTest" time="0.004"/>
+  <testcase name="letterSoundsAreAllDifferent" classname="com.maryamworld.app.LogicTest" time="0.0"/>
+  <testcase name="adaptiveReviewsMistakesThenMovesOn" classname="com.maryamworld.app.LogicTest" time="0.015"/>
+  <testcase name="everyGameLightsItsDoneBadge" classname="com.maryamworld.app.LogicTest" time="0.001"/>
+  <testcase name="kindergartenPictures" classname="com.maryamworld.app.LogicTest" time="0.001"/>
+  <testcase name="daysToKindergarten" classname="com.maryamworld.app.LogicTest" time="0.016"/>
+  <testcase name="newMathIsAnswerable" classname="com.maryamworld.app.LogicTest" time="0.022"/>
+  <testcase name="everySpokenSentenceIsRecorded" classname="com.maryamworld.app.LogicTest" time="0.466"/>
+  <testcase name="everyTileHasAVoice" classname="com.maryamworld.app.LogicTest" time="0.009"/>
+  <testcase name="dailyLessonFitsTheAge" classname="com.maryamworld.app.LogicTest" time="0.015"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

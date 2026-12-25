@@ -1,0 +1,493 @@
+
+Welcome to Gradle 9.6.0!
+
+Here are the highlights of this release:
+ - Improved Configuration Cache hit rates
+ - Additional CLI rendering options
+ - Important project hierarchy lookup deprecations
+
+For more details see https://docs.gradle.org/9.6.0/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+The com.github.ben-manes.versions plugin id is deprecated; apply io.github.ben-manes.versions instead.
+
+> Configure project :app
+w: file:///home/runner/work/maryam-world/maryam-world/app/build.gradle.kts:52:9: 'var textReport: Boolean' is deprecated. Lint reports are now always generated. Use SingleArtifact.LINT_TEXT_REPORT or SingleArtifact.AGGREGATED_LINT_TEXT_REPORT to consume lint report artifacts.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:processDebugNavigationResources
+> Task :app:parseDebugLocalResources
+> Task :app:javaPreCompileDebug
+> Task :app:generateDebugRFile
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:compileDebugNavigationResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugResources
+> Task :app:mergeDebugAssets
+> Task :app:processDebugResources
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies
+> Task :app:kspDebugKotlin
+> Task :app:l8DexDesugarLibDebug
+> Task :app:mergeExtDexDebug
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:generateDebugAndroidTestResources
+> Task :app:packageDebugAndroidTestResources
+> Task :app:processDebugAndroidTestNavigationResources
+> Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :app:javaPreCompileDebugAndroidTest
+> Task :app:parseDebugAndroidTestLocalResources
+> Task :app:mergeDebugAndroidTestAssets
+> Task :app:compressDebugAndroidTestAssets
+> Task :app:generateDebugAndroidTestRFile
+> Task :app:generateDebugAndroidTestGlobalSynthetics
+> Task :app:checkDebugAndroidTestDuplicateClasses
+> Task :app:desugarDebugAndroidTestFileDependencies
+> Task :app:mergeLibDexDebugAndroidTest
+> Task :app:mapDebugAndroidTestSourceSetPaths
+> Task :app:checkDebugAndroidTestAarMetadata
+> Task :app:compileDebugAndroidTestNavigationResources
+> Task :app:mergeDebugAndroidTestManifest
+> Task :app:processDebugAndroidTestManifest
+> Task :app:mergeDebugAndroidTestJniLibFolders
+> Task :app:mergeDebugAndroidTestResources
+> Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:mergeExtDexDebugAndroidTest
+> Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebugAndroidTest
+> Task :app:writeDebugAndroidTestSigningConfigVersions
+> Task :app:extractProguardFiles
+> Task :app:processDebugAndroidTestResources
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/Speaker.kt:35:69 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/Speaker.kt:90:44 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:compressDebugJavaRes
+> Task :app:kspDebugUnitTestKotlin
+> Task :app:mergeDebugJavaResource
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:dexBuilderDebug
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressDebugUnitTestJavaRes
+> Task :app:extractDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest
+> Task :app:mergeProjectDexDebug
+> Task :app:kspDebugAndroidTestKotlin
+> Task :app:compileDebugAndroidTestKotlin
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:compileDebugAndroidTestJavaWithJavac NO-SOURCE
+> Task :app:compressDebugAndroidTestJavaRes
+> Task :app:mergeDebugAndroidTestJavaResource
+> Task :app:dexBuilderDebugAndroidTest
+> Task :app:mergeProjectDexDebugAndroidTest
+> Task :app:generateDebugLintReportModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:packageDebugAndroidTest
+> Task :app:createDebugAndroidTestApkListingFileRedirect
+> Task :app:assembleDebugAndroidTest
+> Task :app:lintAnalyzeDebug
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:lintAnalyzeDebugAndroidTest
+
+> Task :app:lintReportDebug
+Wrote HTML report to file:///home/runner/work/maryam-world/maryam-world/app/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///home/runner/work/maryam-world/maryam-world/app/build/reports/lint-results-debug.sarif
+
+> Task :app:lintDebug
+/home/runner/.gradle/caches/9.6.0/transforms/cd84f4aee2073342600e7e9b2e8bd329/transformed/lifecycle-runtime-release/jars/lint.jar: Warning: Library lint checks reference invalid APIs; these checks will be skipped!
+
+Lint found an issue registry (androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry)
+which contains some references to invalid API:
+org.jetbrains.kotlin.asJava.elements.KtLightModifierList#getKotlinOrigin(): org.jetbrains.kotlin.psi.KtModifierList
+(Referenced from androidx/lifecycle/lint/LifecycleWhenChecksKt.class)
+
+Therefore, this lint check library is not included
+in analysis. This affects the following lint checks:
+UnsafeLifecycleWhenUsage,RepeatOnLifecycleWrongUsage
+
+To use this lint check, upgrade to a more recent version
+of the library. [ObsoleteLintCustomCheck]
+
+   Explanation for issues of type "ObsoleteLintCustomCheck":
+   Lint can be extended with "custom checks": additional checks implemented by
+   developers and libraries to for example enforce specific API usages
+   required by a library or a company coding style guideline.
+
+   The Lint APIs are not yet stable, so these checks may either cause a
+   performance degradation, or stop working, or provide wrong results.
+
+   This warning flags custom lint checks that are found to be using obsolete
+   APIs and will need to be updated to run in the current lint environment.
+
+   It may also flag issues found to be using a newer version of the API,
+   meaning that you need to use a newer version of lint (or Android Studio or
+   Gradle plugin etc) to work with these checks.
+
+/home/runner/work/maryam-world/maryam-world/app/build.gradle.kts:14: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk = 36
+        ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application or sdk runs on a version of Android that is more
+   recent than your targetSdk specifies that it has been tested with, various
+   compatibility modes kick in. This ensures that your application continues
+   to work, but it may look out of place. For example, if the targetSdk is
+   less than 14, your app may get an option button in the UI.
+
+   To fix this issue, set the targetSdk to the highest available value. Then
+   test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+/home/runner/work/maryam-world/maryam-world/app/build.gradle.kts:9: Warning: A newer version of compileSdk than 36 is available: 37 [GradleDependency]
+    compileSdk = 36
+    ~~~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/build.gradle.kts:69: Warning: A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.20.0 [GradleDependency]
+    implementation("androidx.core:core-ktx:1.15.0")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/build.gradle.kts:70: Warning: A newer version of androidx.activity:activity-compose than 1.9.3 is available: 1.13.1 [GradleDependency]
+    implementation("androidx.activity:activity-compose:1.9.3")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/build.gradle.kts:71: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/build.gradle.kts:72: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.7 is available: 2.11.1 [GradleDependency]
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/ui/games/QuizScreen.kt:198: Warning: Using Configuration.screenWidthDp instead of LocalWindowInfo.current.containerSize [ConfigurationScreenWidthHeight from androidx.compose.ui]
+    val k = if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600) 1.4f else 1f
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/ui/screens/ZoneHome.kt:239: Warning: Using Configuration.screenWidthDp instead of LocalWindowInfo.current.containerSize [ConfigurationScreenWidthHeight from androidx.compose.ui]
+        val sw = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ConfigurationScreenWidthHeight":
+   Configuration.screenWidthDp and Configuration.screenHeightDp have different
+   insets behaviour depending on target SDK version, and are rounded to the
+   nearest Dp. This means that using these values in composition to size a
+   layout can result in issues, as these values do not accurately represent
+   the actual available window size. Instead it is recommended to use
+   WindowInfo.containerSize which accurately represents the window size.
+
+   Vendor: Jetpack Compose
+   Identifier: androidx.compose.ui
+   Feedback: https://issuetracker.google.com/issues/new?component=612128
+
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/ui/common/Common.kt:41: Warning: Reading Resources using LocalContext.current.resources [LocalContextResourcesRead from androidx.compose.ui]
+    return remember(key) { idCache.getOrPut(key) { ctx.resources.getIdentifier(key, "drawable", ctx.packageName) } }
+                                                   ~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/ui/screens/FamilyScreens.kt:364: Warning: Reading Resources using LocalContext.current.resources [LocalContextResourcesRead from androidx.compose.ui]
+    val id = remember(pic) { ctx.resources.getIdentifier("maryam_$pic", "drawable", ctx.packageName) }
+                             ~~~~~~~~~~~~~
+
+   Explanation for issues of type "LocalContextResourcesRead":
+   Changes to the Configuration object will not cause
+   LocalContext.current.resources reads to be invalidated, so calls to APIs
+   suchas Resources.getString() will not be updated when the Configuration
+   changes. Instead, use LocalResources.current to retrieve the Resources -
+   this will invalidate callers when the Configuration changes, to ensure that
+   these calls reflect the latest values.
+
+   Vendor: Jetpack Compose
+   Identifier: androidx.compose.ui
+   Feedback: https://issuetracker.google.com/issues/new?component=612128
+
+/home/runner/work/maryam-world/maryam-world/app/src/main/AndroidManifest.xml:6: Warning: The attribute android:dataExtractionRules only applies for Android 12 and higher; since minSdkVersion is API 24 you should also set android:fullBackupContent [DataExtractionRules]
+        android:dataExtractionRules="@xml/data_extraction_rules"
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/ui/games/MoreGames.kt:170: Hint: Prefer mutableIntStateOf instead of mutableStateOf [AutoboxingStateCreation from androidx.compose.runtime]
+    var shake by remember(game, round) { mutableStateOf(-1) }
+                                         ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AutoboxingStateCreation":
+   Calling mutableStateOf<T>() when T is either backed by a primitive type on
+   the JVM or is a value class results in a state implementation that requires
+   all state values to be boxed. This usually causes an additional allocation
+   for each state write, and adds some additional work to auto-unbox values
+   when reading the value of the state. Instead, prefer to use a specialized
+   primitive state implementation for Int, Long, Float, and Double when the
+   state does not need to track null values and does not override the default
+   SnapshotMutationPolicy. See mutableIntStateOf(), mutableLongStateOf(),
+   mutableFloatStateOf(), and mutableDoubleStateOf() for more information.
+
+   Vendor: Jetpack Compose
+   Identifier: androidx.compose.runtime
+   Feedback: https://issuetracker.google.com/issues/new?component=612128
+
+/home/runner/work/maryam-world/maryam-world/app/src/main/res/drawable-nodpi/zone_kinder.webp: Warning: The following unrelated icon files have identical contents: e_kg_house.webp, zone_kinder.webp [IconDuplicates]
+
+   Explanation for issues of type "IconDuplicates":
+   If an icon is repeated under different names, you can consolidate and just
+   use one of the icons and delete the others to make your application
+   smaller. However, duplicated icons usually are not intentional and can
+   sometimes point to icons that were accidentally overwritten or accidentally
+   not updated.
+
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/ui/screens/LearnScreens.kt:338: Warning: Use the KTX function createBitmap instead? [UseKtx]
+    val mask = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/ui/screens/LearnScreens.kt:339: Warning: Use the KTX function createBitmap instead? [UseKtx]
+    val ink = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888)
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/ui/screens/LearnScreens.kt:355: Warning: Use the KTX extension function Bitmap.get instead? [UseKtx]
+                val inL = (mask.getPixel(xx, yy) ushr 24) > 100
+                           ~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/ui/screens/LearnScreens.kt:356: Warning: Use the KTX extension function Bitmap.get instead? [UseKtx]
+                val inI = (ink.getPixel(xx, yy) ushr 24) > 100
+                           ~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:18: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putBoolean("setup_done", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:22: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putLong("current_child", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:27: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putInt("daily_limit", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:32: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putBoolean("breaks", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:37: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putInt("break_every", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:42: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putInt("break_count", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:46: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putBoolean("sound", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:50: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putBoolean("music", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:55: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putBoolean("unlock_all", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:60: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putInt("story_minutes", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:65: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+    fun setKinderEscort(childId: Long, id: String) { p.edit().putString("kg_escort_$childId", id).apply() }
+                                                     ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:68: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+    fun setKinderStart(childId: Long, day: String?) { p.edit().putString("kg_start_$childId", day).apply() }
+                                                      ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:72: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        p.edit().putString("pin_salt", salt).putString("pin_hash", pbkdf2(salt, pin)).putString("pin_algo", "pbkdf2").apply()
+        ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:91: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putInt("pin_fails", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:94: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putLong("pin_locked_until", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:98: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(v) { p.edit().putInt("pin_locks", v).apply() }
+                 ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:107: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        p.edit().putString("used_day_$childId", t).putInt("used_seconds_$childId", now + n).apply()
+        ~~~~~~~~
+/home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/data/Settings.kt:110: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+    fun resetUsageToday(childId: Long) { p.edit().putInt("used_seconds_$childId", 0).putString("used_day_$childId", today()).apply() }
+                                         ~~~~~~~~
+
+   Explanation for issues of type "UseKtx":
+   The Android KTX libraries decorates the Android platform SDK as well as
+   various libraries with more convenient extension functions available from
+   Kotlin, allowing you to use default parameters, named parameters, and
+   more.
+
+   Available options:
+
+   **remove-defaults** (default is true):
+   Whether to skip arguments that match the defaults provided by the extension.
+
+   Extensions often provide default values for some of the parameters. For example:
+   ```kotlin
+   fun Path.readLines(charset: Charset = Charsets.UTF_8): List<String> { return Files.readAllLines(this, charset) }
+   ```
+   This lint check will by default automatically omit parameters that match the default, so if your code was calling
+
+   ```kotlin
+   Files.readAllLines(file, Charset.UTF_8)
+   ```
+   lint would replace this with
+   ```kotlin
+   file.readLines()
+   ```
+   rather than
+
+   ```kotlin
+   file.readLines(Charset.UTF_8
+   ```
+   You can turn this behavior off using this option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="remove-defaults" value="true" />
+       </issue>
+   </lint>
+   ```
+
+   **require-present** (default is true):
+   Whether to only offer extensions already available.
+
+   This option lets you only have lint suggest extension replacements if those extensions are already available on the class path (in other words, you're already depending on the library containing the extension method.)
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="require-present" value="true" />
+       </issue>
+   </lint>
+   ```
+
+0 errors, 35 warnings, 1 hint
+
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798215817259.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/maryam-world/maryam-world/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 4m 53s
+86 actionable tasks: 86 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html
+
+> Configure project :
+The com.github.ben-manes.versions plugin id is deprecated; apply io.github.ben-manes.versions instead.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseNativeLibs
+> Task :app:mergeReleaseArtProfile
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:generateReleaseResources
+> Task :app:expandReleaseL8ArtProfileWildcards
+> Task :app:packageReleaseResources
+> Task :app:processReleaseNavigationResources
+> Task :app:javaPreCompileRelease
+> Task :app:parseReleaseLocalResources
+> Task :app:checkReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseRFile
+> Task :app:compileReleaseNavigationResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:mergeReleaseStartupProfile
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseResources
+> Task :app:mergeReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:compressReleaseAssets
+> Task :app:processReleaseManifestForPackage
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:processReleaseResources
+> Task :app:kspReleaseKotlin
+
+> Task :app:compileReleaseKotlin
+w: file:///home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/Speaker.kt:35:69 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/maryam-world/maryam-world/app/src/main/java/com/maryamworld/app/Speaker.kt:90:44 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:compressReleaseJavaRes
+> Task :app:mergeReleaseJavaResource
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:produceReleaseComposeMapping
+> Task :app:reportReleaseComposeMappingErrors
+> Task :app:minifyReleaseWithR8
+> Task :app:convertShrunkResourcesToBinaryRelease
+> Task :app:optimizeReleaseResources
+> Task :app:l8DexDesugarLibRelease
+> Task :app:mergeReleaseComposeMapping
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798216106422.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/maryam-world/maryam-world/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 2m 7s
+49 actionable tasks: 48 executed, 1 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

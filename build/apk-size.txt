@@ -1,0 +1,5 @@
+total 42016
+drwxr-xr-x 2 runner runner     4096 Dec 25 16:26 .
+drwxr-xr-x 5 runner runner     4096 Dec 25 16:30 ..
+-rw-r--r-- 1 runner runner 43010691 Dec 25 16:26 app-debug.apk
+-rw-r--r-- 1 runner runner      403 Dec 25 16:26 output-metadata.json

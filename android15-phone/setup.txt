@@ -1,0 +1,7 @@
+12-25 16:33:39.000  3513  3681 I MaryamTest: setup tap 1: worked
+12-25 16:34:25.287  3513  3681 I MaryamTest: setup tap 1: worked
+12-25 16:34:40.530  3513  3681 I MaryamTest: setup tap 1: worked
+12-25 16:35:42.415  3513  3681 I MaryamTest: setup tap 1: worked
+12-25 16:35:49.632  3513  3681 I MaryamTest: setup tap 1: worked
+12-25 16:40:57.516  3513  3681 I MaryamTest: setup tap 1: worked
+12-25 16:41:10.184  3513  3681 I MaryamTest: setup tap 1: worked

@@ -1,0 +1,18 @@
+ok   install the published version
+ok   first-run button
+ok   a child was made in the published version
+ok   update to the new version
+version now ['1.2.1']
+ok   the child is still there after the update
+ok   open روضة مريم
+ok   goodbye story
+ok   open مدينة الحروف
+ok   open مدينة الأرقام
+ok   open حديقة الحيوانات
+ok   open بيت العمّة
+ok   open مكتبة الحكايات
+ok   open رمضان والعيد
+ok   2500 random taps
+ok   fresh start
+ok   no crash in the log
+release version: PASS

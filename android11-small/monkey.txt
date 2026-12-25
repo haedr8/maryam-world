@@ -1,0 +1,1827 @@
+  bash arg: -p
+  bash arg: com.maryamworld.app
+  bash arg: -s
+  bash arg: 7
+  bash arg: --throttle
+  bash arg: 60
+  bash arg: --pct-syskeys
+  bash arg: 0
+  bash arg: --kill-process-after-error
+  bash arg: --pct-appswitch
+  bash arg: 3
+  bash arg: --pct-anyevent
+  bash arg: 0
+  bash arg: -v
+  bash arg: 6000
+args: [-p, com.maryamworld.app, -s, 7, --throttle, 60, --pct-syskeys, 0, --kill-process-after-error, --pct-appswitch, 3, --pct-anyevent, 0, -v, 6000]
+ arg: "-p"
+ arg: "com.maryamworld.app"
+ arg: "-s"
+ arg: "7"
+ arg: "--throttle"
+ arg: "60"
+ arg: "--pct-syskeys"
+ arg: "0"
+ arg: "--kill-process-after-error"
+ arg: "--pct-appswitch"
+ arg: "3"
+ arg: "--pct-anyevent"
+ arg: "0"
+ arg: "-v"
+ arg: "6000"
+data="com.maryamworld.app"
+data="7"
+arg="--throttle" mCurArgData="null" mNextArg=5 argwas="--throttle" nextarg="60"
+data="60"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=7 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--kill-process-after-error" mCurArgData="null" mNextArg=9 argwas="--kill-process-after-error" nextarg="--pct-appswitch"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=10 argwas="--pct-appswitch" nextarg="3"
+data="3"
+arg="--pct-anyevent" mCurArgData="null" mNextArg=12 argwas="--pct-anyevent" nextarg="0"
+data="0"
+:Monkey: seed=7 count=6000
+:AllowPackage: com.maryamworld.app
+:IncludeCategory: android.intent.category.LAUNCHER
+:IncludeCategory: android.intent.category.MONKEY
+// Event percentages:
+//   0: 17.53012%
+//   1: 11.686747%
+//   2: 2.3373494%
+//   3: 17.53012%
+//   4: -0.0%
+//   5: -0.0%
+//   6: 29.216867%
+//   7: 17.53012%
+//   8: -0.0%
+//   9: 3.0%
+//   10: 1.1686747%
+//   11: -0.0%
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(100.0,430.0)
+:Sending Touch (ACTION_UP): 0:(114.06713,436.90344)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(92.0,682.0)
+:Sending Touch (ACTION_UP): 0:(122.23275,734.57697)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-1.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(396.0,596.0)
+:Sending Touch (ACTION_UP): 0:(392.8779,603.66016)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(275.0,113.0)
+:Sending Touch (ACTION_UP): 0:(274.0934,112.27567)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,0.0)
+    //[calendar_time:2026-12-25 16:41:01.486  system_uptime:507836]
+    // Sending event #100
+:Sending Touch (ACTION_DOWN): 0:(645.0,147.0)
+:Sending Touch (ACTION_UP): 0:(642.4154,137.78764)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(85.0,1024.0)
+:Sending Touch (ACTION_UP): 0:(93.61899,1034.1393)
+:Sending Touch (ACTION_DOWN): 0:(339.0,1110.0)
+:Sending Touch (ACTION_UP): 0:(335.209,1105.8242)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(496.0,696.0)
+:Sending Touch (ACTION_UP): 0:(489.90186,698.95624)
+:Sending Touch (ACTION_DOWN): 0:(360.0,516.0)
+:Sending Touch (ACTION_UP): 0:(411.2986,471.29578)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(140.0,838.0)
+:Sending Touch (ACTION_UP): 0:(209.2604,864.5796)
+:Sending Touch (ACTION_DOWN): 0:(30.0,754.0)
+:Sending Touch (ACTION_UP): 0:(37.82879,754.00134)
+:Sending Touch (ACTION_DOWN): 0:(193.0,833.0)
+:Sending Touch (ACTION_UP): 0:(167.15102,863.12994)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-1.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(611.0,382.0)
+:Sending Touch (ACTION_UP): 0:(564.22345,356.58414)
+:Sending Touch (ACTION_DOWN): 0:(1.0,1111.0)
+:Sending Touch (ACTION_UP): 0:(0.0,1074.4869)
+:Sending Touch (ACTION_DOWN): 0:(167.0,607.0)
+:Sending Touch (ACTION_UP): 0:(171.38939,621.134)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-2.0)
+    //[calendar_time:2026-12-25 16:41:03.305  system_uptime:509650]
+    // Sending event #200
+:Sending Touch (ACTION_DOWN): 0:(255.0,859.0)
+:Sending Touch (ACTION_UP): 0:(218.1819,873.5945)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(400.0,686.0)
+:Sending Touch (ACTION_UP): 0:(397.5065,680.8508)
+:Sending Touch (ACTION_DOWN): 0:(669.0,1124.0)
+:Sending Touch (ACTION_UP): 0:(649.72504,1131.3873)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,3.0)
+    //[calendar_time:2026-12-25 16:41:04.219  system_uptime:510567]
+    // Sending event #300
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(113.0,1012.0)
+:Sending Touch (ACTION_UP): 0:(111.86009,1012.62335)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(672.0,1001.0)
+:Sending Touch (ACTION_UP): 0:(675.27594,1020.71686)
+:Sending Touch (ACTION_DOWN): 0:(559.0,536.0)
+:Sending Touch (ACTION_UP): 0:(556.6283,532.92694)
+:Sending Touch (ACTION_DOWN): 0:(185.0,1159.0)
+:Sending Touch (ACTION_UP): 0:(184.15189,1164.064)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(262.0,1018.0)
+:Sending Touch (ACTION_UP): 0:(267.99057,1016.3273)
+:Sending Touch (ACTION_DOWN): 0:(47.0,716.0)
+:Sending Touch (ACTION_UP): 0:(6.5158205,692.6362)
+:Sending Touch (ACTION_DOWN): 0:(72.0,443.0)
+:Sending Touch (ACTION_UP): 0:(65.207466,426.97778)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(65.0,611.0)
+    //[calendar_time:2026-12-25 16:41:05.884  system_uptime:512229]
+    // Sending event #400
+:Sending Touch (ACTION_UP): 0:(130.34369,684.419)
+:Sending Touch (ACTION_DOWN): 0:(316.0,574.0)
+:Sending Touch (ACTION_UP): 0:(306.838,626.06067)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(6.0,951.0)
+:Sending Touch (ACTION_UP): 0:(7.898472,951.21576)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,2.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(290.0,490.0)
+:Sending Touch (ACTION_UP): 0:(287.196,473.64758)
+:Sending Touch (ACTION_DOWN): 0:(384.0,505.0)
+:Sending Touch (ACTION_UP): 0:(383.98135,507.78793)
+:Sending Touch (ACTION_DOWN): 0:(90.0,744.0)
+:Sending Touch (ACTION_UP): 0:(92.72787,755.5128)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(308.0,330.0)
+:Sending Touch (ACTION_UP): 0:(309.14108,328.9772)
+:Sending Touch (ACTION_DOWN): 0:(455.0,409.0)
+:Sending Touch (ACTION_UP): 0:(451.61887,424.74417)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-1.0)
+    //[calendar_time:2026-12-25 16:41:07.447  system_uptime:513792]
+    // Sending event #500
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(306.0,622.0)
+:Sending Touch (ACTION_UP): 0:(302.38187,599.91644)
+:Sending Touch (ACTION_DOWN): 0:(504.0,1171.0)
+:Sending Touch (ACTION_UP): 0:(584.765,1127.2128)
+:Sending Touch (ACTION_DOWN): 0:(103.0,246.0)
+:Sending Touch (ACTION_UP): 0:(56.944134,191.27968)
+:Sending Touch (ACTION_DOWN): 0:(374.0,1156.0)
+:Sending Touch (ACTION_UP): 0:(366.0629,1162.144)
+:Sending Touch (ACTION_DOWN): 0:(443.0,476.0)
+:Sending Touch (ACTION_UP): 0:(443.55014,476.5236)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-2.0)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-2.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(440.0,302.0)
+:Sending Touch (ACTION_UP): 0:(441.28033,292.49658)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
+    //[calendar_time:2026-12-25 16:41:08.490  system_uptime:514835]
+    // Sending event #600
+:Sending Touch (ACTION_DOWN): 0:(232.0,372.0)
+:Sending Touch (ACTION_UP): 0:(225.75032,375.01947)
+:Sending Touch (ACTION_DOWN): 0:(399.0,405.0)
+:Sending Touch (ACTION_UP): 0:(396.79282,411.96655)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(110.0,1107.0)
+:Sending Touch (ACTION_UP): 0:(117.39216,1109.998)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(594.0,699.0)
+:Sending Touch (ACTION_UP): 0:(601.83264,696.1968)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(2.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(469.0,586.0)
+:Sending Touch (ACTION_UP): 0:(457.43225,583.4036)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(373.0,906.0)
+:Sending Touch (ACTION_UP): 0:(380.99307,922.01776)
+    //[calendar_time:2026-12-25 16:41:10.586  system_uptime:516932]
+    // Sending event #700
+    //[calendar_time:2026-12-25 16:41:10.647  system_uptime:516992]
+    // Sending event #700
+:Sending Touch (ACTION_DOWN): 0:(55.0,606.0)
+:Sending Touch (ACTION_UP): 0:(55.589516,606.73145)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(644.0,229.0)
+:Sending Touch (ACTION_UP): 0:(703.74805,255.20306)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(584.0,227.0)
+:Sending Touch (ACTION_UP): 0:(595.4897,220.61153)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(176.0,911.0)
+:Sending Touch (ACTION_UP): 0:(182.23483,915.5957)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-4.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-4.0)
+    //[calendar_time:2026-12-25 16:41:12.458  system_uptime:518803]
+    // Sending event #800
+    //[calendar_time:2026-12-25 16:41:12.518  system_uptime:518863]
+    // Sending event #800
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(611.0,1133.0)
+:Sending Touch (ACTION_UP): 0:(593.1861,1139.1948)
+:Sending Touch (ACTION_DOWN): 0:(87.0,153.0)
+:Sending Touch (ACTION_UP): 0:(95.63263,174.59755)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(35.0,895.0)
+:Sending Touch (ACTION_UP): 0:(35.89338,901.8274)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(188.0,172.0)
+:Sending Touch (ACTION_UP): 0:(253.40994,128.10823)
+:Sending Touch (ACTION_DOWN): 0:(360.0,543.0)
+:Sending Touch (ACTION_UP): 0:(360.49576,544.4733)
+:Sending Touch (ACTION_DOWN): 0:(29.0,293.0)
+:Sending Touch (ACTION_UP): 0:(23.702362,272.99246)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(422.0,398.0)
+:Sending Touch (ACTION_UP): 0:(386.55145,377.2782)
+:Sending Touch (ACTION_DOWN): 0:(125.0,786.0)
+:Sending Touch (ACTION_UP): 0:(135.08609,766.2731)
+:Sending Touch (ACTION_DOWN): 0:(244.0,141.0)
+    //[calendar_time:2026-12-25 16:41:14.753  system_uptime:521098]
+    // Sending event #900
+:Sending Touch (ACTION_UP): 0:(263.61954,197.0351)
+:Sending Touch (ACTION_DOWN): 0:(664.0,109.0)
+:Sending Touch (ACTION_UP): 0:(670.52673,109.53421)
+:Sending Touch (ACTION_DOWN): 0:(231.0,338.0)
+:Sending Touch (ACTION_UP): 0:(203.77127,315.1189)
+:Sending Touch (ACTION_DOWN): 0:(554.0,293.0)
+:Sending Touch (ACTION_UP): 0:(554.7169,294.98987)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(630.0,579.0)
+:Sending Touch (ACTION_UP): 0:(623.9505,578.91656)
+:Sending Touch (ACTION_DOWN): 0:(529.0,1177.0)
+:Sending Touch (ACTION_UP): 0:(531.1719,1176.2083)
+:Sending Touch (ACTION_DOWN): 0:(619.0,1124.0)
+:Sending Touch (ACTION_UP): 0:(660.5994,1077.1755)
+:Sending Touch (ACTION_DOWN): 0:(377.0,1134.0)
+:Sending Touch (ACTION_UP): 0:(327.268,1144.654)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(588.0,369.0)
+:Sending Touch (ACTION_UP): 0:(584.4267,361.06488)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(163.0,294.0)
+:Sending Touch (ACTION_UP): 0:(125.51911,237.11624)
+    //[calendar_time:2026-12-25 16:41:16.341  system_uptime:522686]
+    // Sending event #1000
+    //[calendar_time:2026-12-25 16:41:16.402  system_uptime:522747]
+    // Sending event #1000
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(478.0,853.0)
+:Sending Touch (ACTION_UP): 0:(476.80115,848.3369)
+:Sending Touch (ACTION_DOWN): 0:(83.0,1066.0)
+:Sending Touch (ACTION_UP): 0:(85.60345,997.79834)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(184.0,434.0)
+:Sending Touch (ACTION_UP): 0:(282.33868,457.39862)
+:Sending Touch (ACTION_DOWN): 0:(476.0,1046.0)
+:Sending Touch (ACTION_UP): 0:(452.5617,1019.54315)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(252.0,186.0)
+:Sending Touch (ACTION_UP): 0:(270.32706,158.1492)
+:Sending Touch (ACTION_DOWN): 0:(425.0,1094.0)
+:Sending Touch (ACTION_UP): 0:(376.78284,1144.1918)
+:Sending Touch (ACTION_DOWN): 0:(222.0,397.0)
+:Sending Touch (ACTION_UP): 0:(223.66339,396.45926)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,1.0)
+    //[calendar_time:2026-12-25 16:41:17.434  system_uptime:523779]
+    // Sending event #1100
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(21.0,295.0)
+:Sending Touch (ACTION_UP): 0:(41.84692,296.80853)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(325.0,529.0)
+:Sending Touch (ACTION_UP): 0:(236.73788,492.73523)
+:Sending Touch (ACTION_DOWN): 0:(515.0,250.0)
+:Sending Touch (ACTION_UP): 0:(575.36304,186.26405)
+:Sending Touch (ACTION_DOWN): 0:(292.0,742.0)
+:Sending Touch (ACTION_UP): 0:(187.21982,783.23975)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(87.0,647.0)
+    //[calendar_time:2026-12-25 16:41:18.360  system_uptime:524705]
+    // Sending event #1200
+:Sending Touch (ACTION_UP): 0:(20.465052,577.9513)
+:Sending Touch (ACTION_DOWN): 0:(46.0,976.0)
+:Sending Touch (ACTION_UP): 0:(36.059544,968.95544)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-3.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(89.0,820.0)
+:Sending Touch (ACTION_UP): 0:(107.364975,828.08746)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(695.0,850.0)
+:Sending Touch (ACTION_UP): 0:(675.0344,861.3803)
+:Sending Touch (ACTION_DOWN): 0:(413.0,503.0)
+:Sending Touch (ACTION_UP): 0:(432.19812,443.85452)
+:Sending Touch (ACTION_DOWN): 0:(155.0,349.0)
+:Sending Touch (ACTION_UP): 0:(139.6438,346.04465)
+:Sending Touch (ACTION_DOWN): 0:(470.0,656.0)
+    //[calendar_time:2026-12-25 16:41:20.033  system_uptime:526378]
+    // Sending event #1300
+:Sending Touch (ACTION_UP): 0:(512.8789,594.4343)
+:Sending Touch (ACTION_DOWN): 0:(553.0,397.0)
+:Sending Touch (ACTION_UP): 0:(559.7819,390.47946)
+:Sending Touch (ACTION_DOWN): 0:(224.0,1177.0)
+:Sending Touch (ACTION_UP): 0:(224.55179,1178.6964)
+:Sending Touch (ACTION_DOWN): 0:(0.0,29.0)
+:Sending Touch (ACTION_UP): 0:(0.7968034,15.34541)
+:Sending Touch (ACTION_DOWN): 0:(560.0,495.0)
+:Sending Touch (ACTION_UP): 0:(562.84924,500.89734)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(155.0,775.0)
+:Sending Touch (ACTION_UP): 0:(150.64043,771.1393)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(321.0,762.0)
+:Sending Touch (ACTION_UP): 0:(310.94995,713.39276)
+:Sending Touch (ACTION_DOWN): 0:(38.0,1058.0)
+:Sending Touch (ACTION_UP): 0:(47.331398,1065.6475)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-4.0)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(341.0,470.0)
+:Sending Touch (ACTION_UP): 0:(289.26645,467.64468)
+:Sending Touch (ACTION_DOWN): 0:(253.0,652.0)
+:Sending Touch (ACTION_UP): 0:(254.91805,648.6352)
+:Sending Touch (ACTION_DOWN): 0:(684.0,540.0)
+:Sending Touch (ACTION_UP): 0:(720.0,635.77057)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,1.0)
+    //[calendar_time:2026-12-25 16:41:22.220  system_uptime:528565]
+    // Sending event #1400
+:Sending Trackball (ACTION_MOVE): 0:(1.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(502.0,739.0)
+:Sending Touch (ACTION_UP): 0:(526.83813,759.9645)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(129.0,420.0)
+:Sending Touch (ACTION_UP): 0:(128.80127,420.07947)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(190.0,1179.0)
+:Sending Touch (ACTION_UP): 0:(179.8082,1163.9175)
+:Sending Touch (ACTION_DOWN): 0:(283.0,132.0)
+:Sending Touch (ACTION_UP): 0:(283.94427,134.71933)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-4.0)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(44.0,817.0)
+:Sending Touch (ACTION_UP): 0:(43.96065,817.77313)
+:Sending Touch (ACTION_DOWN): 0:(601.0,193.0)
+:Sending Touch (ACTION_UP): 0:(593.4013,175.5741)
+:Sending Touch (ACTION_DOWN): 0:(118.0,451.0)
+:Sending Touch (ACTION_UP): 0:(126.83735,446.8648)
+:Sending Touch (ACTION_DOWN): 0:(268.0,992.0)
+:Sending Touch (ACTION_UP): 0:(204.23357,975.9027)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-5.0)
+    //[calendar_time:2026-12-25 16:41:23.753  system_uptime:530098]
+    // Sending event #1500
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,3.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(469.0,1027.0)
+:Sending Touch (ACTION_UP): 0:(479.5399,1025.1963)
+:Sending Touch (ACTION_DOWN): 0:(406.0,492.0)
+:Sending Touch (ACTION_UP): 0:(419.2409,505.5707)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(0.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(496.0,601.0)
+:Sending Touch (ACTION_UP): 0:(504.63535,613.1196)
+:Sending Touch (ACTION_DOWN): 0:(659.0,735.0)
+:Sending Touch (ACTION_UP): 0:(675.5915,738.4603)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(593.0,1075.0)
+:Sending Touch (ACTION_UP): 0:(598.0943,1075.079)
+:Sending Touch (ACTION_DOWN): 0:(702.0,408.0)
+:Sending Touch (ACTION_UP): 0:(662.4903,443.58243)
+:Sending Touch (ACTION_DOWN): 0:(475.0,360.0)
+:Sending Touch (ACTION_UP): 0:(483.17404,364.79132)
+:Sending Touch (ACTION_DOWN): 0:(128.0,563.0)
+:Sending Touch (ACTION_UP): 0:(129.63625,614.9991)
+    //[calendar_time:2026-12-25 16:41:24.848  system_uptime:531193]
+    // Sending event #1600
+    //[calendar_time:2026-12-25 16:41:24.908  system_uptime:531253]
+    // Sending event #1600
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(436.0,865.0)
+:Sending Touch (ACTION_UP): 0:(439.62317,868.9341)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(489.0,677.0)
+:Sending Touch (ACTION_UP): 0:(415.16833,577.1204)
+:Sending Touch (ACTION_DOWN): 0:(177.0,771.0)
+:Sending Touch (ACTION_UP): 0:(213.59068,760.7898)
+:Sending Touch (ACTION_DOWN): 0:(30.0,284.0)
+:Sending Touch (ACTION_UP): 0:(51.469772,337.66327)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(41.0,605.0)
+:Sending Touch (ACTION_UP): 0:(38.687885,602.6791)
+:Sending Touch (ACTION_DOWN): 0:(44.0,903.0)
+:Sending Touch (ACTION_UP): 0:(42.039413,897.798)
+:Sending Touch (ACTION_DOWN): 0:(123.0,733.0)
+:Sending Touch (ACTION_UP): 0:(129.3786,733.08997)
+:Sending Touch (ACTION_DOWN): 0:(302.0,26.0)
+:Sending Touch (ACTION_UP): 0:(300.97842,25.42556)
+:Sending Touch (ACTION_DOWN): 0:(400.0,260.0)
+:Sending Touch (ACTION_UP): 0:(410.71298,253.34576)
+:Sending Touch (ACTION_DOWN): 0:(620.0,70.0)
+:Sending Touch (ACTION_UP): 0:(608.8888,58.995342)
+    //[calendar_time:2026-12-25 16:41:27.104  system_uptime:533449]
+    // Sending event #1700
+    //[calendar_time:2026-12-25 16:41:27.164  system_uptime:533509]
+    // Sending event #1700
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(322.0,729.0)
+:Sending Touch (ACTION_UP): 0:(309.0571,747.16473)
+:Sending Touch (ACTION_DOWN): 0:(0.0,1032.0)
+:Sending Touch (ACTION_UP): 0:(6.416358,1029.6318)
+:Sending Touch (ACTION_DOWN): 0:(159.0,1091.0)
+:Sending Touch (ACTION_UP): 0:(146.65459,1093.4015)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,2.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(9.0,207.0)
+:Sending Touch (ACTION_UP): 0:(15.336267,201.47043)
+:Sending Touch (ACTION_DOWN): 0:(512.0,243.0)
+:Sending Touch (ACTION_UP): 0:(521.135,261.32867)
+:Sending Touch (ACTION_DOWN): 0:(561.0,946.0)
+:Sending Touch (ACTION_UP): 0:(543.9695,945.0425)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(55.0,435.0)
+:Sending Touch (ACTION_UP): 0:(19.492262,359.24045)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(448.0,35.0)
+:Sending Touch (ACTION_UP): 0:(453.16498,34.626675)
+:Sending Touch (ACTION_DOWN): 0:(365.0,354.0)
+:Sending Touch (ACTION_UP): 0:(364.81873,342.43777)
+    //[calendar_time:2026-12-25 16:41:28.508  system_uptime:534853]
+    // Sending event #1800
+    //[calendar_time:2026-12-25 16:41:28.570  system_uptime:534915]
+    // Sending event #1800
+:Sending Touch (ACTION_DOWN): 0:(87.0,1074.0)
+:Sending Touch (ACTION_UP): 0:(86.091095,1078.123)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(4.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(509.0,1106.0)
+:Sending Touch (ACTION_UP): 0:(497.83163,1128.86)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(472.0,1087.0)
+:Sending Touch (ACTION_UP): 0:(474.49677,1091.6093)
+:Sending Touch (ACTION_DOWN): 0:(431.0,1179.0)
+:Sending Touch (ACTION_UP): 0:(454.23572,1161.7128)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-1.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,1.0)
+    //[calendar_time:2026-12-25 16:41:30.444  system_uptime:536789]
+    // Sending event #1900
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(20.0,115.0)
+:Sending Touch (ACTION_UP): 0:(20.580296,110.768234)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(2.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(590.0,538.0)
+:Sending Touch (ACTION_UP): 0:(599.16376,538.5352)
+:Sending Touch (ACTION_DOWN): 0:(631.0,683.0)
+:Sending Touch (ACTION_UP): 0:(637.67645,673.12506)
+:Sending Touch (ACTION_DOWN): 0:(14.0,246.0)
+:Sending Touch (ACTION_UP): 0:(14.334417,245.30255)
+:Sending Touch (ACTION_DOWN): 0:(405.0,1132.0)
+:Sending Touch (ACTION_UP): 0:(400.78854,1126.2407)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(365.0,309.0)
+:Sending Touch (ACTION_UP): 0:(345.55576,304.64865)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(571.0,826.0)
+:Sending Touch (ACTION_UP): 0:(555.0917,827.07263)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(605.0,493.0)
+:Sending Touch (ACTION_UP): 0:(605.1663,498.5714)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(217.0,1149.0)
+:Sending Touch (ACTION_UP): 0:(246.0475,1148.7642)
+:Sending Touch (ACTION_DOWN): 0:(596.0,1133.0)
+:Sending Touch (ACTION_UP): 0:(582.79803,1131.4911)
+:Sending Touch (ACTION_DOWN): 0:(376.0,823.0)
+:Sending Touch (ACTION_UP): 0:(373.6849,821.75934)
+:Sending Touch (ACTION_DOWN): 0:(453.0,128.0)
+    //[calendar_time:2026-12-25 16:41:32.909  system_uptime:539254]
+    // Sending event #2000
+:Sending Touch (ACTION_UP): 0:(443.29523,127.97324)
+:Sending Touch (ACTION_DOWN): 0:(69.0,286.0)
+:Sending Touch (ACTION_UP): 0:(61.095222,298.1192)
+:Sending Touch (ACTION_DOWN): 0:(473.0,287.0)
+:Sending Touch (ACTION_UP): 0:(472.36072,291.04584)
+:Sending Touch (ACTION_DOWN): 0:(232.0,524.0)
+:Sending Touch (ACTION_UP): 0:(238.09312,518.57404)
+:Sending Touch (ACTION_DOWN): 0:(507.0,318.0)
+:Sending Touch (ACTION_UP): 0:(525.4476,293.7743)
+:Sending Touch (ACTION_DOWN): 0:(212.0,895.0)
+:Sending Touch (ACTION_UP): 0:(221.9517,883.3422)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(711.0,438.0)
+:Sending Touch (ACTION_UP): 0:(720.0,527.4212)
+:Sending Touch (ACTION_DOWN): 0:(593.0,683.0)
+:Sending Touch (ACTION_UP): 0:(595.50604,668.16327)
+:Sending Touch (ACTION_DOWN): 0:(706.0,578.0)
+:Sending Touch (ACTION_UP): 0:(690.0341,598.60675)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(153.0,869.0)
+:Sending Touch (ACTION_UP): 0:(167.49245,854.7234)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(689.0,38.0)
+:Sending Touch (ACTION_UP): 0:(695.1039,36.671017)
+:Sending Touch (ACTION_DOWN): 0:(7.0,517.0)
+:Sending Touch (ACTION_UP): 0:(0.0,545.7011)
+:Sending Touch (ACTION_DOWN): 0:(703.0,1044.0)
+:Sending Touch (ACTION_UP): 0:(720.0,942.56287)
+:Sending Touch (ACTION_DOWN): 0:(556.0,806.0)
+    //[calendar_time:2026-12-25 16:41:34.898  system_uptime:541243]
+    // Sending event #2100
+:Sending Touch (ACTION_UP): 0:(633.2009,901.0608)
+:Sending Touch (ACTION_DOWN): 0:(294.0,411.0)
+:Sending Touch (ACTION_UP): 0:(304.80432,411.4898)
+:Sending Touch (ACTION_DOWN): 0:(290.0,94.0)
+:Sending Touch (ACTION_UP): 0:(279.945,91.04332)
+:Sending Touch (ACTION_DOWN): 0:(563.0,900.0)
+:Sending Touch (ACTION_UP): 0:(555.9003,915.625)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(702.0,343.0)
+:Sending Touch (ACTION_UP): 0:(706.84576,343.03915)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(579.0,1122.0)
+:Sending Touch (ACTION_UP): 0:(586.66693,1117.0757)
+:Sending Touch (ACTION_DOWN): 0:(680.0,53.0)
+:Sending Touch (ACTION_UP): 0:(680.7753,47.760994)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(282.0,87.0)
+:Sending Touch (ACTION_UP): 0:(283.52274,77.615395)
+:Sending Touch (ACTION_DOWN): 0:(307.0,454.0)
+:Sending Touch (ACTION_UP): 0:(301.05103,472.136)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(611.0,742.0)
+    //[calendar_time:2026-12-25 16:41:36.880  system_uptime:543225]
+    // Sending event #2200
+:Sending Touch (ACTION_UP): 0:(619.0895,784.57294)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(265.0,993.0)
+:Sending Touch (ACTION_UP): 0:(254.09224,1008.29675)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(396.0,1114.0)
+:Sending Touch (ACTION_UP): 0:(403.32837,1120.5623)
+:Sending Touch (ACTION_DOWN): 0:(612.0,1175.0)
+:Sending Touch (ACTION_UP): 0:(611.18976,1153.0137)
+:Sending Touch (ACTION_DOWN): 0:(457.0,231.0)
+:Sending Touch (ACTION_UP): 0:(489.17282,358.8277)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(365.0,225.0)
+:Sending Touch (ACTION_UP): 0:(358.7828,238.2103)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+    //[calendar_time:2026-12-25 16:41:38.022  system_uptime:544367]
+    // Sending event #2300
+:Sending Touch (ACTION_DOWN): 0:(317.0,605.0)
+:Sending Touch (ACTION_UP): 0:(324.81415,610.2789)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(323.0,146.0)
+:Sending Touch (ACTION_UP): 0:(325.65958,134.68796)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(313.0,671.0)
+:Sending Touch (ACTION_UP): 0:(230.2975,699.37714)
+:Sending Touch (ACTION_DOWN): 0:(694.0,356.0)
+:Sending Touch (ACTION_UP): 0:(653.6817,380.5884)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(261.0,670.0)
+:Sending Touch (ACTION_UP): 0:(261.2955,675.7271)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(705.0,788.0)
+:Sending Touch (ACTION_UP): 0:(703.51337,794.7661)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-5.0)
+    //[calendar_time:2026-12-25 16:41:39.354  system_uptime:545699]
+    // Sending event #2400
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(677.0,1040.0)
+:Sending Touch (ACTION_UP): 0:(671.2256,1050.9081)
+:Sending Touch (ACTION_DOWN): 0:(292.0,197.0)
+:Sending Touch (ACTION_UP): 0:(260.36932,238.65262)
+:Sending Touch (ACTION_DOWN): 0:(425.0,77.0)
+:Sending Touch (ACTION_UP): 0:(433.32364,79.68496)
+:Sending Touch (ACTION_DOWN): 0:(676.0,659.0)
+:Sending Touch (ACTION_UP): 0:(676.87415,659.6204)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(336.0,136.0)
+    //[calendar_time:2026-12-25 16:41:40.612  system_uptime:546957]
+    // Sending event #2500
+:Sending Touch (ACTION_UP): 0:(289.3234,76.44258)
+:Sending Touch (ACTION_DOWN): 0:(386.0,578.0)
+:Sending Touch (ACTION_UP): 0:(315.30746,488.91095)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(508.0,591.0)
+:Sending Touch (ACTION_UP): 0:(507.849,583.481)
+:Sending Touch (ACTION_DOWN): 0:(479.0,715.0)
+:Sending Touch (ACTION_UP): 0:(509.4521,672.4786)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(10.0,422.0)
+:Sending Touch (ACTION_UP): 0:(37.517563,379.7461)
+:Sending Touch (ACTION_DOWN): 0:(482.0,670.0)
+:Sending Touch (ACTION_UP): 0:(492.1222,636.26404)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(74.0,1001.0)
+:Sending Touch (ACTION_UP): 0:(79.7469,1013.27386)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(621.0,88.0)
+:Sending Touch (ACTION_UP): 0:(627.937,105.99765)
+:Sending Touch (ACTION_DOWN): 0:(99.0,963.0)
+:Sending Touch (ACTION_UP): 0:(60.991524,990.8443)
+:Sending Touch (ACTION_DOWN): 0:(313.0,1115.0)
+:Sending Touch (ACTION_UP): 0:(317.22787,1125.4995)
+:Sending Touch (ACTION_DOWN): 0:(142.0,851.0)
+    //[calendar_time:2026-12-25 16:41:42.520  system_uptime:548865]
+    // Sending event #2600
+:Sending Touch (ACTION_UP): 0:(224.05981,806.38184)
+:Sending Touch (ACTION_DOWN): 0:(389.0,88.0)
+:Sending Touch (ACTION_UP): 0:(392.6814,87.274895)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,0.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(338.0,766.0)
+:Sending Touch (ACTION_UP): 0:(433.62543,879.3725)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(475.0,1110.0)
+:Sending Touch (ACTION_UP): 0:(487.71527,1109.7081)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(317.0,522.0)
+:Sending Touch (ACTION_UP): 0:(311.79883,522.4826)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(667.0,579.0)
+:Sending Touch (ACTION_UP): 0:(689.54895,559.1115)
+:Sending Touch (ACTION_DOWN): 0:(586.0,660.0)
+:Sending Touch (ACTION_UP): 0:(584.34674,648.40845)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,1.0)
+    //[calendar_time:2026-12-25 16:41:43.563  system_uptime:549908]
+    // Sending event #2700
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(408.0,931.0)
+:Sending Touch (ACTION_UP): 0:(408.91934,927.0321)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(249.0,1084.0)
+:Sending Touch (ACTION_UP): 0:(252.7026,1098.4849)
+:Sending Touch (ACTION_DOWN): 0:(271.0,765.0)
+:Sending Touch (ACTION_UP): 0:(274.45294,761.52234)
+:Sending Touch (ACTION_DOWN): 0:(636.0,1019.0)
+:Sending Touch (ACTION_UP): 0:(625.3316,1021.319)
+:Sending Touch (ACTION_DOWN): 0:(592.0,62.0)
+:Sending Touch (ACTION_UP): 0:(585.2289,75.73563)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(628.0,752.0)
+:Sending Touch (ACTION_UP): 0:(626.6895,765.22595)
+:Sending Touch (ACTION_DOWN): 0:(489.0,52.0)
+:Sending Touch (ACTION_UP): 0:(551.39136,0.0)
+:Sending Touch (ACTION_DOWN): 0:(143.0,875.0)
+:Sending Touch (ACTION_UP): 0:(133.9143,882.71)
+:Sending Touch (ACTION_DOWN): 0:(127.0,215.0)
+    //[calendar_time:2026-12-25 16:41:44.800  system_uptime:551145]
+    // Sending event #2800
+:Sending Touch (ACTION_UP): 0:(120.23022,222.69841)
+:Sending Touch (ACTION_DOWN): 0:(661.0,89.0)
+:Sending Touch (ACTION_UP): 0:(649.52966,106.960014)
+:Sending Touch (ACTION_DOWN): 0:(317.0,542.0)
+:Sending Touch (ACTION_UP): 0:(356.90033,537.3403)
+:Sending Touch (ACTION_DOWN): 0:(388.0,619.0)
+:Sending Touch (ACTION_UP): 0:(429.66272,619.1018)
+:Sending Touch (ACTION_DOWN): 0:(523.0,683.0)
+:Sending Touch (ACTION_UP): 0:(543.4018,691.3155)
+:Sending Touch (ACTION_DOWN): 0:(587.0,126.0)
+:Sending Touch (ACTION_UP): 0:(579.61115,123.64951)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(98.0,529.0)
+:Sending Touch (ACTION_UP): 0:(88.60822,510.41125)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(10.0,730.0)
+:Sending Touch (ACTION_UP): 0:(4.46222,712.2588)
+:Sending Touch (ACTION_DOWN): 0:(348.0,13.0)
+:Sending Touch (ACTION_UP): 0:(386.35397,61.8041)
+:Sending Touch (ACTION_DOWN): 0:(544.0,105.0)
+:Sending Touch (ACTION_UP): 0:(549.49457,103.32449)
+:Sending Touch (ACTION_DOWN): 0:(11.0,1175.0)
+:Sending Touch (ACTION_UP): 0:(0.0,1169.6132)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-2.0)
+    //[calendar_time:2026-12-25 16:41:46.400  system_uptime:552745]
+    // Sending event #2900
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-5.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(438.0,870.0)
+:Sending Touch (ACTION_UP): 0:(437.77228,869.6396)
+:Sending Touch (ACTION_DOWN): 0:(394.0,828.0)
+:Sending Touch (ACTION_UP): 0:(427.62616,871.18756)
+:Sending Touch (ACTION_DOWN): 0:(163.0,236.0)
+:Sending Touch (ACTION_UP): 0:(145.2092,263.3846)
+:Sending Touch (ACTION_DOWN): 0:(528.0,879.0)
+:Sending Touch (ACTION_UP): 0:(515.09045,887.45374)
+:Sending Touch (ACTION_DOWN): 0:(640.0,38.0)
+:Sending Touch (ACTION_UP): 0:(641.96326,44.99998)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(47.0,252.0)
+:Sending Touch (ACTION_UP): 0:(50.37994,253.05087)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,1.0)
+    //[calendar_time:2026-12-25 16:41:48.340  system_uptime:554685]
+    // Sending event #3000
+:Sending Trackball (ACTION_MOVE): 0:(2.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,2.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(569.0,953.0)
+:Sending Touch (ACTION_UP): 0:(574.4065,972.22516)
+:Sending Touch (ACTION_DOWN): 0:(585.0,997.0)
+:Sending Touch (ACTION_UP): 0:(584.4279,996.7929)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(398.0,402.0)
+:Sending Touch (ACTION_UP): 0:(413.3915,395.1163)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-4.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(274.0,861.0)
+:Sending Touch (ACTION_UP): 0:(271.95554,864.29254)
+:Sending Touch (ACTION_DOWN): 0:(667.0,617.0)
+:Sending Touch (ACTION_UP): 0:(657.7382,613.6062)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-4.0)
+    //[calendar_time:2026-12-25 16:41:49.427  system_uptime:555772]
+    // Sending event #3100
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(204.0,247.0)
+:Sending Touch (ACTION_UP): 0:(291.0423,268.04245)
+:Sending Touch (ACTION_DOWN): 0:(592.0,926.0)
+:Sending Touch (ACTION_UP): 0:(601.63104,929.39374)
+:Sending Touch (ACTION_DOWN): 0:(175.0,6.0)
+:Sending Touch (ACTION_UP): 0:(161.13905,17.077114)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(589.0,1104.0)
+:Sending Touch (ACTION_UP): 0:(594.7801,1087.0415)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-3.0)
+:Sending Touch (ACTION_DOWN): 0:(676.0,744.0)
+:Sending Touch (ACTION_UP): 0:(675.2126,739.3509)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(19.0,1079.0)
+:Sending Touch (ACTION_UP): 0:(25.492844,1081.8813)
+:Sending Touch (ACTION_DOWN): 0:(207.0,49.0)
+:Sending Touch (ACTION_UP): 0:(209.68663,52.82848)
+:Sending Touch (ACTION_DOWN): 0:(163.0,647.0)
+:Sending Touch (ACTION_UP): 0:(95.17066,614.5717)
+:Sending Touch (ACTION_DOWN): 0:(223.0,1074.0)
+:Sending Touch (ACTION_UP): 0:(201.28925,1044.0305)
+:Sending Touch (ACTION_DOWN): 0:(373.0,800.0)
+:Sending Touch (ACTION_UP): 0:(361.4626,785.1065)
+    //[calendar_time:2026-12-25 16:41:51.274  system_uptime:557619]
+    // Sending event #3200
+:Sending Trackball (ACTION_MOVE): 0:(2.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(83.0,410.0)
+:Sending Touch (ACTION_UP): 0:(88.61596,398.9674)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(645.0,46.0)
+:Sending Touch (ACTION_UP): 0:(657.5689,49.462578)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(2.0,895.0)
+:Sending Touch (ACTION_UP): 0:(0.0,902.3157)
+:Sending Touch (ACTION_DOWN): 0:(424.0,557.0)
+:Sending Touch (ACTION_UP): 0:(384.2365,544.2358)
+:Sending Touch (ACTION_DOWN): 0:(519.0,382.0)
+:Sending Touch (ACTION_UP): 0:(409.5343,397.10593)
+:Sending Touch (ACTION_DOWN): 0:(588.0,256.0)
+:Sending Touch (ACTION_UP): 0:(559.34906,257.60367)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(693.0,1007.0)
+:Sending Touch (ACTION_UP): 0:(677.4215,1004.6276)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,3.0)
+    //[calendar_time:2026-12-25 16:41:52.751  system_uptime:559096]
+    // Sending event #3300
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-3.0)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Trackball (ACTION_MOVE): 0:(0.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(347.0,40.0)
+:Sending Touch (ACTION_UP): 0:(343.6095,24.815922)
+:Sending Touch (ACTION_DOWN): 0:(267.0,204.0)
+:Sending Touch (ACTION_UP): 0:(266.32977,205.1729)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(94.0,233.0)
+:Sending Touch (ACTION_UP): 0:(81.899864,219.08649)
+:Sending Touch (ACTION_DOWN): 0:(147.0,679.0)
+:Sending Touch (ACTION_UP): 0:(190.99753,664.6534)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(336.0,871.0)
+:Sending Touch (ACTION_UP): 0:(328.16635,871.736)
+:Sending Touch (ACTION_DOWN): 0:(369.0,107.0)
+:Sending Touch (ACTION_UP): 0:(369.1439,115.505905)
+:Sending Touch (ACTION_DOWN): 0:(207.0,793.0)
+:Sending Touch (ACTION_UP): 0:(202.96628,791.8502)
+:Sending Touch (ACTION_DOWN): 0:(138.0,333.0)
+:Sending Touch (ACTION_UP): 0:(143.30505,341.07742)
+:Sending Touch (ACTION_DOWN): 0:(472.0,254.0)
+:Sending Touch (ACTION_UP): 0:(458.54376,270.2075)
+:Sending Touch (ACTION_DOWN): 0:(60.0,1016.0)
+:Sending Touch (ACTION_UP): 0:(62.38925,1021.6409)
+:Sending Touch (ACTION_DOWN): 0:(234.0,592.0)
+:Sending Touch (ACTION_UP): 0:(238.4698,593.2334)
+    //[calendar_time:2026-12-25 16:41:54.748  system_uptime:561093]
+    // Sending event #3400
+:Sending Touch (ACTION_DOWN): 0:(466.0,682.0)
+:Sending Touch (ACTION_UP): 0:(465.975,673.3623)
+:Sending Touch (ACTION_DOWN): 0:(172.0,826.0)
+:Sending Touch (ACTION_UP): 0:(167.00523,818.7702)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(496.0,956.0)
+:Sending Touch (ACTION_UP): 0:(486.0697,941.65027)
+:Sending Touch (ACTION_DOWN): 0:(283.0,388.0)
+:Sending Touch (ACTION_UP): 0:(285.25494,320.13477)
+:Sending Touch (ACTION_DOWN): 0:(243.0,562.0)
+:Sending Touch (ACTION_UP): 0:(256.5747,563.1418)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(623.0,653.0)
+:Sending Touch (ACTION_UP): 0:(623.3159,634.3252)
+:Sending Touch (ACTION_DOWN): 0:(556.0,592.0)
+:Sending Touch (ACTION_UP): 0:(515.1739,590.9615)
+:Sending Touch (ACTION_DOWN): 0:(266.0,456.0)
+:Sending Touch (ACTION_UP): 0:(276.67377,488.891)
+:Sending Touch (ACTION_DOWN): 0:(443.0,426.0)
+:Sending Touch (ACTION_UP): 0:(468.80618,396.5094)
+:Sending Touch (ACTION_DOWN): 0:(198.0,418.0)
+:Sending Touch (ACTION_UP): 0:(235.20172,490.08142)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-2.0)
+    //[calendar_time:2026-12-25 16:41:56.909  system_uptime:563254]
+    // Sending event #3500
+:Sending Touch (ACTION_DOWN): 0:(75.0,811.0)
+:Sending Touch (ACTION_UP): 0:(74.79595,817.2833)
+:Sending Touch (ACTION_DOWN): 0:(37.0,365.0)
+:Sending Touch (ACTION_UP): 0:(39.44933,370.78082)
+:Sending Touch (ACTION_DOWN): 0:(628.0,682.0)
+:Sending Touch (ACTION_UP): 0:(632.31396,665.67084)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(274.0,1031.0)
+:Sending Touch (ACTION_UP): 0:(286.24142,1024.23)
+:Sending Touch (ACTION_DOWN): 0:(424.0,285.0)
+:Sending Touch (ACTION_UP): 0:(484.0426,297.70776)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(578.0,202.0)
+:Sending Touch (ACTION_UP): 0:(564.33014,189.38893)
+:Sending Touch (ACTION_DOWN): 0:(425.0,276.0)
+:Sending Touch (ACTION_UP): 0:(427.65582,274.21204)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-4.0)
+    //[calendar_time:2026-12-25 16:41:58.616  system_uptime:564961]
+    // Sending event #3600
+:Sending Touch (ACTION_DOWN): 0:(4.0,830.0)
+:Sending Touch (ACTION_UP): 0:(4.386384,828.3462)
+:Sending Touch (ACTION_DOWN): 0:(539.0,465.0)
+:Sending Touch (ACTION_UP): 0:(539.80896,465.72842)
+:Sending Touch (ACTION_DOWN): 0:(0.0,525.0)
+:Sending Touch (ACTION_UP): 0:(37.216984,564.85596)
+:Sending Touch (ACTION_DOWN): 0:(525.0,319.0)
+:Sending Touch (ACTION_UP): 0:(528.2264,324.1608)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(408.0,929.0)
+:Sending Touch (ACTION_UP): 0:(405.40073,915.5285)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(449.0,1159.0)
+:Sending Touch (ACTION_UP): 0:(447.38797,1165.7651)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(383.0,809.0)
+:Sending Touch (ACTION_UP): 0:(378.87817,818.84973)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(62.0,114.0)
+:Sending Touch (ACTION_UP): 0:(64.00586,121.5763)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(474.0,931.0)
+:Sending Touch (ACTION_UP): 0:(472.25613,936.7641)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-1.0)
+    //[calendar_time:2026-12-25 16:42:00.170  system_uptime:566516]
+    // Sending event #3700
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(290.0,1094.0)
+:Sending Touch (ACTION_UP): 0:(294.8828,1096.9559)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-5.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(168.0,813.0)
+:Sending Touch (ACTION_UP): 0:(165.0185,810.7648)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(434.0,839.0)
+:Sending Touch (ACTION_UP): 0:(455.92987,840.91846)
+:Sending Touch (ACTION_DOWN): 0:(163.0,547.0)
+:Sending Touch (ACTION_UP): 0:(140.49059,571.90533)
+:Sending Touch (ACTION_DOWN): 0:(93.0,1151.0)
+:Sending Touch (ACTION_UP): 0:(71.861046,1086.3392)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
+    //[calendar_time:2026-12-25 16:42:01.519  system_uptime:567864]
+    // Sending event #3800
+:Sending Touch (ACTION_DOWN): 0:(681.0,294.0)
+:Sending Touch (ACTION_UP): 0:(703.779,245.39967)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(374.0,302.0)
+:Sending Touch (ACTION_UP): 0:(297.55515,338.4804)
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(191.0,795.0)
+:Sending Touch (ACTION_UP): 0:(192.63458,807.2107)
+:Sending Touch (ACTION_DOWN): 0:(76.0,653.0)
+:Sending Touch (ACTION_UP): 0:(80.83865,652.2842)
+:Sending Touch (ACTION_DOWN): 0:(494.0,1114.0)
+:Sending Touch (ACTION_UP): 0:(405.07846,1046.6515)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(74.0,17.0)
+:Sending Touch (ACTION_UP): 0:(140.40498,0.0)
+:Sending Touch (ACTION_DOWN): 0:(15.0,150.0)
+:Sending Touch (ACTION_UP): 0:(34.43289,144.48975)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(513.0,596.0)
+:Sending Touch (ACTION_UP): 0:(509.0725,607.7427)
+    //[calendar_time:2026-12-25 16:42:03.168  system_uptime:569513]
+    // Sending event #3900
+    //[calendar_time:2026-12-25 16:42:03.228  system_uptime:569573]
+    // Sending event #3900
+:Sending Flip keyboardOpen=false
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+:Sending Touch (ACTION_DOWN): 0:(268.0,272.0)
+:Sending Touch (ACTION_UP): 0:(339.3489,179.82019)
+:Sending Touch (ACTION_DOWN): 0:(323.0,224.0)
+:Sending Touch (ACTION_UP): 0:(327.0345,224.67085)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(307.0,886.0)
+:Sending Touch (ACTION_UP): 0:(304.4621,856.8312)
+:Sending Touch (ACTION_DOWN): 0:(208.0,733.0)
+:Sending Touch (ACTION_UP): 0:(209.02583,735.37994)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(536.0,1099.0)
+:Sending Touch (ACTION_UP): 0:(535.373,1101.3727)
+:Sending Touch (ACTION_DOWN): 0:(587.0,17.0)
+:Sending Touch (ACTION_UP): 0:(577.5929,17.670887)
+:Sending Touch (ACTION_DOWN): 0:(148.0,14.0)
+:Sending Touch (ACTION_UP): 0:(153.01775,22.265438)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(360.0,495.0)
+:Sending Touch (ACTION_UP): 0:(363.61185,496.4742)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.FileNotFoundException: /dev/input/event0: open failed: EACCES (Permission denied)
+    // Injection Failed
+    //[calendar_time:2026-12-25 16:42:09.065  system_uptime:575410]
+    // Sending event #4000
+    //[calendar_time:2026-12-25 16:42:09.125  system_uptime:575470]
+    // Sending event #4000
+:Sending Touch (ACTION_DOWN): 0:(366.0,638.0)
+:Sending Touch (ACTION_UP): 0:(407.23114,702.1542)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-3.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(385.0,779.0)
+:Sending Touch (ACTION_UP): 0:(461.54688,836.2967)
+:Sending Touch (ACTION_DOWN): 0:(615.0,904.0)
+:Sending Touch (ACTION_UP): 0:(632.5997,985.1599)
+:Sending Touch (ACTION_DOWN): 0:(596.0,838.0)
+:Sending Touch (ACTION_UP): 0:(555.99896,861.85455)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.maryamworld.app/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.maryamworld.app/.MainActivity } in package com.maryamworld.app
+:Sending Touch (ACTION_DOWN): 0:(38.0,613.0)
+:Sending Touch (ACTION_UP): 0:(42.71598,661.7942)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,3.0)
+:Sending Touch (ACTION_DOWN): 0:(407.0,853.0)
+:Sending Touch (ACTION_UP): 0:(403.82953,851.2292)
+:Sending Touch (ACTION_DOWN): 0:(68.0,892.0)
+:Sending Touch (ACTION_UP): 0:(180.86702,910.4924)
+:Sending Touch (ACTION_DOWN): 0:(32.0,861.0)
+:Sending Touch (ACTION_UP): 0:(46.590034,867.3735)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
+    //[calendar_time:2026-12-25 16:42:10.274  system_uptime:576619]
+    // Sending event #4100
+:Sending Touch (ACTION_DOWN): 0:(384.0,601.0)
+:Sending Touch (ACTION_UP): 0:(422.38184,607.90094)
+:Sending Touch (ACTION_DOWN): 0:(514.0,589.0)
+:Sending Touch (ACTION_UP): 0:(534.7041,611.9334)
+:Sending Touch (ACTION_DOWN): 0:(9.0,202.0)
+:Sending Touch (ACTION_UP): 0:(0.0,237.83693)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(648.0,1156.0)
+:Sending Touch (ACTION_UP): 0:(684.8343,1139.3776)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(296.0,777.0)
+:Sending Touch (ACTION_UP): 0:(297.1123,776.7124)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-1.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(510.0,683.0)
+:Sending Touch (ACTION_UP): 0:(508.71268,677.48016)
+// NOT RESPONDING: com.android.systemui (pid 728)
+ANR in com.android.systemui
+PID: 728
+Reason: Input dispatching timed out (15d02d5 NotificationShade (server) is not responding. Waited 5000ms for MotionEvent(deviceId=-1, source=0x00010004, displayId=0, action=MOVE, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, buttonState=0x00000000, classification=NONE, edgeFlags=0x00000000, xPrecision=1.0, yPrecision=1.0, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (3.0, -4.0)]), policyFlags=0x6b000000)
+Load: 2.51 / 1.7 / 1.13
+----- Output from /proc/pressure/memory -----
+some avg10=0.00 avg60=0.00 avg300=0.57 total=10964566
+full avg10=0.00 avg60=0.00 avg300=0.00 total=397518
+----- End output from /proc/pressure/memory -----
+
+CPU usage from 245130ms to 0ms ago (2026-12-25 16:38:03.869 to 2026-12-25 16:42:08.999):
+  10% 305/android.hardware.graphics.composer@2.3-service: 0.2% user + 9.8% kernel / faults: 2 minor 3 major
+  4.1% 348/surfaceflinger: 1.2% user + 2.8% kernel / faults: 1362 minor 5 major
+  3% 501/system_server: 1.9% user + 1.1% kernel / faults: 55838 minor 183 major
+  2.2% 447/media.swcodec: 0% user + 2.1% kernel / faults: 729 minor 120 major
+  1.7% 1485/com.google.android.inputmethod.latin: 0.9% user + 0.7% kernel / faults: 32054 minor 384 major
+  1.1% 728/com.android.systemui: 0.3% user + 0.8% kernel / faults: 3584 minor 229 major
+  0.6% 290/android.hardware.audio.service.ranchu: 0.1% user + 0.4% kernel / faults: 21 minor 27 major
+  0.5% 292/android.hardware.bluetooth@1.1-service.sim: 0.3% user + 0.2% kernel
+  0.5% 437/mediaserver: 0% user + 0.4% kernel / faults: 1327 minor 179 major
+  0.5% 1155/com.google.android.gms.persistent: 0.3% user + 0.1% kernel / faults: 26564 minor 225 major
+  0.5% 377/audioserver: 0.2% user + 0.2% kernel / faults: 260 minor 118 major
+  0.4% 2084/com.google.android.googlequicksearchbox:search: 0.3% user + 0.1% kernel / faults: 25778 minor 40 major
+  0.3% 932/com.google.android.apps.nexuslauncher: 0% user + 0.2% kernel / faults: 955 minor
+  0.3% 304/android.hardware.graphics.allocator@3.0-service: 0% user + 0.3% kernel / faults: 1 minor 6 major
+  0.3% 10/rcu_preempt: 0% user + 0.3% kernel
+  0.2% 159/logd: 0% user + 0.1% kernel / faults: 103 minor 2 major
+  0.2% 400/adbd: 0% user + 0.1% kernel / faults: 380 minor 4 major
+  0.2% 319/android.hardware.sensors@2.1-service.multihal: 0% user + 0.1% kernel
+  0.1% 368/logcat: 0% user + 0.1% kernel
+  0.1% 1402/com.google.android.gms: 0.1% user + 0% kernel / faults: 3820 minor 3 major
+  0% 409/kworker/u4:3-kverityd: 0% user + 0% kernel
+  0% 16/ksoftirqd/1: 0% user + 0% kernel
+  0% 5679/com.maryamworld.app.test: 0% user + 0% kernel / faults: 1445 minor
+  0% 1051/com.android.phone: 0% user + 0% kernel / faults: 1047 minor 24 major
+  0% 420/traced_probes: 0% user + 0% kernel / faults: 141 minor 3 major
+  0% 472/llkd: 0% user + 0% kernel
+  0% 562/kworker/u4:4-kverityd: 0% user + 0% kernel
+  0% 161/servicemanager: 0% user + 0% kernel
+  0% 3157/com.google.android.apps.messaging: 0% user + 0% kernel / faults: 2324 minor 28 major
+  0% 200/jbd2/dm-5-8: 0% user + 0% kernel
+  0% 282/statsd: 0% user + 0% kernel / faults: 302 minor 4 major
+  0% 4453/kworker/1:4-events: 0% user + 0% kernel
+  0% 128/kworker/u4:2-kverityd: 0% user + 0% kernel
+  0% 160/lmkd: 0% user + 0% kernel
+  0% 9/ksoftirqd/0: 0% user + 0% kernel
+  0% 435/media.metrics: 0% user + 0% kernel / faults: 310 minor 51 major
+  0% 115/kworker/1:1H-kblockd: 0% user + 0% kernel
+  0% 430/iorapd: 0% user + 0% kernel / faults: 952 minor 17 major
+  0% 1975/com.google.process.gapps: 0% user + 0% kernel / faults: 572 minor
+  0% 163/psimon: 0% user + 0% kernel
+  0% 404/dhcpclient: 0% user + 0% kernel
+  0% 906/android.hardware.gnss@2.0-service.ranchu: 0% user + 0% kernel
+  0% 421/traced: 0% user + 0% kernel / faults: 560 minor 2 major
+  0% 965/com.android.networkstack.process: 0% user + 0% kernel / faults: 315 minor 28 major
+  0% 3031/com.google.android.ims: 0% user + 0% kernel / faults: 605 minor 8 major
+  0% 15/migration/1: 0% user + 0% kernel
+  0% 86/kswapd0: 0% user + 0% kernel
+  0% 164/hwservicemanager: 0% user + 0% kernel / faults: 3 minor 3 major
+  0% 284/zygote64: 0% user + 0% kernel / faults: 725 minor
+  0% 307/android.hardware.health@2.1-service: 0% user + 0% kernel
+  0% 322/android.hardware.wifi@1.0-service: 0% user + 0% kernel / faults: 2 major
+  0% 333/android.hardware.vibrator-service.example: 0% user + 0% kernel / faults: 198 minor 68 major
+  0% 340/media.log: 0% user + 0% kernel / faults: 20 minor 7 major
+  0% 432/media.extractor: 0% user + 0% kernel / faults: 71 minor 22 major
+  0% 708/com.android.bluetooth: 0% user + 0% kernel / faults: 39 minor 8 major
+  0% 1842/com.google.process.gservices: 0% user + 0% kernel / faults: 328 minor
+  0% 2901/com.google.android.gms.unstable: 0% user + 0% kernel / faults: 723 minor
+  0% 5096/com.google.android.apps.photos: 0% user + 0% kernel / faults: 517 minor 1 major
+  0% 1/init: 0% user + 0% kernel
+  0% 11/migration/0: 0% user + 0% kernel
+  0% 116/kworker/0:1H-kblockd: 0% user + 0% kernel
+  0% 135/ueventd: 0% user + 0% kernel
+  0% 172/vold: 0% user + 0% kernel
+  0% 227/loop10: 0% user + 0% kernel
+  0% 235/loop14: 0% user + 0% kernel
+  0% 243/loop18: 0% user + 0% kernel
+  0% 298/ip6tables-restore: 0% user + 0% kernel / faults: 3 minor
+  0% 440/wificond: 0% user + 0% kernel
+  0% 442/libgoldfish-rild: 0% user + 0% kernel / faults: 26 minor 10 major
+  0% 582/kworker/u5:2-blk_crypto_wq: 0% user + 0% kernel
+  0% 1558/android.process.acore: 0% user + 0% kernel / faults: 352 minor
+ +0% 5983/com.google.android.gms.ui: 0% user + 0% kernel
+ +0% 6028/kworker/0:0-events: 0% user + 0% kernel
+ +0% 6029/com.google.android.projection.gearhead:shared: 0% user + 0% kernel
+ +0% 6060/kworker/1:1-events: 0% user + 0% kernel
+ +0% 6061/kworker/u5:1-fscrypt_read_queue: 0% user + 0% kernel
+ +0% 6332/com.android.commands.monkey: 0% user + 0% kernel
+ +0% 6350/com.maryamworld.app: 0% user + 0% kernel
+28% TOTAL: 13% user + 15% kernel + 0% iowait + 0.1% softirq
+CPU usage from 6ms to 239ms later (2026-12-25 16:42:09.005 to 2026-12-25 16:42:09.238):
+  17% 305/android.hardware.graphics.composer@2.3-service: 0% user + 17% kernel
+    13% 305/composer@2.3-se: 0% user + 13% kernel
+  17% 501/system_server: 8.5% user + 8.5% kernel / faults: 332 minor
+    8.5% 6591/AnrConsumer: 4.2% user + 4.2% kernel
+    4.2% 535/android.anim: 4.2% user + 0% kernel
+    4.2% 602/InputDispatcher: 4.2% user + 0% kernel
+    4.2% 2172/Binder:501_18: 4.2% user + 0% kernel
+  13% 6350/com.maryamworld.app: 13% user + 0% kernel / faults: 120 minor
+    13% 6350/maryamworld.app: 13% user + 0% kernel
+    9.3% 6370/RenderThread: 4.6% user + 4.6% kernel
+  8.8% 348/surfaceflinger: 4.4% user + 4.4% kernel / faults: 18 minor 1 major
+    4.4% 348/surfaceflinger: 0% user + 4.4% kernel
+    4.4% 375/Binder:348_2: 0% user + 4.4% kernel
+    4.4% 387/sf: 4.4% user + 0% kernel
+  4.3% 290/android.hardware.audio.service.ranchu: 0% user + 4.3% kernel / faults: 5 minor
+    4.3% 1674/HwBinder:290_2: 0% user + 4.3% kernel
+   +0% 6592/HwBinder:290_2: 0% user + 0% kernel
+31% TOTAL: 13% user + 17% kernel
+
+procrank:
+  PID       Vss      Rss      Pss      Uss     Swap    PSwap    USwap  cmdline
+  168  2097484K       0K       0K       0K      36K       0K       0K  /system/bin/sh
+ 4740       92K       0K       0K       0K       0K       0K       0K  abb
+                           ------   ------   ------   ------   ------  ------
+                               0K       0K      36K       0K       0K  TOTAL
+
+ZRAM: 0K physical used for 186624K in swap (1521468K total swap)
+ RAM: 2028632K total, 106332K free, 22924K buffers, 947488K cached, 12876K shmem, 131224K slab
+// procrank status was 0
+anr traces:
+// anr traces status was 1
+meminfo:
+Applications Memory Usage (in Kilobytes):
+Uptime: 582939 Realtime: 582939
+
+
+Total RSS by process:
+    276,396K: system (pid 501)
+    225,680K: com.android.systemui (pid 6665)
+    194,956K: com.google.android.googlequicksearchbox:search (pid 2084)
+    194,776K: com.google.android.inputmethod.latin (pid 1485)
+    192,656K: com.maryamworld.app (pid 6350 / activities)
+    158,800K: com.google.android.gms.persistent (pid 1155)
+    150,100K: com.google.android.gms (pid 1402)
+    138,876K: com.google.android.gms.unstable (pid 2901)
+    129,584K: com.google.android.apps.nexuslauncher (pid 932 / activities)
+    123,700K: com.google.android.apps.messaging (pid 3157)
+    123,356K: com.google.android.gms.ui (pid 5983)
+    115,356K: com.android.phone (pid 1051)
+    115,324K: com.maryamworld.app.test (pid 5679)
+    112,756K: com.google.android.projection.gearhead:shared (pid 6029)
+    111,240K: com.google.android.videos (pid 5784)
+    110,196K: com.google.android.ext.services (pid 1504)
+    105,248K: com.android.commands.monkey (pid 6332)
+    104,260K: com.android.networkstack.process (pid 965)
+    103,164K: com.google.android.providers.media.module (pid 1873)
+    101,284K: com.google.android.apps.photos (pid 5096)
+     95,836K: android.process.media (pid 2034)
+     95,352K: com.android.bluetooth (pid 708)
+     94,260K: com.google.android.apps.wallpaper (pid 5715)
+     93,092K: android.process.acore (pid 1558)
+     91,256K: zygote64 (pid 284)
+     89,196K: com.google.android.permissioncontroller (pid 749)
+     87,956K: com.google.process.gapps (pid 1975)
+     86,672K: com.android.dialer (pid 1449)
+     86,600K: com.google.android.partnersetup (pid 2487)
+     85,780K: com.google.process.gservices (pid 1842)
+     85,696K: com.android.emulator.multidisplay (pid 1777)
+     85,364K: com.android.se (pid 1001)
+     84,676K: com.android.providers.calendar (pid 2988)
+     83,816K: com.android.ims.rcsservice (pid 1758)
+     82,800K: com.google.android.ims (pid 3031)
+     78,232K: com.google.android.googlequicksearchbox:interactor (pid 1686)
+     68,172K: zygote (pid 285)
+     31,416K: webview_zygote (pid 900)
+     13,092K: surfaceflinger (pid 348)
+     12,620K: mediaserver (pid 437)
+     11,932K: media.swcodec (pid 447)
+     11,200K: logd (pid 159)
+      8,860K: audioserver (pid 377)
+      8,004K: media.extractor (pid 432)
+      7,212K: netd (pid 283)
+      7,120K: iorapd (pid 430)
+      6,656K: android.hardware.graphics.composer@2.3-service (pid 305)
+      5,976K: media.metrics (pid 435)
+      5,720K: traced_probes (pid 420)
+      5,424K: media.log (pid 340)
+      5,104K: android.hardware.graphics.allocator@3.0-service (pid 304)
+      4,888K: wpa_supplicant (pid 707)
+      4,660K: keystore (pid 431)
+      4,516K: traced (pid 421)
+      4,508K: libgoldfish-rild (pid 442)
+      4,436K: vold (pid 172)
+      4,356K: installd (pid 428)
+      4,056K: android.hardware.audio.service.ranchu (pid 290)
+      4,040K: storaged (pid 439)
+      3,992K: wificond (pid 440)
+      3,948K: hwservicemanager (pid 164)
+      3,916K: init (pid 1)
+      3,880K: llkd (pid 472)
+      3,880K: dumpsys (pid 6743)
+      3,848K: abb (pid 4740)
+      3,832K: android.hardware.neuralnetworks@1.3-service-sample-float-fast (pid 309)
+      3,820K: statsd (pid 282)
+      3,800K: android.hardware.neuralnetworks@1.3-service-sample-all (pid 308)
+      3,796K: android.hardware.neuralnetworks@1.3-service-sample-quant (pid 317)
+      3,768K: android.hardware.vibrator-service.example (pid 333)
+      3,748K: android.hardware.neuralnetworks@1.3-service-sample-minimal (pid 316)
+      3,712K: android.hardware.neuralnetworks@1.3-service-sample-float-slow (pid 310)
+      3,676K: gpuservice (pid 344)
+      3,576K: android.hardware.health@2.1-service (pid 307)
+      3,560K: android.system.suspend@1.0-service (pid 204)
+      3,548K: adbd (pid 400)
+      3,528K: servicemanager (pid 161)
+      3,480K: android.hardware.bluetooth@1.1-service.sim (pid 292)
+      3,432K: android.hardware.camera.provider@2.6-service-google (pid 294)
+      3,424K: android.hardware.sensors@2.1-service.multihal (pid 319)
+      3,420K: android.hardware.wifi@1.0-service (pid 322)
+      3,336K: gatekeeperd (pid 450)
+      3,324K: android.hardware.identity-service.example (pid 323)
+      3,232K: media.codec (pid 441)
+      3,228K: credstore (pid 341)
+      3,192K: lmkd (pid 160)
+      3,160K: android.hardware.power-service.example (pid 325)
+      3,156K: ueventd (pid 135)
+      3,112K: android.hardware.thermal@2.0-service.mock (pid 320)
+      3,112K: android.hardware.rebootescrow-service.default (pid 327)
+      3,104K: android.hardware.lights-service.example (pid 324)
+      3,044K: iptables-restore (pid 297)
+      3,020K: iorap.prefetcherd (pid 622)
+      3,012K: android.hardware.gnss@2.0-service.ranchu (pid 906)
+      3,008K: cameraserver (pid 424)
+      2,996K: android.hardware.biometrics.fingerprint@2.1-service (pid 454)
+      2,972K: ip6tables-restore (pid 298)
+      2,908K: incidentd (pid 427)
+      2,896K: android.hardware.drm@1.0-service (pid 299)
+      2,896K: android.hardware.drm@1.3-service.clearkey (pid 301)
+      2,892K: android.hardware.drm@1.3-service.widevine (pid 302)
+      2,888K: android.hidl.allocator@1.0-service (pid 289)
+      2,884K: android.hardware.power.stats@1.0-service.mock (pid 318)
+      2,880K: android.hardware.contexthub@1.1-service.mock (pid 296)
+      2,860K: android.hardware.authsecret@1.0-service (pid 291)
+      2,828K: android.hardware.gatekeeper@1.0-service.software (pid 303)
+      2,816K: android.hardware.usb@1.0-service (pid 321)
+      2,760K: android.hardware.biometrics.face@1.0-service.example (pid 452)
+      2,756K: android.hardware.input.classifier@1.0-service.default (pid 607)
+      2,640K: logcat (pid 368)
+      2,584K: dhcpclient (pid 411)
+      2,544K: android.hardware.keymaster@4.1-service (pid 180)
+      2,536K: dhcpclient (pid 404)
+      2,516K: createns (pid 272)
+      2,444K: tombstoned (pid 277)
+      2,272K: qemu-props (pid 171)
+      2,192K: android.hardware.atrace@1.0-service (pid 205)
+      2,156K: drmserver (pid 425)
+      2,096K: sh (pid 168)
+      1,892K: init (pid 133)
+      1,436K: android.hardware.camera.provider@2.4-service (pid 293)
+      1,240K: android.hardware.cas@1.2-service (pid 295)
+        628K: mdnsd (pid 419)
+
+Total RSS by OOM adjustment:
+    635,504K: Native
+        105,248K: com.android.commands.monkey (pid 6332)
+         91,256K: zygote64 (pid 284)
+         68,172K: zygote (pid 285)
+         31,416K: webview_zygote (pid 900)
+         13,092K: surfaceflinger (pid 348)
+         12,620K: mediaserver (pid 437)
+         11,932K: media.swcodec (pid 447)
+         11,200K: logd (pid 159)
+          8,860K: audioserver (pid 377)
+          8,004K: media.extractor (pid 432)
+          7,212K: netd (pid 283)
+          7,120K: iorapd (pid 430)
+          6,656K: android.hardware.graphics.composer@2.3-service (pid 305)
+          5,976K: media.metrics (pid 435)
+          5,720K: traced_probes (pid 420)
+          5,424K: media.log (pid 340)
+          5,104K: android.hardware.graphics.allocator@3.0-service (pid 304)
+          4,888K: wpa_supplicant (pid 707)
+          4,660K: keystore (pid 431)
+          4,516K: traced (pid 421)
+          4,508K: libgoldfish-rild (pid 442)
+          4,436K: vold (pid 172)
+          4,356K: installd (pid 428)
+          4,056K: android.hardware.audio.service.ranchu (pid 290)
+          4,040K: storaged (pid 439)
+          3,992K: wificond (pid 440)
+          3,948K: hwservicemanager (pid 164)
+          3,916K: init (pid 1)
+          3,880K: llkd (pid 472)
+          3,880K: dumpsys (pid 6743)
+          3,848K: abb (pid 4740)
+          3,832K: android.hardware.neuralnetworks@1.3-service-sample-float-fast (pid 309)
+          3,820K: statsd (pid 282)
+          3,800K: android.hardware.neuralnetworks@1.3-service-sample-all (pid 308)
+          3,796K: android.hardware.neuralnetworks@1.3-service-sample-quant (pid 317)
+          3,768K: android.hardware.vibrator-service.example (pid 333)
+          3,748K: android.hardware.neuralnetworks@1.3-service-sample-minimal (pid 316)
+          3,712K: android.hardware.neuralnetworks@1.3-service-sample-float-slow (pid 310)
+          3,676K: gpuservice (pid 344)
+          3,576K: android.hardware.health@2.1-service (pid 307)
+          3,560K: android.system.suspend@1.0-service (pid 204)
+          3,548K: adbd (pid 400)
+          3,528K: servicemanager (pid 161)
+          3,480K: android.hardware.bluetooth@1.1-service.sim (pid 292)
+          3,432K: android.hardware.camera.provider@2.6-service-google (pid 294)
+          3,424K: android.hardware.sensors@2.1-service.multihal (pid 319)
+          3,420K: android.hardware.wifi@1.0-service (pid 322)
+          3,336K: gatekeeperd (pid 450)
+          3,324K: android.hardware.identity-service.example (pid 323)
+          3,232K: media.codec (pid 441)
+          3,228K: credstore (pid 341)
+          3,192K: lmkd (pid 160)
+          3,160K: android.hardware.power-service.example (pid 325)
+          3,156K: ueventd (pid 135)
+          3,112K: android.hardware.thermal@2.0-service.mock (pid 320)
+          3,112K: android.hardware.rebootescrow-service.default (pid 327)
+          3,104K: android.hardware.lights-service.example (pid 324)
+          3,044K: iptables-restore (pid 297)
+          3,020K: iorap.prefetcherd (pid 622)
+          3,012K: android.hardware.gnss@2.0-service.ranchu (pid 906)
+          3,008K: cameraserver (pid 424)
+          2,996K: android.hardware.biometrics.fingerprint@2.1-service (pid 454)
+          2,972K: ip6tables-restore (pid 298)
+          2,908K: incidentd (pid 427)
+          2,896K: android.hardware.drm@1.0-service (pid 299)
+          2,896K: android.hardware.drm@1.3-service.clearkey (pid 301)
+          2,892K: android.hardware.drm@1.3-service.widevine (pid 302)
+          2,888K: android.hidl.allocator@1.0-service (pid 289)
+          2,884K: android.hardware.power.stats@1.0-service.mock (pid 318)
+          2,880K: android.hardware.contexthub@1.1-service.mock (pid 296)
+          2,860K: android.hardware.authsecret@1.0-service (pid 291)
+          2,828K: android.hardware.gatekeeper@1.0-service.software (pid 303)
+          2,816K: android.hardware.usb@1.0-service (pid 321)
+          2,760K: android.hardware.biometrics.face@1.0-service.example (pid 452)
+          2,756K: android.hardware.input.classifier@1.0-service.default (pid 607)
+          2,640K: logcat (pid 368)
+          2,584K: dhcpclient (pid 411)
+          2,544K: android.hardware.keymaster@4.1-service (pid 180)
+          2,536K: dhcpclient (pid 404)
+          2,516K: createns (pid 272)
+          2,444K: tombstoned (pid 277)
+          2,272K: qemu-props (pid 171)
+          2,192K: android.hardware.atrace@1.0-service (pid 205)
+          2,156K: drmserver (pid 425)
+          2,096K: sh (pid 168)
+          1,892K: init (pid 133)
+          1,436K: android.hardware.camera.provider@2.4-service (pid 293)
+          1,240K: android.hardware.cas@1.2-service (pid 295)
+            628K: mdnsd (pid 419)
+    276,396K: System
+        276,396K: system (pid 501)
+    700,172K: Persistent
+        225,680K: com.android.systemui (pid 6665)
+        115,356K: com.android.phone (pid 1051)
+        104,260K: com.android.networkstack.process (pid 965)
+         85,696K: com.android.emulator.multidisplay (pid 1777)
+         85,364K: com.android.se (pid 1001)
+         83,816K: com.android.ims.rcsservice (pid 1758)
+    198,516K: Persistent Service
+        103,164K: com.google.android.providers.media.module (pid 1873)
+         95,352K: com.android.bluetooth (pid 708)
+    192,656K: Foreground
+        192,656K: com.maryamworld.app (pid 6350 / activities)
+    476,812K: Visible
+        158,800K: com.google.android.gms.persistent (pid 1155)
+        129,584K: com.google.android.apps.nexuslauncher (pid 932 / activities)
+        110,196K: com.google.android.ext.services (pid 1504)
+         78,232K: com.google.android.googlequicksearchbox:interactor (pid 1686)
+    344,876K: Perceptible
+        194,776K: com.google.android.inputmethod.latin (pid 1485)
+        150,100K: com.google.android.gms (pid 1402)
+     82,800K: A Services
+         82,800K: com.google.android.ims (pid 3031)
+    178,872K: Previous
+         93,092K: android.process.acore (pid 1558)
+         85,780K: com.google.process.gservices (pid 1842)
+  1,646,688K: Cached
+        194,956K: com.google.android.googlequicksearchbox:search (pid 2084)
+        138,876K: com.google.android.gms.unstable (pid 2901)
+        123,700K: com.google.android.apps.messaging (pid 3157)
+        123,356K: com.google.android.gms.ui (pid 5983)
+        115,324K: com.maryamworld.app.test (pid 5679)
+        112,756K: com.google.android.projection.gearhead:shared (pid 6029)
+        111,240K: com.google.android.videos (pid 5784)
+        101,284K: com.google.android.apps.photos (pid 5096)
+         95,836K: android.process.media (pid 2034)
+         94,260K: com.google.android.apps.wallpaper (pid 5715)
+         89,196K: com.google.android.permissioncontroller (pid 749)
+         87,956K: com.google.process.gapps (pid 1975)
+         86,672K: com.android.dialer (pid 1449)
+         86,600K: com.google.android.partnersetup (pid 2487)
+         84,676K: com.android.providers.calendar (pid 2988)
+
+Total RSS by category:
+  1,231,248K: .apk mmap
+  1,023,976K: .so mmap
+    653,160K: .jar mmap
+    557,044K: .art mmap
+    386,132K: .oat mmap
+    367,268K: Native
+    187,856K: Dalvik
+    100,236K: Other mmap
+     88,500K: Dalvik Other
+     60,244K: .dex mmap
+     25,088K: Unknown
+     24,760K: Stack
+     23,444K: Other dev
+      2,176K: Ashmem
+      2,160K: .ttf mmap
+          0K: Cursor
+          0K: Gfx dev
+          0K: EGL mtrack
+          0K: GL mtrack
+          0K: Other mtrack
+
+Total PSS by process:
+    153,576K: system (pid 501)
+    107,275K: com.google.android.googlequicksearchbox:search (pid 2084)
+     98,697K: com.google.android.inputmethod.latin (pid 1485)
+     86,518K: com.android.systemui (pid 6665)
+     85,786K: com.maryamworld.app (pid 6350 / activities)
+     51,269K: com.google.android.gms.persistent (pid 1155)
+     48,359K: com.google.android.apps.messaging (pid 3157)
+     46,892K: com.android.commands.monkey (pid 6332)
+     41,132K: com.google.android.gms (pid 1402)
+     38,656K: com.google.android.apps.photos (pid 5096)
+     38,539K: com.google.android.gms.unstable (pid 2901)
+     38,322K: com.google.android.videos (pid 5784)
+     33,279K: com.google.android.apps.nexuslauncher (pid 932 / activities)
+     28,653K: com.maryamworld.app.test (pid 5679)
+     27,244K: com.android.phone (pid 1051)
+     22,824K: com.google.android.projection.gearhead:shared (pid 6029)
+     21,627K: com.google.android.ims (pid 3031)
+     20,517K: com.android.networkstack.process (pid 965)
+     20,099K: surfaceflinger (pid 348)
+     18,651K: com.google.android.gms.ui (pid 5983)
+     18,584K: com.google.android.providers.media.module (pid 1873)
+     18,165K: com.google.android.googlequicksearchbox:interactor (pid 1686)
+     15,524K: com.android.bluetooth (pid 708)
+     15,194K: android.hardware.graphics.composer@2.3-service (pid 305)
+     14,497K: com.google.android.apps.wallpaper (pid 5715)
+     11,506K: com.google.android.permissioncontroller (pid 749)
+     11,262K: mediaserver (pid 437)
+     11,238K: android.process.media (pid 2034)
+     10,979K: android.process.acore (pid 1558)
+     10,325K: com.android.dialer (pid 1449)
+      9,616K: media.swcodec (pid 447)
+      9,523K: com.google.android.ext.services (pid 1504)
+      9,277K: zygote (pid 285)
+      9,226K: logd (pid 159)
+      8,889K: com.android.ims.rcsservice (pid 1758)
+      8,842K: com.android.se (pid 1001)
+      8,449K: com.android.emulator.multidisplay (pid 1777)
+      8,412K: com.google.process.gservices (pid 1842)
+      8,206K: com.google.process.gapps (pid 1975)
+      7,590K: webview_zygote (pid 900)
+      7,320K: com.android.providers.calendar (pid 2988)
+      7,241K: zygote64 (pid 284)
+      7,075K: com.google.android.partnersetup (pid 2487)
+      5,892K: audioserver (pid 377)
+      5,763K: android.hardware.graphics.allocator@3.0-service (pid 304)
+      5,141K: media.extractor (pid 432)
+      4,445K: netd (pid 283)
+      4,363K: media.codec (pid 441)
+      3,794K: init (pid 1)
+      3,704K: iorapd (pid 430)
+      3,567K: cameraserver (pid 424)
+      3,288K: wpa_supplicant (pid 707)
+      3,270K: media.metrics (pid 435)
+      2,834K: libgoldfish-rild (pid 442)
+      2,566K: traced_probes (pid 420)
+      2,555K: android.hardware.audio.service.ranchu (pid 290)
+      2,373K: vold (pid 172)
+      2,226K: ueventd (pid 135)
+      2,190K: installd (pid 428)
+      2,077K: iorap.prefetcherd (pid 622)
+      2,076K: android.hardware.camera.provider@2.4-service (pid 293)
+      2,013K: media.log (pid 340)
+      1,788K: adbd (pid 400)
+      1,765K: keystore (pid 431)
+      1,747K: statsd (pid 282)
+      1,741K: android.hardware.camera.provider@2.6-service-google (pid 294)
+      1,720K: wificond (pid 440)
+      1,692K: traced (pid 421)
+      1,654K: hwservicemanager (pid 164)
+      1,572K: android.hardware.neuralnetworks@1.3-service-sample-float-slow (pid 310)
+      1,570K: init (pid 133)
+      1,569K: android.hardware.neuralnetworks@1.3-service-sample-quant (pid 317)
+      1,564K: android.hardware.neuralnetworks@1.3-service-sample-all (pid 308)
+      1,551K: android.hardware.neuralnetworks@1.3-service-sample-float-fast (pid 309)
+      1,544K: android.hardware.neuralnetworks@1.3-service-sample-minimal (pid 316)
+      1,477K: storaged (pid 439)
+      1,388K: android.hardware.bluetooth@1.1-service.sim (pid 292)
+      1,384K: android.hardware.wifi@1.0-service (pid 322)
+      1,368K: llkd (pid 472)
+      1,363K: android.hardware.sensors@2.1-service.multihal (pid 319)
+      1,347K: servicemanager (pid 161)
+      1,335K: android.hardware.drm@1.3-service.widevine (pid 302)
+      1,335K: drmserver (pid 425)
+      1,331K: gpuservice (pid 344)
+      1,328K: android.hardware.health@2.1-service (pid 307)
+      1,310K: android.hardware.drm@1.0-service (pid 299)
+      1,221K: credstore (pid 341)
+      1,210K: android.hardware.keymaster@4.1-service (pid 180)
+      1,208K: ip6tables-restore (pid 298)
+      1,202K: android.system.suspend@1.0-service (pid 204)
+      1,190K: android.hardware.drm@1.3-service.clearkey (pid 301)
+      1,175K: android.hardware.identity-service.example (pid 323)
+      1,155K: iptables-restore (pid 297)
+      1,149K: gatekeeperd (pid 450)
+      1,116K: android.hardware.gnss@2.0-service.ranchu (pid 906)
+      1,071K: android.hardware.vibrator-service.example (pid 333)
+      1,034K: incidentd (pid 427)
+        949K: android.hardware.atrace@1.0-service (pid 205)
+        917K: android.hardware.biometrics.fingerprint@2.1-service (pid 454)
+        902K: dumpsys (pid 6743)
+        900K: android.hardware.gatekeeper@1.0-service.software (pid 303)
+        884K: android.hardware.usb@1.0-service (pid 321)
+        874K: android.hardware.contexthub@1.1-service.mock (pid 296)
+        870K: android.hardware.cas@1.2-service (pid 295)
+        865K: abb (pid 4740)
+        859K: android.hardware.thermal@2.0-service.mock (pid 320)
+        849K: android.hardware.biometrics.face@1.0-service.example (pid 452)
+        839K: android.hardware.power-service.example (pid 325)
+        835K: android.hardware.lights-service.example (pid 324)
+        831K: android.hardware.power.stats@1.0-service.mock (pid 318)
+        829K: android.hardware.rebootescrow-service.default (pid 327)
+        827K: lmkd (pid 160)
+        826K: android.hardware.input.classifier@1.0-service.default (pid 607)
+        812K: android.hardware.authsecret@1.0-service (pid 291)
+        756K: android.hidl.allocator@1.0-service (pid 289)
+        752K: sh (pid 168)
+        720K: mdnsd (pid 419)
+        716K: qemu-props (pid 171)
+        708K: logcat (pid 368)
+        644K: tombstoned (pid 277)
+        593K: dhcpclient (pid 411)
+        588K: dhcpclient (pid 404)
+        579K: createns (pid 272)
+
+Total PSS by OOM adjustment:
+    270,432K: Native
+         46,892K: com.android.commands.monkey (pid 6332)
+         20,099K: surfaceflinger (pid 348)
+         15,194K: android.hardware.graphics.composer@2.3-service (pid 305)
+         11,262K: mediaserver (pid 437)
+          9,616K: media.swcodec (pid 447)
+          9,277K: zygote (pid 285)
+          9,226K: logd (pid 159)
+          7,590K: webview_zygote (pid 900)
+          7,241K: zygote64 (pid 284)
+          5,892K: audioserver (pid 377)
+          5,763K: android.hardware.graphics.allocator@3.0-service (pid 304)
+          5,141K: media.extractor (pid 432)
+          4,445K: netd (pid 283)
+          4,363K: media.codec (pid 441)
+          3,794K: init (pid 1)
+          3,704K: iorapd (pid 430)
+          3,567K: cameraserver (pid 424)
+          3,288K: wpa_supplicant (pid 707)
+          3,270K: media.metrics (pid 435)
+          2,834K: libgoldfish-rild (pid 442)
+          2,566K: traced_probes (pid 420)
+          2,555K: android.hardware.audio.service.ranchu (pid 290)
+          2,373K: vold (pid 172)
+          2,226K: ueventd (pid 135)
+          2,190K: installd (pid 428)
+          2,077K: iorap.prefetcherd (pid 622)
+          2,076K: android.hardware.camera.provider@2.4-service (pid 293)
+          2,013K: media.log (pid 340)
+          1,788K: adbd (pid 400)
+          1,765K: keystore (pid 431)
+          1,747K: statsd (pid 282)
+          1,741K: android.hardware.camera.provider@2.6-service-google (pid 294)
+          1,720K: wificond (pid 440)
+          1,692K: traced (pid 421)
+          1,654K: hwservicemanager (pid 164)
+          1,572K: android.hardware.neuralnetworks@1.3-service-sample-float-slow (pid 310)
+          1,570K: init (pid 133)
+          1,569K: android.hardware.neuralnetworks@1.3-service-sample-quant (pid 317)
+          1,564K: android.hardware.neuralnetworks@1.3-service-sample-all (pid 308)
+          1,551K: android.hardware.neuralnetworks@1.3-service-sample-float-fast (pid 309)
+          1,544K: android.hardware.neuralnetworks@1.3-service-sample-minimal (pid 316)
+          1,477K: storaged (pid 439)
+          1,388K: android.hardware.bluetooth@1.1-service.sim (pid 292)
+          1,384K: android.hardware.wifi@1.0-service (pid 322)
+          1,368K: llkd (pid 472)
+          1,363K: android.hardware.sensors@2.1-service.multihal (pid 319)
+          1,347K: servicemanager (pid 161)
+          1,335K: android.hardware.drm@1.3-service.widevine (pid 302)
+          1,335K: drmserver (pid 425)
+          1,331K: gpuservice (pid 344)
+          1,328K: android.hardware.health@2.1-service (pid 307)
+          1,310K: android.hardware.drm@1.0-service (pid 299)
+          1,221K: credstore (pid 341)
+          1,210K: android.hardware.keymaster@4.1-service (pid 180)
+          1,208K: ip6tables-restore (pid 298)
+          1,202K: android.system.suspend@1.0-service (pid 204)
+          1,190K: android.hardware.drm@1.3-service.clearkey (pid 301)
+          1,175K: android.hardware.identity-service.example (pid 323)
+          1,155K: iptables-restore (pid 297)
+          1,149K: gatekeeperd (pid 450)
+          1,116K: android.hardware.gnss@2.0-service.ranchu (pid 906)
+          1,071K: android.hardware.vibrator-service.example (pid 333)
+          1,034K: incidentd (pid 427)
+            949K: android.hardware.atrace@1.0-service (pid 205)
+            917K: android.hardware.biometrics.fingerprint@2.1-service (pid 454)
+            902K: dumpsys (pid 6743)
+            900K: android.hardware.gatekeeper@1.0-service.software (pid 303)
+            884K: android.hardware.usb@1.0-service (pid 321)
+            874K: android.hardware.contexthub@1.1-service.mock (pid 296)
+            870K: android.hardware.cas@1.2-service (pid 295)
+            865K: abb (pid 4740)
+            859K: android.hardware.thermal@2.0-service.mock (pid 320)
+            849K: android.hardware.biometrics.face@1.0-service.example (pid 452)
+            839K: android.hardware.power-service.example (pid 325)
+            835K: android.hardware.lights-service.example (pid 324)
+            831K: android.hardware.power.stats@1.0-service.mock (pid 318)
+            829K: android.hardware.rebootescrow-service.default (pid 327)
+            827K: lmkd (pid 160)
+            826K: android.hardware.input.classifier@1.0-service.default (pid 607)
+            812K: android.hardware.authsecret@1.0-service (pid 291)
+            756K: android.hidl.allocator@1.0-service (pid 289)
+            752K: sh (pid 168)
+            720K: mdnsd (pid 419)
+            716K: qemu-props (pid 171)
+            708K: logcat (pid 368)
+            644K: tombstoned (pid 277)
+            593K: dhcpclient (pid 411)
+            588K: dhcpclient (pid 404)
+            579K: createns (pid 272)
+    153,576K: System
+        153,576K: system (pid 501)
+    160,459K: Persistent
+         86,518K: com.android.systemui (pid 6665)
+         27,244K: com.android.phone (pid 1051)
+         20,517K: com.android.networkstack.process (pid 965)
+          8,889K: com.android.ims.rcsservice (pid 1758)
+          8,842K: com.android.se (pid 1001)
+          8,449K: com.android.emulator.multidisplay (pid 1777)
+     34,108K: Persistent Service
+         18,584K: com.google.android.providers.media.module (pid 1873)
+         15,524K: com.android.bluetooth (pid 708)
+     85,786K: Foreground
+         85,786K: com.maryamworld.app (pid 6350 / activities)
+    112,236K: Visible
+         51,269K: com.google.android.gms.persistent (pid 1155)
+         33,279K: com.google.android.apps.nexuslauncher (pid 932 / activities)
+         18,165K: com.google.android.googlequicksearchbox:interactor (pid 1686)
+          9,523K: com.google.android.ext.services (pid 1504)
+    139,829K: Perceptible
+         98,697K: com.google.android.inputmethod.latin (pid 1485)
+         41,132K: com.google.android.gms (pid 1402)
+     21,627K: A Services
+         21,627K: com.google.android.ims (pid 3031)
+     19,391K: Previous
+         10,979K: android.process.acore (pid 1558)
+          8,412K: com.google.process.gservices (pid 1842)
+    411,446K: Cached
+        107,275K: com.google.android.googlequicksearchbox:search (pid 2084)
+         48,359K: com.google.android.apps.messaging (pid 3157)
+         38,656K: com.google.android.apps.photos (pid 5096)
+         38,539K: com.google.android.gms.unstable (pid 2901)
+         38,322K: com.google.android.videos (pid 5784)
+         28,653K: com.maryamworld.app.test (pid 5679)
+         22,824K: com.google.android.projection.gearhead:shared (pid 6029)
+         18,651K: com.google.android.gms.ui (pid 5983)
+         14,497K: com.google.android.apps.wallpaper (pid 5715)
+         11,506K: com.google.android.permissioncontroller (pid 749)
+         11,238K: android.process.media (pid 2034)
+         10,325K: com.android.dialer (pid 1449)
+          8,206K: com.google.process.gapps (pid 1975)
+          7,320K: com.android.providers.calendar (pid 2988)
+          7,075K: com.google.android.partnersetup (pid 2487)
+
+Total PSS by category:
+    327,272K: Native
+    258,176K: .apk mmap
+    155,658K: Dalvik
+    131,317K: .so mmap
+     93,058K: .art mmap
+     58,074K: Dalvik Other
+     53,965K: .dex mmap
+     51,850K: .jar mmap
+     30,074K: .oat mmap
+     24,414K: Stack
+     24,168K: Other mmap
+     16,528K: Unknown
+      1,502K: Other dev
+      1,501K: .ttf mmap
+        852K: Ashmem
+          0K: Cursor
+          0K: Gfx dev
+          0K: EGL mtrack
+          0K: GL mtrack
+          0K: Other mtrack
+
+Total RAM: 2,028,632K (status normal)
+ Free RAM:   933,354K (  411,446K cached pss +   452,496K cached kernel +    69,412K free)
+ Used RAM: 1,182,312K (  997,444K used pss +   184,868K kernel)
+ Lost RAM:    38,971K
+     ZRAM:    54,476K physical used for   186,112K in swap (1,521,468K total swap)
+   Tuning: 192 (large 512), oom   322,560K, restore limit   107,520K (high-end-gfx)
+// meminfo status was 0
+** Monkey aborted due to error.
+Events injected: 4198
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=20 rotations=0
+## Network stats: elapsed time=79207ms (0ms mobile, 0ms wifi, 79207ms not connected)
+** System appears to have crashed at event 4198 of 6000 using seed 7

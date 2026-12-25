@@ -1,0 +1,10 @@
+assets: 1193 -> 1193, gone [], changed []
+pictures and sounds: 325 -> 325, ours gone: [], others gone: 0
+permissions: ['com.maryamworld.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'] -> ['com.maryamworld.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
+sdkVersion [] -> []
+targetSdkVersion ['36'] -> ['36']
+minSdkVersion ['24'] -> ['24']
+version ('8', '1.2.0') -> ('9', '1.2.1')
+size MB 31.39 -> 31.24
+code MB 2.75 -> 2.64
+COMPARE PASS
